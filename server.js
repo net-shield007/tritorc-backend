@@ -18,6 +18,9 @@ app.set('trust proxy', true);
 
 // Middleware
 app.use(cors());
+// Public calculator lead form: mounted before the 100 MB body parser so it can enforce its own small limit.
+app.use('/api/lead', logger, require('./routes/lead')());
+
 app.use(bodyParser.json({ limit: '100mb' }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 app.use(logger);
