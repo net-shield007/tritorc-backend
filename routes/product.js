@@ -9,4 +9,6 @@ router.get('/', auth, getProductContacts);
 router.patch('/:id', auth, authorize(['superadmin', 'admin', 'editor']), updateProductContactStatus);
 router.delete('/:id', auth, authorize(['superadmin', 'admin', 'editor']), deleteProductContacts);
 
+router.use(require('./leadReplies')('product'));
+
 module.exports = router;

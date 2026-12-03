@@ -9,4 +9,6 @@ router.get('/', auth, getDistributions);
 router.patch('/:id', auth, authorize(['superadmin', 'admin', 'editor']), updateDistributionStatus);
 router.delete('/:id', auth, authorize(['superadmin', 'admin', 'editor']), deleteDistribution);
 
+router.use(require('./leadReplies')('distribution'));
+
 module.exports = router;
