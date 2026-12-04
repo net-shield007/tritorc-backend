@@ -1,7 +1,7 @@
 const knexConfig = require('../knexfile').development;
 const knex = require('knex')(knexConfig);
 
-const YMD = /^d{4}-d{2}-d{2}$/;
+const YMD = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86400000;
 
 // Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD limit the summary to leads received in that range (inclusive).
