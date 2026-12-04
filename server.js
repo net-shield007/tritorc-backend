@@ -20,6 +20,13 @@ app.set('trust proxy', true);
 app.use(cors());
 // Public calculator lead form: mounted before the 100 MB body parser so it can enforce its own small limit.
 app.use('/api/lead', logger, require('./routes/lead')());
+// Website questionnaires (answers plus attached drawings): own 25 MB limit, also before the global parser.
+app.use('/api/questionnaire', logger, require('./routes/questionnaire')());
+// Calculator settings: the live settings and pictures the website reads, and the staff editing endpoints.
+const calculatorRouters = require('./routes/calculatorSettings')();
+app.use('/api/config', logger, calculatorRouters.config);
+app.use('/api/image', logger, calculatorRouters.image);
+app.use('/api/admin', logger, calculatorRouters.admin);
 
 app.use(bodyParser.json({ limit: '100mb' }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));

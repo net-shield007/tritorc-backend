@@ -31,7 +31,7 @@ function setTransport(t) {
 }
 
 // Sends one mail from MAIL_FROM. Rejects if SMTP is not configured or the send fails.
-async function sendMail({ to, subject, text, html }) {
+async function sendMail({ to, subject, text, html, attachments, replyTo }) {
   if (!transporter && !isConfigured()) {
     const err = new Error('Mail is not configured');
     err.code = 'MAIL_NOT_CONFIGURED';
@@ -39,11 +39,12 @@ async function sendMail({ to, subject, text, html }) {
   }
   const info = await getTransporter().sendMail({
     from: process.env.MAIL_FROM || 'Tritorc <response@tritorc.com>',
-    replyTo: process.env.MAIL_REPLY_TO || 'response@tritorc.com',
+    replyTo: replyTo || process.env.MAIL_REPLY_TO || 'response@tritorc.com',
     to,
     subject,
     text,
     html,
+    attachments,
   });
   return info;
 }
