@@ -1,57 +1,80 @@
 const knexConfig = require('../knexfile').development;
 const knex = require('knex')(knexConfig);
 
+const YMD = /^d{4}-d{2}-d{2}$/;
+const DAY_MS = 86400000;
+
+// Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD limit the summary to leads received in that range (inclusive).
+// Without them it covers all leads. A range of up to 31 days is charted per day, anything longer per week.
 exports.getLeadsSummary = async (req, res, next) => {
     try {
-        // Aggregate all active leads from all tables
-        // Use a CTE to union three tables, then compute:
-        // 1) counts by status
-        // 2) last 4 weeks counts (week buckets)
-        const statusSQL = `
-      WITH all_leads AS (
-        SELECT status, created_at FROM contact_submissions WHERE is_active = true AND status IS NOT NULL
-        UNION ALL
-        SELECT status, created_at FROM distribution_submissions WHERE is_active = true AND status IS NOT NULL
-        UNION ALL
-        SELECT status, created_at FROM product_contact_submissions WHERE is_active = true AND status IS NOT NULL
-      )
-      SELECT status, COUNT(*)::int AS count
-      FROM all_leads
-      GROUP BY status;
-    `;
+        const { from, to } = req.query;
+        if ((from && !YMD.test(from)) || (to && !YMD.test(to))) {
+            return res.status(400).json({ error: 'from and to must be dates like 2026-01-31' });
+        }
+        const fromMs = from ? Date.parse(from + 'T00:00:00Z') : null;
+        const toMs = to ? Date.parse(to + 'T00:00:00Z') : null;
+        if ((from && Number.isNaN(fromMs)) || (to && Number.isNaN(toMs)) || (fromMs && toMs && fromMs > toMs)) {
+            return res.status(400).json({ error: 'Invalid date range' });
+        }
 
-        // last 4 full week buckets ending current week start (Mon-based) using date_trunc('week')
-        const weeklySQL = `
-      WITH all_leads AS (
-        SELECT created_at FROM contact_submissions WHERE is_active = true AND created_at IS NOT NULL
+        const allLeads = `
+      all_leads AS (
+        SELECT status, created_at FROM contact_submissions WHERE is_active = true AND created_at IS NOT NULL
         UNION ALL
-        SELECT created_at FROM distribution_submissions WHERE is_active = true AND created_at IS NOT NULL
+        SELECT status, created_at FROM distribution_submissions WHERE is_active = true AND created_at IS NOT NULL
         UNION ALL
-        SELECT created_at FROM product_contact_submissions WHERE is_active = true AND created_at IS NOT NULL
+        SELECT status, created_at FROM product_contact_submissions WHERE is_active = true AND created_at IS NOT NULL
+      )`;
+        const where = [];
+        const binds = [];
+        if (from) { where.push('created_at >= ?::date'); binds.push(from); }
+        if (to) { where.push("created_at < (?::date + interval '1 day')"); binds.push(to); }
+        const inRange = where.length ? 'WHERE ' + where.join(' AND ') : '';
+
+        const statusSQL = `
+      WITH ${allLeads}
+      SELECT status, COUNT(*)::int AS count
+      FROM all_leads ${inRange} ${inRange ? 'AND' : 'WHERE'} status IS NOT NULL
+      GROUP BY status;`;
+
+        // Chart buckets: days for a short range, weeks otherwise (the last 12 weeks when no range is given).
+        const spanDays = fromMs !== null ? Math.round(((toMs !== null ? toMs : Date.now()) - fromMs) / DAY_MS) + 1 : null;
+        const daily = spanDays !== null && spanDays <= 31;
+        const unit = daily ? 'day' : 'week';
+        const seriesBinds = [];
+        let seriesFrom;
+        let seriesTo;
+        if (fromMs !== null) {
+            seriesFrom = `date_trunc('${unit}', ?::date)`;
+            seriesBinds.push(from);
+        } else {
+            seriesFrom = "date_trunc('week', now()) - interval '11 week'";
+        }
+        if (toMs !== null) {
+            seriesTo = `date_trunc('${unit}', ?::date)`;
+            seriesBinds.push(to);
+        } else {
+            seriesTo = `date_trunc('${unit}', now())`;
+        }
+        const seriesSQL = `
+      WITH ${allLeads},
+      buckets AS (
+        SELECT generate_series(${seriesFrom}, ${seriesTo}, interval '1 ${unit}') AS bucket_start
       ),
-      weeks AS (
-        SELECT generate_series(
-          date_trunc('week', now()) - interval '3 week',
-          date_trunc('week', now()),
-          interval '1 week'
-        ) AS week_start
-      ),
-      weekly_counts AS (
-        SELECT date_trunc('week', created_at) AS week_start, COUNT(*)::int AS count
-        FROM all_leads
-        WHERE created_at >= (date_trunc('week', now()) - interval '3 week')
+      counts AS (
+        SELECT date_trunc('${unit}', created_at) AS bucket_start, COUNT(*)::int AS count
+        FROM all_leads ${inRange}
         GROUP BY 1
       )
-      SELECT to_char(w.week_start, 'YYYY-MM-DD') AS week_start,
-             COALESCE(wc.count, 0)::int AS count
-      FROM weeks w
-      LEFT JOIN weekly_counts wc USING (week_start)
-      ORDER BY w.week_start ASC;
-    `;
+      SELECT to_char(b.bucket_start, 'YYYY-MM-DD') AS bucket_start, COALESCE(c.count, 0)::int AS count
+      FROM buckets b
+      LEFT JOIN counts c USING (bucket_start)
+      ORDER BY b.bucket_start ASC;`;
 
-        const [statusResult, weeklyResult] = await Promise.all([
-            knex.raw(statusSQL),
-            knex.raw(weeklySQL),
+        const [statusResult, seriesResult] = await Promise.all([
+            knex.raw(statusSQL, binds),
+            knex.raw(seriesSQL, [...seriesBinds, ...binds]),
         ]);
 
         // Normalize status counts; ensure all 4 keys present
@@ -69,14 +92,12 @@ exports.getLeadsSummary = async (req, res, next) => {
         // For pie chart (Recharts wants name/value)
         const pie = allowed.map(name => ({ name, value: statusMap[name] }));
 
-        // Weekly data for last 4 weeks
-        const weekly = (weeklyResult.rows || weeklyResult[0] || []).map((r) => {
-            return {
-                weekStart: r.week_start,  // 'YYYY-MM-DD'
-                count: Number(r.count) || 0,
-                label: r.week_start,      // you can prettify on frontend
-            };
-        });
+        const series = (seriesResult.rows || seriesResult[0] || []).map((r) => ({
+            start: r.bucket_start, // 'YYYY-MM-DD'
+            weekStart: r.bucket_start, // kept for older clients
+            count: Number(r.count) || 0,
+            label: r.bucket_start,
+        }));
 
         res.json({
             totals: {
@@ -84,7 +105,9 @@ exports.getLeadsSummary = async (req, res, next) => {
                 ...statusMap,
             },
             pie,
-            weekly,
+            bucket: unit,
+            series,
+            weekly: series, // kept for older clients
         });
     } catch (err) {
         next(err);
