@@ -39,6 +39,8 @@ app.use('/api/distribution', require('./routes/distribution'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/product', require('./routes/product'));
 app.use('/api/ppc', require('./routes/ppc'));
+// Read-only leads feed for the marketing terminal; a machine key, not a user login.
+app.use('/api/marketing', require('./routes/marketing'));
 app.use('/api/visit', require('./routes/visit'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 app.use('/api/blog', require('./routes/blog'));
