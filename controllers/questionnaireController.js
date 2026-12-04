@@ -150,3 +150,59 @@ function createQuestionnaireController({ db, sendMail, limiter, log = console })
 }
 
 module.exports = { createQuestionnaireController, QUESTIONNAIRES, cleanAnswers, readAttachments };
+
+// ---- Staff side (behind the login): list, open, download a file, delete ----
+function createQuestionnaireAdminController({ store }) {
+  const idOf = (value) => (/^\d{1,9}$/.test(String(value)) ? Number(value) : null);
+
+  return {
+    async list(req, res, next) {
+      try {
+        const questionnaire = Object.hasOwn(QUESTIONNAIRES, req.query.questionnaire) ? req.query.questionnaire : '';
+        const q = clean(typeof req.query.q === 'string' ? req.query.q : '', 100);
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 25, 1), 100);
+        const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+        const { total, items } = await store.list({ questionnaire, q, limit, offset });
+        res.json({ total, limit, offset, items: items.map((r) => ({ ...r, title: QUESTIONNAIRES[r.questionnaire] || r.questionnaire })) });
+      } catch (err) { next(err); }
+    },
+
+    async get(req, res, next) {
+      try {
+        const id = idOf(req.params.id);
+        const row = id && (await store.get(id));
+        if (!row) return res.status(404).json({ error: 'Not found.' });
+        const answers = typeof row.answers === 'string' ? JSON.parse(row.answers) : row.answers;
+        res.json({ ...row, answers, title: QUESTIONNAIRES[row.questionnaire] || row.questionnaire });
+      } catch (err) { next(err); }
+    },
+
+    async download(req, res, next) {
+      try {
+        const id = idOf(req.params.id);
+        const fileId = idOf(req.params.fileId);
+        const file = id && fileId && (await store.getAttachment(id, fileId));
+        if (!file) return res.status(404).json({ error: 'Not found.' });
+        // Only images and PDFs are ever stored; never let the browser guess another type.
+        res.set({
+          'Content-Type': FILE_TYPES.includes(file.content_type) ? file.content_type : 'application/octet-stream',
+          'Content-Disposition': `attachment; filename="${String(file.file_name).replace(/[^\w.\- ]+/g, '_')}"`,
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'private, no-store',
+        });
+        res.send(file.data);
+      } catch (err) { next(err); }
+    },
+
+    async remove(req, res, next) {
+      try {
+        const id = idOf(req.params.id);
+        const removed = id && (await store.remove(id));
+        if (!removed) return res.status(404).json({ error: 'Not found.' });
+        res.json({ ok: true });
+      } catch (err) { next(err); }
+    },
+  };
+}
+
+module.exports.createQuestionnaireAdminController = createQuestionnaireAdminController;
