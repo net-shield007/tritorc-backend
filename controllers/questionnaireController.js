@@ -9,11 +9,32 @@ const QUESTIONNAIRES = {
   'pipe-freezing': 'Pipe Freezing Questionnaire',
 };
 
-const MAX_FIELDS = 120;
+// The hot tap questionnaire alone has about 130 answers once its "Other" boxes are counted.
+const MAX_FIELDS = 300;
 const MAX_FILES = 5;
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
-const FILE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'];
+// Images, PDFs and the drawing and document formats customers send. The type comes from the file
+// extension, never from what the browser claims.
+const FILE_EXT_TYPES = {
+  pdf: 'application/pdf',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  dwg: 'application/acad',
+  dxf: 'application/dxf',
+  step: 'model/step',
+  stp: 'model/step',
+  igs: 'model/iges',
+  iges: 'model/iges',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+};
+const FILE_TYPES = Object.values(FILE_EXT_TYPES);
 
 // Single-line text: control characters become spaces.
 const clean = (value, max) =>
@@ -43,7 +64,7 @@ function cleanAnswers(raw) {
   return answers;
 }
 
-// Each file arrives as { name, type, dataUrl }. Returns { files, error }.
+// Each file arrives as { name, dataUrl } (base64). Returns { files, error }.
 function readAttachments(raw) {
   if (raw === undefined || raw === null) return { files: [] };
   if (!Array.isArray(raw)) return { error: 'Attachments are not valid.' };
@@ -51,17 +72,17 @@ function readAttachments(raw) {
   const files = [];
   let total = 0;
   for (const item of raw) {
+    const name = clean(item && item.name, 200).replace(/[\\/:*?"<>|]+/g, '_') || 'attachment';
+    const type = FILE_EXT_TYPES[(name.split('.').pop() || '').toLowerCase()];
+    if (!type) return { error: 'Attach a PDF, image, DWG, DXF, STEP, IGES, Word or Excel file.' };
     const dataUrl = item && typeof item.dataUrl === 'string' ? item.dataUrl : '';
-    const match = /^data:([a-z]+\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/i.exec(dataUrl);
+    const match = /^data:[^,]*;base64,([A-Za-z0-9+/=\s]+)$/i.exec(dataUrl);
     if (!match) return { error: 'An attached file could not be read.' };
-    const type = match[1].toLowerCase();
-    if (!FILE_TYPES.includes(type)) return { error: 'Only images and PDFs can be attached.' };
-    const data = Buffer.from(match[2], 'base64');
+    const data = Buffer.from(match[1], 'base64');
     if (!data.length) return { error: 'An attached file is empty.' };
-    if (data.length > MAX_FILE_BYTES) return { error: 'Each attached file must be 5 MB or smaller.' };
+    if (data.length > MAX_FILE_BYTES) return { error: 'Each attached file must be 10 MB or smaller.' };
     total += data.length;
     if (total > MAX_TOTAL_BYTES) return { error: 'The attached files are too large together (15 MB at most).' };
-    const name = clean(item.name, 200).replace(/[\\/:*?"<>|]+/g, '_') || 'attachment';
     files.push({ name, type, data });
   }
   return { files };
