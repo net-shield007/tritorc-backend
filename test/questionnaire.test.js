@@ -115,11 +115,36 @@ test('rejects an unknown questionnaire', async () => {
   assert.equal(r.status, 400);
 });
 
-test('rejects files that are not images or PDFs, too big, or too many', async () => {
+test('saves drawings (DWG, STEP) typed by their extension, whatever the browser says', async () => {
+  const s = start();
+  const url = (text) => `data:;base64,${Buffer.from(text).toString('base64')}`;
+  const r = await s.post({ ...good, attachments: [
+    { name: 'flange.dwg', type: 'image/png', dataUrl: url('DWG') },
+    { name: 'part.STEP', dataUrl: url('STEP') },
+  ] });
+  s.close();
+  assert.equal(r.status, 201);
+  assert.deepEqual(s.inserted.questionnaire_attachments.map((f) => [f.file_name, f.content_type]),
+    [['flange.dwg', 'application/acad'], ['part.STEP', 'model/step']]);
+});
+
+test('keeps all the answers of the long hot tap questionnaire (more than 120 fields)', async () => {
+  const s = start();
+  const answers = { company: 'Acme' };
+  for (let i = 0; i < 200; i++) answers[`field${i}`] = `value ${i}`;
+  const r = await s.post({ ...good, answers });
+  s.close();
+  assert.equal(r.status, 201);
+  const saved = JSON.parse(s.inserted.questionnaire_submissions[0].answers);
+  assert.equal(Object.keys(saved).length, 201);
+  assert.equal(saved.field199, 'value 199');
+});
+
+test('rejects files that are not drawings, documents or images, too big, or too many', async () => {
   const s = start();
   const exe = await s.post({ ...good, attachments: [{ name: 'a.exe', dataUrl: 'data:application/x-msdownload;base64,AAAA' }] });
   const bad = await s.post({ ...good, attachments: [{ name: 'a.pdf', dataUrl: 'not a data url' }] });
-  const big = await s.post({ ...good, attachments: [{ name: 'big.pdf', dataUrl: pdf('x'.repeat(5 * 1024 * 1024 + 1)) }] });
+  const big = await s.post({ ...good, attachments: [{ name: 'big.pdf', dataUrl: pdf('x'.repeat(10 * 1024 * 1024 + 1)) }] });
   const many = await s.post({ ...good, attachments: Array.from({ length: 6 }, () => ({ name: 'a.pdf', dataUrl: pdf() })) });
   s.close();
   for (const r of [exe, bad, big, many]) assert.equal(r.status, 400);
