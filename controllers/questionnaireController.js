@@ -1,5 +1,5 @@
 // POST /api/questionnaire: a filled-in questionnaire from the website (/tools/hot-tap-questionnaire,
-// /tools/pipe-freezing-questionnaire). The answers are stored as JSON in questionnaire_submissions, any
+// /tools/pipe-freezing-questionnaire, /tools/pipe-cutting-beveling-form). The answers are stored as JSON in questionnaire_submissions, any
 // attached images or PDFs in questionnaire_attachments, and sales can be emailed a copy
 // (QUESTIONNAIRE_NOTIFY_TO, falling back to LEAD_NOTIFY_TO) with the files attached.
 const { isValidEmail } = require('../utils/mailer');
@@ -7,6 +7,7 @@ const { isValidEmail } = require('../utils/mailer');
 const QUESTIONNAIRES = {
   'hot-tap': 'Hot Tap Questionnaire',
   'pipe-freezing': 'Pipe Freezing Questionnaire',
+  'pipe-cutting-beveling': 'Pipe Cutting and Beveling Machine Submission Form',
 };
 
 // The hot tap questionnaire alone has about 130 answers once its "Other" boxes are counted.
