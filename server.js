@@ -28,6 +28,10 @@ app.use('/api/config', logger, calculatorRouters.config);
 app.use('/api/image', logger, calculatorRouters.image);
 app.use('/api/admin', logger, calculatorRouters.admin);
 
+// Careers portal: public site and candidate area, and the HR area. Own body limits (a CV travels as base64).
+app.use('/api/careers', logger, require('./routes/careers')());
+app.use('/api/hr', logger, require('./routes/hrCareers')());
+
 app.use(bodyParser.json({ limit: '100mb' }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 app.use(logger);
