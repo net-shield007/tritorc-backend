@@ -19,7 +19,7 @@ exports.up = async function (knex) {
         t.string('email', 254).notNullable().unique();
         t.string('password', 100).notNullable();
         t.string('role', 30).notNullable().defaultTo('hr_admin');
-        t.boolean('active').notNullable().defaultTo(true);
+        t.boolean('active').notNullable().defaultTo(knex.raw('true'));
         t.timestamp('created_at').defaultTo(knex.fn.now());
     });
 
@@ -42,7 +42,7 @@ exports.up = async function (knex) {
         t.integer('salary_min');
         t.integer('salary_max');
         t.string('salary_currency', 8);
-        t.boolean('show_salary').notNullable().defaultTo(false);
+        t.boolean('show_salary').notNullable().defaultTo(knex.raw('false'));
         t.jsonb('questions').notNullable().defaultTo('[]'); // screening questions
         t.timestamp('published_at');
         t.timestamp('created_at').defaultTo(knex.fn.now());
@@ -57,7 +57,7 @@ exports.up = async function (knex) {
         t.string('phone', 40);
         t.string('location', 120);
         t.string('password', 100).notNullable();
-        t.boolean('talent_pool').notNullable().defaultTo(false);
+        t.boolean('talent_pool').notNullable().defaultTo(knex.raw('false'));
         t.timestamp('consent_at');
         t.string('headline', 200);
         t.jsonb('profile').notNullable().defaultTo('{}');
@@ -183,7 +183,7 @@ exports.up = async function (knex) {
         t.string('to_email', 254).notNullable();
         t.string('subject', 300).notNullable();
         t.string('kind', 30).notNullable();
-        t.boolean('sent').notNullable().defaultTo(false);
+        t.boolean('sent').notNullable().defaultTo(knex.raw('false'));
         t.string('error', 300);
         t.integer('application_id');
         t.timestamp('created_at').defaultTo(knex.fn.now());
