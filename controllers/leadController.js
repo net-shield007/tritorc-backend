@@ -10,6 +10,7 @@ const TOOLS = {
   tension: 'Bolt Tensioning Calculator',
   reference: 'Engineering Reference Tool',
   expander: 'Tube Expander Selector',
+  'flange-viewer': '3D Flange Viewer',
 };
 
 // Drawings and specifications the US forms accept. The type comes from the file extension, never from
@@ -109,7 +110,7 @@ function createLeadController({ db, sendMail, limiter, log = console }) {
       const page = ref.replace(SITE_REF, '').replace(/^https?:\/\/[^/]+/i, '').slice(0, 120) || '/';
 
       const head = [
-        tool ? `Downloaded a PDF report from the ${label}.` : `Enquiry from the US website (${page}).`,
+        tool === 'flange-viewer' ? `Opened the ${label} (/tools/flange-viewer).` : tool ? `Downloaded a PDF report from the ${label}.` : `Enquiry from the US website (${page}).`,
         country && `Country: ${country}`,
         ref && `Reference: ${ref}`,
         consent && `Consent shown: ${consent}`,
@@ -124,7 +125,7 @@ function createLeadController({ db, sendMail, limiter, log = console }) {
         email,
         phone: phone || null,
         company: company || null,
-        subject: tool ? `${label}: PDF report download` : `US website enquiry: ${page}`,
+        subject: tool === 'flange-viewer' ? `${label}: new visitor` : tool ? `${label}: PDF report download` : `US website enquiry: ${page}`,
         message,
         preferred_contact_method: 'email',
         subscribe_newsletter: false,

@@ -182,3 +182,16 @@ test('rejects a body over the size limit', async () => {
   assert.equal(r.status, 413);
   assert.equal(s.inserted.questionnaire_submissions.length, 0);
 });
+
+test('accepts the pipe cutting form and the flange data sheet, and ignores a bot-filled hidden field', async () => {
+  const s = start();
+  for (const kind of ['pipe-cutting-beveling', 'flange-data-sheet']) {
+    const r = await s.post({ ...good, questionnaire: kind });
+    assert.equal(r.status, 201, kind);
+  }
+  assert.deepEqual(s.inserted.questionnaire_submissions.map((x) => x.questionnaire), ['pipe-cutting-beveling', 'flange-data-sheet']);
+  const bot = await s.post({ ...good, questionnaire: 'pipe-cutting-beveling', website: 'http://spam.example' });
+  s.close();
+  assert.equal(bot.status, 201);
+  assert.equal(s.inserted.questionnaire_submissions.length, 2);
+});

@@ -110,3 +110,12 @@ test('notifies sales when LEAD_NOTIFY_TO is set', async () => {
   assert.equal(s.mails.length, 1);
   assert.equal(s.mails[0].to, 'sales@example.com');
 });
+
+test('stores a 3D flange viewer visitor with its own wording', async () => {
+  const s = start();
+  const r = await s.post({ ...good, product: 'flange-viewer', report: undefined, ref: 'http://localhost/tools-embed/flange-viewer.html' });
+  s.close();
+  assert.equal(r.status, 201);
+  assert.equal(s.inserted[0].product_slug, 'tool-flange-viewer');
+  assert.match(s.inserted[0].message, /Opened the 3D Flange Viewer/);
+});
