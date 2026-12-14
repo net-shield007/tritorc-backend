@@ -299,3 +299,50 @@ test('password reset by email code', async () => {
   assert.equal(s.mails.length, n);
   await s.close();
 });
+
+test('HR settings: change own password, add a colleague, turn a login off, reset a password', async () => {
+  const s = await setup();
+  const login = (email, password) => s.call('POST', '/api/hr/auth/login', { email, password });
+
+  // Own password: wrong current, too short, same as current, then success.
+  const pw = (currentPassword, newPassword) => s.call('POST', '/api/hr/me/password', { currentPassword, newPassword }, s.hr);
+  assert.equal((await pw('wrong-password', 'a-new-password')).body.fields.currentPassword.length > 0, true);
+  assert.equal((await pw('hr-password-1', 'short')).status, 400);
+  assert.equal((await pw('hr-password-1', 'hr-password-1')).status, 400);
+  assert.equal((await pw('hr-password-1', 'a-new-password')).status, 200);
+  assert.equal((await login('hr@tritorc.com', 'hr-password-1')).status, 400);
+  assert.equal((await login('hr@tritorc.com', 'a-new-password')).status, 200);
+
+  // Add a colleague: validation, duplicate (any case), then they can log in. Passwords are never returned.
+  assert.equal((await s.call('POST', '/api/hr/users', { name: '', email: 'bad', password: 'x' }, s.hr)).status, 400);
+  const added = await s.call('POST', '/api/hr/users', { name: 'Ravi Recruiter', email: 'Ravi@Tritorc.com', password: 'temporary-pass-1' }, s.hr);
+  assert.equal(added.status, 201);
+  assert.equal(added.body.user.email, 'ravi@tritorc.com');
+  assert.equal(JSON.stringify(added.body).includes('password'), false);
+  assert.equal((await s.call('POST', '/api/hr/users', { name: 'Ravi Two', email: 'ravi@tritorc.com', password: 'temporary-pass-2' }, s.hr)).status, 400);
+  const ravi = (await login('ravi@tritorc.com', 'temporary-pass-1')).body;
+  assert.ok(ravi.token);
+  assert.equal((await s.call('GET', '/api/hr/users', undefined, ravi.token)).body.users.length, 2);
+
+  // Reset a colleague's password; not your own through that route.
+  const id = added.body.user.id;
+  const me = (await s.call('GET', '/api/hr/me', undefined, s.hr)).body.user.id;
+  assert.equal((await s.call('POST', `/api/hr/users/${me}/password`, { newPassword: 'another-password' }, s.hr)).status, 400);
+  assert.equal((await s.call('POST', `/api/hr/users/${id}/password`, { newPassword: 'reset-by-hema-1' }, s.hr)).status, 200);
+  assert.equal((await login('ravi@tritorc.com', 'temporary-pass-1')).status, 400);
+  assert.equal((await login('ravi@tritorc.com', 'reset-by-hema-1')).status, 200);
+
+  // Turn a login off: they lose access at once; you cannot turn off yourself; turn back on.
+  assert.equal((await s.call('POST', `/api/hr/users/${me}/active`, { active: false }, s.hr)).status, 400);
+  assert.equal((await s.call('POST', `/api/hr/users/${id}/active`, { active: false }, s.hr)).status, 200);
+  assert.equal((await s.call('GET', '/api/hr/jobs', undefined, ravi.token)).status, 403);
+  assert.equal((await login('ravi@tritorc.com', 'reset-by-hema-1')).status, 400);
+  assert.equal((await s.call('POST', `/api/hr/users/${id}/active`, { active: true }, s.hr)).status, 200);
+  assert.equal((await login('ravi@tritorc.com', 'reset-by-hema-1')).status, 200);
+
+  // Every change is in the audit log, and no password is.
+  const audit = (await s.call('GET', '/api/hr/audit', undefined, s.hr)).body.entries;
+  for (const a of ['password_change', 'hr_user_create', 'hr_user_password_reset', 'hr_user_disable', 'hr_user_enable']) assert.ok(audit.some((e) => e.action === a), a);
+  assert.equal(JSON.stringify(audit).includes('temporary-pass'), false);
+  await s.close();
+});

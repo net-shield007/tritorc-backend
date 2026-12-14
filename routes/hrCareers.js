@@ -22,6 +22,7 @@ function buildRouter(deps = {}) {
   const log = deps.log || console;
   const now = deps.now || (() => new Date());
   const loginLimit = deps.limiter || createRateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
+  const passwordLimit = deps.limiter || createRateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
   const SITE = (process.env.CAREERS_SITE_URL || 'https://www.tritorc.com/careers/jobs').replace(/\/$/, '');
   const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
   const mail = (args) => c.notify({ db, sendMail, log, ...args });
@@ -380,6 +381,66 @@ function buildRouter(deps = {}) {
   router.get('/emails', wrap(async (req, res) => {
     const rows = await db('careers_email_log').orderBy('id', 'desc').limit(200);
     res.json({ emails: rows.map((r) => ({ id: r.id, to: r.to_email, subject: r.subject, kind: r.kind, sent: r.sent, error: r.error, at: r.created_at })) });
+  }));
+
+  // ---- settings: own password and the HR team -------------------------------------------------------------------
+  // Every HR login has the same role today, so any HR user can add colleagues. Passwords are never logged or returned.
+  const teamUser = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, active: Boolean(u.active), createdAt: u.created_at, you: false });
+
+  router.post('/me/password', wrap(async (req, res) => {
+    const hit = passwordLimit.take(`pw:${req.user.id}`);
+    if (!hit.allowed) { res.set('Retry-After', String(hit.retryAfterSec)); return res.status(429).json({ error: 'Too many attempts. Please try again later.' }); }
+    const current = String(req.body.currentPassword || '');
+    const next = req.body.newPassword;
+    if (!(await bcrypt.compare(current, req.user.password))) return res.status(400).json({ error: 'Please check the form.', fields: { currentPassword: 'Your current password is not right.' } });
+    if (!c.validPassword(next)) return res.status(400).json({ error: 'Please check the form.', fields: { newPassword: 'Use 8 to 128 characters.' } });
+    if (next === current) return res.status(400).json({ error: 'Please check the form.', fields: { newPassword: 'Choose a password that is different from the current one.' } });
+    await db('hr_users').where({ id: req.user.id }).update({ password: await bcrypt.hash(next, 10) });
+    await audit(req, 'password_change');
+    res.json({ ok: true });
+  }));
+
+  router.get('/users', wrap(async (req, res) => {
+    const rows = await db('hr_users').orderBy('name');
+    res.json({ users: rows.map((u) => ({ ...teamUser(u), you: u.id === req.user.id })) });
+  }));
+
+  router.post('/users', wrap(async (req, res) => {
+    const name = c.clean(req.body.name, 200);
+    const email = c.clean(req.body.email, 254).toLowerCase();
+    const fields = {};
+    if (!name) fields.name = 'Please enter the full name.';
+    if (!c.isValidEmail(email)) fields.email = 'Please enter a valid email address.';
+    if (!c.validPassword(req.body.password)) fields.password = 'Use 8 to 128 characters.';
+    if (!fields.email && await db('hr_users').where({ email }).first()) fields.email = 'An HR login with this email already exists.';
+    if (Object.keys(fields).length) return res.status(400).json({ error: 'Please check the form.', fields });
+    const [row] = await db('hr_users').insert({ name, email, password: await bcrypt.hash(req.body.password, 10), role: 'hr_admin', active: true }).returning('*');
+    await audit(req, 'hr_user_create', null, email);
+    res.status(201).json({ user: teamUser(row) });
+  }));
+
+  // Turn a colleague's login off or back on. You cannot turn off your own login, so the team is never locked out.
+  router.post('/users/:id/active', wrap(async (req, res) => {
+    const id = Number(req.params.id);
+    if (typeof req.body.active !== 'boolean') return res.status(400).json({ error: 'Say whether the login should be active.' });
+    if (id === req.user.id) return res.status(400).json({ error: 'You cannot turn off your own login.' });
+    const target = await db('hr_users').where({ id }).first();
+    if (!target) return res.status(404).json({ error: 'That HR user was not found.' });
+    const [row] = await db('hr_users').where({ id }).update({ active: req.body.active }).returning('*');
+    await audit(req, req.body.active ? 'hr_user_enable' : 'hr_user_disable', null, target.email);
+    res.json({ user: teamUser(row) });
+  }));
+
+  // Sets a new password for a colleague who forgot theirs. Tell them the new password in person; they can then change it.
+  router.post('/users/:id/password', wrap(async (req, res) => {
+    const id = Number(req.params.id);
+    if (id === req.user.id) return res.status(400).json({ error: 'Use "Change password" for your own login.' });
+    if (!c.validPassword(req.body.newPassword)) return res.status(400).json({ error: 'Please check the form.', fields: { newPassword: 'Use 8 to 128 characters.' } });
+    const target = await db('hr_users').where({ id }).first();
+    if (!target) return res.status(404).json({ error: 'That HR user was not found.' });
+    await db('hr_users').where({ id }).update({ password: await bcrypt.hash(req.body.newPassword, 10) });
+    await audit(req, 'hr_user_password_reset', null, target.email);
+    res.json({ ok: true });
   }));
 
   router.get('/audit', wrap(async (req, res) => {
