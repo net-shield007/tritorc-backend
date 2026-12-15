@@ -182,3 +182,17 @@ test('rejects a body over the size limit', async () => {
   assert.equal(r.status, 413);
   assert.equal(s.inserted.questionnaire_submissions.length, 0);
 });
+
+test('stores the flange data sheet from /tools/flange-viewer', async () => {
+  const s = start();
+  const r = await s.post({
+    questionnaire: 'flange-data-sheet',
+    answers: { company: 'Acme Pipelines', contactName: 'Asha Rao', email: 'asha@example.com', joint_type: 'Pipeline flange', job_no: 'J-1' },
+  });
+  s.close();
+  assert.equal(r.status, 201);
+  const row = s.inserted.questionnaire_submissions[0];
+  assert.equal(row.questionnaire, 'flange-data-sheet');
+  assert.equal(row.company, 'Acme Pipelines');
+  assert.equal(JSON.parse(row.answers).job_no, 'J-1');
+});

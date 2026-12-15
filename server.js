@@ -20,6 +20,8 @@ app.set('trust proxy', true);
 app.use(cors());
 // Public calculator lead form: mounted before the 100 MB body parser so it can enforce its own small limit.
 app.use('/api/lead', logger, require('./routes/lead')());
+// Key to the encrypted 3D models of the flange viewer, for visitors who gave their details.
+app.use('/api/viewer-key', logger, require('./routes/viewerKey')());
 // Website questionnaires (answers plus attached drawings): own 25 MB limit, also before the global parser.
 app.use('/api/questionnaire', logger, require('./routes/questionnaire')());
 // Calculator settings: the live settings and pictures the website reads, and the staff editing endpoints.
