@@ -110,3 +110,23 @@ test('notifies sales when LEAD_NOTIFY_TO is set', async () => {
   assert.equal(s.mails.length, 1);
   assert.equal(s.mails[0].to, 'sales@example.com');
 });
+
+test('a flange viewer lead is stored and returns a viewer token when the key is set', async () => {
+  process.env.VIEWER_MODEL_KEY = require('crypto').randomBytes(32).toString('base64');
+  const s = start();
+  const r = await s.post({ ...good, product: 'flange-viewer' });
+  s.close();
+  delete process.env.VIEWER_MODEL_KEY;
+  assert.equal(r.status, 201);
+  assert.equal(s.inserted[0].product_slug, 'tool-flange-viewer');
+  assert.match(r.body.viewerToken, /^\d+\./);
+});
+
+test('other tools never get a viewer token', async () => {
+  process.env.VIEWER_MODEL_KEY = require('crypto').randomBytes(32).toString('base64');
+  const s = start();
+  const r = await s.post(good);
+  s.close();
+  delete process.env.VIEWER_MODEL_KEY;
+  assert.equal(r.body.viewerToken, undefined);
+});

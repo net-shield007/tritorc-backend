@@ -4,12 +4,14 @@
 // attached drawings or documents are stored in lead_attachments (binary, linked to the lead); sales can
 // optionally be emailed a copy with the files attached (LEAD_NOTIFY_TO).
 const { isValidEmail } = require('../utils/mailer');
+const { issueToken } = require('../utils/viewerAccess');
 
 const TOOLS = {
   torque: 'Bolt Torquing Calculator',
   tension: 'Bolt Tensioning Calculator',
   reference: 'Engineering Reference Tool',
   expander: 'Tube Expander Selector',
+  'flange-viewer': '3D Flange Viewer',
 };
 
 // Drawings and specifications the US forms accept. The type comes from the file extension, never from
@@ -166,7 +168,9 @@ function createLeadController({ db, sendMail, limiter, log = console }) {
         }).catch((err) => log.error('Lead notification failed:', err.message));
       }
 
-      return res.status(201).json({ ok: true, id });
+      // The flange viewer also gets a token that lets it ask for the key to the encrypted 3D models.
+      const viewerToken = tool === 'flange-viewer' ? issueToken() : '';
+      return res.status(201).json({ ok: true, id, ...(viewerToken ? { viewerToken } : {}) });
     } catch (err) {
       return next(err);
     }
