@@ -196,3 +196,16 @@ test('stores the flange data sheet from /tools/flange-viewer', async () => {
   assert.equal(row.company, 'Acme Pipelines');
   assert.equal(JSON.parse(row.answers).job_no, 'J-1');
 });
+
+test('stores the pipe cutting and beveling form from /tools/pipe-cutting-beveling-form', async () => {
+  const s = start();
+  const r = await s.post({
+    questionnaire: 'pipe-cutting-beveling',
+    answers: { company: 'Acme Pipelines', email: 'asha@example.com', pipe_od: '24 in' },
+  });
+  s.close();
+  assert.equal(r.status, 201);
+  const row = s.inserted.questionnaire_submissions[0];
+  assert.equal(row.questionnaire, 'pipe-cutting-beveling');
+  assert.equal(row.company, 'Acme Pipelines');
+});
