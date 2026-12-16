@@ -8,6 +8,7 @@ const QUESTIONNAIRES = {
   'hot-tap': 'Hot Tap Questionnaire',
   'pipe-freezing': 'Pipe Freezing Questionnaire',
   'flange-data-sheet': 'Flange Application Data Sheet',
+  'pipe-cutting-beveling': 'Pipe Cutting and Beveling Machine Form',
 };
 
 // The hot tap questionnaire alone has about 130 answers once its "Other" boxes are counted.
