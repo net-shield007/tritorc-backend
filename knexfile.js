@@ -22,7 +22,8 @@ module.exports = {
     },
     pool: {
       min: 0,
-      max: 200
+      // DB_POOL_MAX lets the pool match the database's own limit (max_connections), which a small RDS instance keeps low.
+      max: Number(process.env.DB_POOL_MAX) || 200
     },
     acquireConnectionTimeout: 10000
   }
