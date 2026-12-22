@@ -14,17 +14,26 @@ until the content exists.
   WhatsApp number.
 - Noise: Arabic and Thai messages, keyboard mashing, software and supplier sales pitches.
 
-## Content to write (the team must supply the facts; none of it is in the repository)
-1. **Job applications** (question and answer): how to apply and where to send a CV. The careers page `/careers/jobs`
-   is already known to the assistant.
-2. **Office and factory locations.**
-3. **Agents and distributors by country** (the agents' own replies mention agents in several countries).
-4. **Company contact details** (e-mail, phone, WhatsApp) and whether the assistant may give them out.
-5. **Minimum order policy** (an agent mentioned a minimum order quantity for some tools).
-6. **Spare parts and service**: who to contact, what the team needs (model and serial number).
-7. **Data sheets, catalogues and CAD (STEP) files**: what can be shared and how.
-8. **Guidance** (always in front of the assistant): never state cutting times, torque values or pump pressures; send
-   those to the calculators or an engineer; job seekers are not sales leads.
+## Status of the content
+Drafted in `scripts/data/chat-knowledge-seed.js` (18 entries, each with its source) and loaded with
+`node scripts/chatSeedKnowledge.js`. Loaded into the LOCAL database only. Before loading it anywhere live, read the
+entries: what the assistant says to visitors is decided there.
+
+Done, from Tritorc's own catalogues: company overview, head office (Thane) address, phone and enquiry e-mail, factory
+(Pune), offices in the USA, UAE and Qatar, countries with a branch or distributor, job applications (careers page), and
+three guidance rules (job seekers, figures the assistant must not work out, contact details it may give).
+
+Drafted from how the Zendesk agents answered (check the wording): spare parts (ask for the tool model and serial
+number) and catalogues or data sheets (the team sends them).
+
+Still missing, only the team can supply:
+1. The names and contact details of the agents and distributors (the catalogue lists countries only). The assistant
+   offers to connect the visitor through the team.
+2. Whether the assistant may give a WhatsApp number (agents did; it is not in any catalogue, so it is left out).
+3. The HR e-mail for CVs, if applicants should e-mail rather than use the careers page. The agents' reply used one.
+4. Minimum order policy.
+5. What data sheets, catalogues and CAD (STEP) files can be shared, and how.
+6. The Product Leaflet and Testimonial Book (image-only PDFs, not loaded).
 
 ## Things the agents said that the assistant must NOT repeat unless the team confirms them
 A cutting time estimate for a pipe cutting machine, and a pump pressure worked out for a torque value. These came from
