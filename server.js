@@ -47,6 +47,9 @@ if (process.env.CHAT_ENABLED === 'true') {
     const client = new Anthropic();
     bot = require('./utils/chatBot').createClaudeBot({ client, kb, db: knex, model: process.env.CHAT_MODEL || undefined });
     extractFields = require('./utils/chatExtract').createExtractor({ client, model: process.env.CHAT_MODEL || undefined });
+  } else if (process.env.CHAT_SCRIPTED_BOT === 'yes' && process.env.NODE_ENV !== 'production') {
+    bot = require('./utils/chatScriptedBot').scriptedBot; // local testing only: keyword replies, no model, no cost
+    console.warn('CHAT_SCRIPTED_BOT=yes: the chat uses the scripted test bot, not the model.');
   } else {
     console.warn('CHAT_ENABLED but ANTHROPIC_API_KEY is not set: the chat bot will use its placeholder answer.');
   }

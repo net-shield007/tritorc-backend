@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const { newDb } = require('pg-mem');
 const chatMigration = require('../migrations/20261222100000_create_chat');
 const kbMigration = require('../migrations/20261222110000_create_chat_kb');
+const detailsMigration = require('../migrations/20261222140000_chat_visitor_details');
 const { reindex } = require('../utils/chatIndexer');
 const { createKnowledgeBase } = require('../utils/chatSearch');
 const bots = require('../utils/chatBot');
@@ -19,14 +20,15 @@ async function setup(rounds) {
   const knex = newDb().adapters.createKnex();
   await chatMigration.up(knex);
   await kbMigration.up(knex);
+  await detailsMigration.up(knex);
   await reindex({ db: knex, locales: ['en'], get: fakeCms(), log: quiet });
   const kb = createKnowledgeBase({ db: knex, refreshMs: 0 });
   const client = fakeClient(rounds);
   const bot = bots.createClaudeBot({ client, kb, db: knex, log: quiet });
   const [session] = await knex('chat_sessions').insert({ locale: 'en', page_url: '/torque-wrenches' }).returning('*');
-  const run = (text, history = []) => {
+  const run = (text, history = [], over = {}) => {
     const tokens = [];
-    return bot({ session, text, history, onToken: (t) => tokens.push(t) }).then((r) => ({ ...r, tokens }));
+    return bot({ session: { ...session, ...over }, text, history, onToken: (t) => tokens.push(t) }).then((r) => ({ ...r, tokens }));
   };
   return { knex, client, run, session };
 }
@@ -58,7 +60,7 @@ test('the model is asked with Haiku, low effort, a cached fixed prompt, a separa
   assert.equal(call.system[1].cache_control, undefined);
   assert.match(call.system[1].text, /page language en/);
   assert.match(call.system[1].text, /\/torque-wrenches/);
-  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool', 'start_form', 'request_human']);
+  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool', 'start_form', 'ask_resolved', 'create_lead', 'request_human']);
   assert.ok(call.tools.every((t) => t.strict === true && t.input_schema.additionalProperties === false));
   assert.deepEqual(call.messages, [{ role: 'user', content: 'Hi there, who are you?' }]);
   await s.knex.destroy();
@@ -267,5 +269,72 @@ test('start_form asks the chat to open the enquiry form, and only the "contact" 
 
 test('the fixed instructions tell the bot to call start_form and never to collect details itself', () => {
   assert.match(bots.SYSTEM_PROMPT, /start_form/);
-  assert.match(bots.SYSTEM_PROMPT, /Never ask for their name, email or phone/);
+  assert.match(bots.SYSTEM_PROMPT, /Do not ask for personal details yourself/);
+});
+
+// ---- resolved check and qualified leads -------------------------------------------------------------------------
+const KNOWN = { visitor_name: 'Priya Shah', visitor_email: 'priya@windcorp.example', visitor_company: 'Windcorp', consent_at: new Date() };
+const LEAD_CALL = { name: 'create_lead', input: { summary: 'Four 1500 Nm hydraulic wrenches for turbine bolts, needed by March.', intent: 'quote_request' } };
+
+test('ask_resolved is passed on to the chat, which shows the buttons; a FAQ answer asks it too', async () => {
+  const s = await setup([{ tools: [{ name: 'ask_resolved', input: {} }] }, { text: 'Use the 3/4 inch drive.' }]);
+  const r = await s.run('Which drive size for M24 bolts?');
+  assert.equal(r.askResolved, true);
+  assert.equal(JSON.parse(toolResult(s.client, 1).content).ok, true);
+  const faq = await setup([]);
+  assert.equal((await faq.run('Does the wrench need a reaction arm?')).askResolved, true);
+  await s.knex.destroy(); await faq.knex.destroy();
+});
+
+test('create_lead hands a qualified visitor to the chat only when their name and email are known', async () => {
+  const s = await setup([{ tools: [LEAD_CALL] }, { text: 'I have passed your details to our sales team.' }]);
+  const ok = await s.run('Quote me four 1500 Nm wrenches by March', [], KNOWN);
+  assert.deepEqual(ok.lead, { summary: LEAD_CALL.input.summary, intent: 'quote_request' });
+  assert.equal(JSON.parse(toolResult(s.client, 1).content).ok, true);
+
+  const none = await setup([{ tools: [LEAD_CALL] }, { text: 'Let me take a few details.' }]);
+  const refused = await none.run('Quote me four wrenches', [], {});
+  assert.equal(refused.lead, undefined);
+  const res = toolResult(none.client, 1);
+  assert.equal(res.is_error, true);
+  assert.match(res.content, /start_form/);
+
+  const again = await setup([{ tools: [LEAD_CALL] }, { text: 'Our team already has your enquiry.' }]);
+  const twice = await again.run('And two more please', [], { ...KNOWN, lead_ref: 'TR-C7' });
+  assert.equal(twice.lead, undefined);
+  assert.match(toolResult(again.client, 1).content, /already sent from this chat \(TR-C7\)/);
+  await s.knex.destroy(); await none.knex.destroy(); await again.knex.destroy();
+});
+
+test('create_lead checks what the model sends: a real summary and a known intent', async () => {
+  const s = await setup([{ tools: [{ name: 'create_lead', input: { summary: 'x', intent: 'quote_request' } }] }, { text: 'ok' }]);
+  assert.equal((await s.run('hello', [], KNOWN)).lead, undefined);
+  assert.equal(toolResult(s.client, 1).is_error, true);
+  const t = await setup([{ tools: [{ name: 'create_lead', input: { summary: 'Four wrenches for turbine bolts', intent: 'spam' } }] }, { text: 'ok' }]);
+  assert.equal((await t.run('hello', [], KNOWN)).lead, undefined);
+  assert.equal(toolResult(t.client, 1).is_error, true);
+  await s.knex.destroy(); await t.knex.destroy();
+});
+
+test('the model is told the visitor\'s first name and company, and whether their details are known', async () => {
+  const known = await setup([{ text: 'Hello Priya.' }]);
+  await known.run('Hi', [], KNOWN);
+  const ctx = known.client.calls[0].system[1].text;
+  assert.match(ctx, /first name is Priya and they are with Windcorp/);
+  assert.match(ctx, /already known.*use create_lead/);
+  assert.ok(!/Shah/.test(ctx), 'only the first name goes to the model');
+  assert.ok(!/windcorp\.example/.test(ctx), 'the email address does not go to the model');
+  const unknown = await setup([{ text: 'Hello.' }]);
+  await unknown.run('Hi');
+  assert.match(unknown.client.calls[0].system[1].text, /NOT known: use start_form/);
+  await known.knex.destroy(); await unknown.knex.destroy();
+});
+
+test('the fixed instructions cover the support flow, the resolved check and what makes a lead', () => {
+  assert.match(bots.SYSTEM_PROMPT, /do not introduce yourself again/);
+  assert.match(bots.SYSTEM_PROMPT, /call ask_resolved/);
+  assert.match(bots.SYSTEM_PROMPT, /Do not offer to connect them to a person unprompted/);
+  assert.match(bots.SYSTEM_PROMPT, /A qualified lead is a visitor who has shown real buying intent/);
+  assert.match(bots.SYSTEM_PROMPT, /Do not create a lead for/);
+  assert.match(bots.SYSTEM_PROMPT, /create_lead only once per chat/);
 });

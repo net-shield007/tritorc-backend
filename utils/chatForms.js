@@ -273,7 +273,7 @@ async function start({ db, session, formType, productName, extract, text, now = 
   await db('chat_form_drafts').where({ session_id: session.id }).whereIn('status', ACTIVE).update({ status: 'abandoned', updated_at: db.fn.now() });
 
   const state = fresh({ productSlug, productName: productName || (productSlug ? humanise(productSlug) : null) });
-  const known = { fullName: session.visitor_name, email: session.visitor_email, phone: session.visitor_phone };
+  const known = { fullName: session.visitor_name, email: session.visitor_email, phone: session.visitor_phone, company: session.visitor_company };
   let usage = { input: 0, output: 0 };
   if (extract && text) {
     try {
@@ -375,7 +375,7 @@ async function submit({ db, session, draft, sendMail, log = console, notifyTo = 
     await db('chat_handoffs').where({ session_id: session.id, status: 'callback' }).update({ callback: JSON.stringify({ ref, name: state.values.fullName, email: state.values.email, phone: state.values.phone || null, prefers: state.values.preferredContactMethod, time: state.values.callbackTime || null, message: state.values.message }) });
   }
   await db('chat_sessions').where({ id: session.id }).update({
-    visitor_name: state.values.fullName, visitor_email: state.values.email, visitor_phone: state.values.phone || session.visitor_phone || null, consent_at: now,
+    visitor_name: state.values.fullName, visitor_email: state.values.email, visitor_phone: state.values.phone || session.visitor_phone || null, visitor_company: state.values.company || session.visitor_company || null, lead_ref: ref, consent_at: now,
   });
 
   const v = state.values;
@@ -399,7 +399,57 @@ async function submit({ db, session, draft, sendMail, log = console, notifyTo = 
   };
 }
 
+// ---- a lead the assistant qualified ------------------------------------------------------------------------------
+// The visitor gave their name, email and consent when the chat started, so a qualified enquiry needs no form: the
+// assistant describes the need, and this saves it exactly where the website's own forms save theirs, once per
+// chat, then emails the visitor a receipt and the sales team a note. Returns { ref } or { existing: ref }.
+const INTENTS = ['quote_request', 'purchase_intent', 'project'];
+const INTENT_LABEL = { quote_request: 'asked for a quotation', purchase_intent: 'wants to buy', project: 'has a project that needs our tools or services' };
+
+async function createLead({ db, session, summary, intent, sendMail, log = console, notifyTo = process.env.CHAT_LEAD_NOTIFY_TO }) {
+  if (!session.visitor_email || !session.visitor_name || !session.consent_at) return { error: 'no_details' };
+  const text = cleanText(summary, 1500);
+  if (text.length < 10) return { error: 'no_summary' };
+  const already = session.lead_ref
+    || (await db('contact_submissions').where({ chat_session_id: session.id }).first('id'))
+    || (await db('product_contact_submissions').where({ chat_session_id: session.id }).first('id'));
+  if (already) return { existing: session.lead_ref || true };
+
+  const why = INTENT_LABEL[intent] || INTENT_LABEL.quote_request;
+  const product = session.product_slug ? humanise(session.product_slug) : null;
+  const form = session.product_slug ? FORMS.product : FORMS.contact;
+  const state = fresh({ productSlug: session.product_slug || null, productName: product });
+  state.values = { fullName: session.visitor_name, email: session.visitor_email, phone: session.visitor_phone || undefined, company: session.visitor_company || undefined, message: `${text}\n\nQualified by the chat assistant: the visitor ${why}.`, preferredContactMethod: 'email' };
+  const row = rowFor(form, state, session);
+  if (form.id === 'contact') { row.location = session.country || 'Not Specified'; row.subject = 'Qualified lead from the website chat'; }
+  let ref;
+  try {
+    const rows = await db(form.table).insert(row).returning('id');
+    const first = rows[0];
+    ref = `${form.ref}${typeof first === 'object' && first !== null ? first.id : first}`;
+  } catch (err) {
+    log.error('chat lead: could not save the lead:', err.message);
+    return { error: 'save_failed' };
+  }
+  await db('chat_sessions').where({ id: session.id }).update({ lead_ref: ref });
+  if (sendMail) {
+    await sendMail({
+      to: session.visitor_email, subject: `We received your enquiry (${ref})`,
+      text: `Hello ${session.visitor_name},\n\nThank you for contacting Tritorc. We have received your enquiry and our team will get back to you by email.\n\nYour reference: ${ref}\n\nWhat we noted:\n${text}\n\nTritorc`,
+    }).catch((err) => log.error('chat lead: confirmation email failed:', err.message));
+    if (notifyTo) {
+      await sendMail({
+        to: notifyTo, subject: `Qualified chat lead ${ref}: ${session.visitor_name}`,
+        text: [`${product ? `Product: ${product}\n` : ''}Name: ${session.visitor_name}`, `Email: ${session.visitor_email}`, `Phone: ${session.visitor_phone || '-'}`, `Company: ${session.visitor_company || '-'}`,
+          `Country: ${session.country || '-'}`, `Why qualified: the visitor ${why}.`, '', text, '', `Chat #${session.id}`].join('\n'),
+      }).catch((err) => log.error('chat lead: team notification failed:', err.message));
+    }
+  }
+  return { ref };
+}
+
 module.exports = {
+  createLead, INTENTS,
   FORMS, validators, date, choice, handle, readState, fresh, nextField, askStep, reviewStep, rowFor, currentPrompt,
   activeDraft, start, handleMessage, submit, PRIVACY_URL, looksLikeQuestion,
 };

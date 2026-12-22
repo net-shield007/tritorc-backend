@@ -1,11 +1,13 @@
 // Public website chat API for visitors. Mounted at /api/chat (before the 100 MB body parser: it has its own
 // small limit). Only mounted when CHAT_ENABLED=true.
 //
-//   POST /session    start a chat -> { token, session }            (rate limited, honeypot, optional Turnstile)
+//   POST /session    start a chat -> { token, session }            (rate limited, honeypot, optional Turnstile). Takes the
+//                    visitor's name, email, phone, company and consent; greet:true saves the assistant's introduction as the first message
 //   GET  /messages   the chat so far + its mode                    (Bearer token; ?after=<message id>)
 //   POST /message    visitor says something -> the bot answers over the stream, or an agent sees it
 //   GET  /stream     server-sent events: message, token, mode, ready, reconnect (Bearer token)
 //   POST /form/start   open an enquiry form in the chat ({ form: 'product' | 'contact' }), for a "Get a quote" button
+//   POST /choice     the visitor pressed a button the assistant showed ("Yes, resolved", "Connect me with a person" ...)
 //   POST /handoff   ask for a person ("Talk to a person" button); POST /handoff/cancel goes back to the bot
 //   POST /end        the visitor ends the chat
 //   POST /feedback   thumbs up or down on a bot answer (Bearer token)
@@ -28,6 +30,9 @@ const forms = require('../utils/chatForms');
 const { createHandoff } = require('../utils/chatHandoff');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
+const greeting = (first) => `Hi${first ? ` ${first}` : ''}, I am Tritorc's virtual assistant. I can answer questions about our bolting tools, tube tools, machining services and calculators, help you work out what is going wrong, and pass an enquiry to our team. What is the problem, or what do you need help with?`;
+const RESOLVED_CHOICES = { kind: 'resolved', options: [{ id: 'resolved_yes', label: 'Yes, resolved' }, { id: 'resolved_no', label: 'No, not yet' }] };
+const HANDOFF_CHOICES = { kind: 'handoff', options: [{ id: 'human', label: 'Connect me with a person' }, { id: 'continue', label: 'Tell the assistant more' }] };
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
 const HISTORY_TURNS = 12;
 
@@ -95,9 +100,15 @@ function buildRouter(deps = {}) {
       visitor_name: chat.clean(body.name, 200) || null,
       visitor_email: email && isValidEmail(email) ? email : null,
       visitor_phone: chat.clean(body.phone, 60) || null,
+      visitor_company: chat.clean(body.company, 200) || null,
       consent_at: body.consent === true ? now() : null,
     };
     const [session] = await db('chat_sessions').insert(row).returning('*');
+    // The assistant introduces itself: a real message in the chat, so the agent who later reads it sees the whole story.
+    if (body.greet === true) {
+      const first = (session.visitor_name || '').split(/\s+/)[0];
+      await chat.addMessage(db, session.id, { sender: 'bot', body: greeting(first), meta: { event: 'greeting' } });
+    }
     const token = chat.signToken('visitor', { sid: session.id }, '24h');
     res.status(201).json({ token, session: { id: session.id, mode: session.mode } });
   }));
@@ -173,10 +184,14 @@ function buildRouter(deps = {}) {
     let replyRow;
     let formToStart = null;
     let humanReason = null;
+    let leadToSend = null;
+    let askResolved = false;
     try {
       const result = await bot({ session, text, history, onToken: streamer.push });
       if (result.startForm && !reprompt) formToStart = result.startForm;
       if (result.requestHuman) humanReason = result.requestHuman;
+      if (result.lead && !result.requestHuman) leadToSend = result.lead;
+      askResolved = !!result.askResolved && !result.requestHuman && !result.startForm && !result.lead;
       await streamer.end();
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
@@ -194,11 +209,32 @@ function buildRouter(deps = {}) {
       if (humanReason) await connectToPerson(session, humanReason, text);
       else if (reprompt) await storeBot(sid, [reprompt]);
       else if (formToStart) await openForm(session, formToStart, text);
+      else if (leadToSend) await sendLead(session, leadToSend);
+      else if (askResolved && !(await askedRecently(sid))) await storeBot(sid, [{ body: 'Has that resolved your question?', meta: { choices: RESOLVED_CHOICES } }]);
     } catch (err) {
       log.error('chat: could not continue the form:', err.message);
     }
     res.status(201).json({ id: visitorMsg.id, replyId: replyRow.id });
   }));
+
+  // True when the visitor was already asked "has that resolved your question?" in the last few messages.
+  async function askedRecently(sid) {
+    const rows = await db('chat_messages').where({ session_id: sid }).whereIn('sender', ['visitor', 'bot']).orderBy('id', 'desc').limit(6).select('meta');
+    return rows.some((r) => chat.asJson(r.meta, {}).choices);
+  }
+
+  // The assistant judged the visitor a qualified lead: save it where the website's forms save theirs, once per chat,
+  // and tell the visitor the reference.
+  async function sendLead(session, lead) {
+    const out = await forms.createLead({ db, session, summary: lead.summary, intent: lead.intent, sendMail, log });
+    if (out.ref) {
+      return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
+    }
+    if (out.error === 'save_failed' || out.error === 'no_details') {
+      return storeBot(session.id, [{ body: 'Sorry, I could not pass your enquiry on just now. Please use the contact form at /contact-us, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
+    }
+    return null; // already sent from this chat: the assistant has said so
+  }
 
   // Opens an enquiry form: saves the first question (or the review card, if the visitor's words already covered
   // everything) as a bot message. Extraction runs on the visitor's own words only and spends a few tokens.
@@ -216,6 +252,39 @@ function buildRouter(deps = {}) {
     if (out.available === false) await openForm(session, 'callback', text);
     return out;
   }
+
+  // A button the assistant showed: "Has that resolved your question?" -> yes / no, then "connect me with a person" or
+  // "tell the assistant more". Only the buttons on the latest message work, and nothing here calls the model.
+  router.post('/choice', visitorOnly, wrap(async (req, res) => {
+    const sid = req.visitor.sid;
+    const hit = sessionLimit.take(`s:${sid}`);
+    if (!hit.allowed) return tooMany(res, hit.retryAfterSec);
+    const id = chat.clean((req.body || {}).id, 40);
+    const session = await db('chat_sessions').where({ id: sid }).first();
+    if (!session) return res.status(404).json({ error: 'Chat not found.' });
+    if (session.mode === 'closed') return res.status(409).json({ error: 'This chat has ended.', code: 'closed' });
+    if (session.mode !== 'bot') return res.status(409).json({ error: 'You are already talking to our team.', code: 'not_bot' });
+    const last = await db('chat_messages').where({ session_id: sid }).whereIn('sender', ['visitor', 'bot', 'agent']).orderBy('id', 'desc').first();
+    const choices = last ? chat.asJson(last.meta, {}).choices : null;
+    const option = choices && choices.options.find((o) => o.id === id);
+    if (!option) return res.status(409).json({ error: 'That choice is no longer available.', code: 'stale' });
+
+    const said = await chat.addMessage(db, sid, { sender: 'visitor', body: option.label });
+    await announce({ ch: channel(sid), type: 'message', id: said.id });
+    let reply = null;
+    if (id === 'resolved_yes') {
+      await db('chat_sessions').where({ id: sid }).update({ resolution: 'resolved', resolved_at: now() });
+      reply = await storeBot(sid, [{ body: 'Great, I am glad that is sorted. Is there anything else I can help you with?', meta: { event: 'resolved' } }]);
+    } else if (id === 'resolved_no') {
+      await db('chat_sessions').where({ id: sid }).update({ resolution: 'unresolved', resolved_at: now() });
+      reply = await storeBot(sid, [{ body: 'I am sorry I have not fully sorted that out. I can connect you with someone from our team, or you can tell me a bit more and I will try again.', meta: { choices: HANDOFF_CHOICES } }]);
+    } else if (id === 'continue') {
+      reply = await storeBot(sid, [{ body: 'Of course. What else can you tell me about it?', meta: { event: 'continue' } }]);
+    } else if (id === 'human') {
+      await connectToPerson(await db('chat_sessions').where({ id: sid }).first(), 'unresolved', '');
+    }
+    res.status(201).json({ id: said.id, replyId: reply ? reply.id : undefined });
+  }));
 
   // The widget's "Talk to a person" button.
   router.post('/handoff', visitorOnly, wrap(async (req, res) => {

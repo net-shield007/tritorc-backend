@@ -52,3 +52,11 @@ Stop and remove the database: `docker compose -f docker-compose.chat-local.yml d
   100 connections and only 173 streams opened. Set `DB_POOL_MAX` below the database's `max_connections` in production
   (a small RDS instance allows far fewer than 100), because the same database serves the rest of the website.
 * Known gaps: the real assistant (needs the AI key), App Runner's own connection limits and time limits, and RDS.
+
+## Trying the assistant's flow without an Anthropic key
+
+Start the backend with `CHAT_SCRIPTED_BOT=yes` (ignored when `NODE_ENV=production`). A scripted stand-in for the model then
+answers by keyword: "quote" / "price" / "buy" creates a qualified lead (or opens the form if the visitor's email is not known),
+"person" connects a person, and "wrench", "torque", "leak", "problem" or "help" gives an answer followed by
+"Has that resolved your question?". It is for trying the chat's flow only; the real model's judgement (when to ask, what
+counts as qualified) needs a real key and `scripts/chatEval.js`.

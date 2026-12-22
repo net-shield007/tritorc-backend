@@ -138,7 +138,7 @@ function buildRouter(deps = {}) {
   }));
 
   // ---- the queue --------------------------------------------------------------------------------------------
-  const cardFields = ['h.id as handoffId', 'h.reason', 'h.team', 'h.requested_at', 'h.accepted_at', 'h.agent_id', 's.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.country', 's.summary', 's.last_message_at', 'a.name as agentName'];
+  const cardFields = ['h.id as handoffId', 'h.reason', 'h.team', 'h.requested_at', 'h.accepted_at', 'h.agent_id', 's.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.last_message_at', 'a.name as agentName'];
   const base = () => db('chat_handoffs as h').join('chat_sessions as s', 's.id', 'h.session_id').leftJoin('chat_agents as a', 'a.id', 'h.agent_id');
   const card = (r) => ({ ...r, waitingSeconds: Math.max(0, Math.round((now().getTime() - new Date(r.requested_at).getTime()) / 1000)) });
 
@@ -167,7 +167,7 @@ function buildRouter(deps = {}) {
     return session;
   };
   const mayAct = (req, session) => session.mode === 'human' && (session.assigned_agent_id === req.agent.id || req.agent.role === 'supervisor');
-  const visibleSession = (s) => ({ id: s.id, mode: s.mode, locale: s.locale, country: s.country, pageUrl: s.page_url, productSlug: s.product_slug, name: s.visitor_name, email: s.visitor_email, phone: s.visitor_phone, assignedAgentId: s.assigned_agent_id, summary: s.summary, startedAt: s.created_at, lastMessageAt: s.last_message_at });
+  const visibleSession = (s) => ({ id: s.id, mode: s.mode, locale: s.locale, country: s.country, pageUrl: s.page_url, productSlug: s.product_slug, name: s.visitor_name, email: s.visitor_email, phone: s.visitor_phone, company: s.visitor_company, resolution: s.resolution, leadRef: s.lead_ref, assignedAgentId: s.assigned_agent_id, summary: s.summary, startedAt: s.created_at, lastMessageAt: s.last_message_at });
 
   router.get('/sessions/:id', wrap(async (req, res) => {
     const session = await load(req, res);
