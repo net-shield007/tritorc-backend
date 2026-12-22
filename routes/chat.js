@@ -5,6 +5,7 @@
 //   GET  /messages   the chat so far + its mode                    (Bearer token; ?after=<message id>)
 //   POST /message    visitor says something -> the bot answers over the stream, or an agent sees it
 //   GET  /stream     server-sent events: message, token, mode, ready, reconnect (Bearer token)
+//   POST /form/start   open an enquiry form in the chat ({ form: 'product' | 'contact' }), for a "Get a quote" button
 //   POST /end        the visitor ends the chat
 //   POST /feedback   thumbs up or down on a bot answer (Bearer token)
 //   POST /reindex    re-reads the CMS into the bot's knowledge (header x-reindex-key; for the CMS webhook and cron)
@@ -21,6 +22,7 @@ const chat = require('../utils/chat');
 const { createRateLimiter } = require('../utils/rateLimit');
 const { ipCountryCode } = require('../utils/ipCountry');
 const { isValidEmail } = require('../utils/mailer');
+const forms = require('../utils/chatForms');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
@@ -40,6 +42,10 @@ function buildRouter(deps = {}) {
   const sessionLimit = deps.sessionLimiter || createRateLimiter({ limit: 15, windowMs: 60 * 1000 });
   const ipLimit = deps.ipLimiter || createRateLimiter({ limit: 60, windowMs: 60 * 1000 });
   const verifyTurnstile = deps.verifyTurnstile || defaultTurnstile;
+  // Confirmation and team emails go out only where mail is set up; without it the enquiry is still saved.
+  const mailer = require('../utils/mailer');
+  const sendMail = deps.sendMail !== undefined ? deps.sendMail : (mailer.isConfigured() ? mailer.sendMail : null);
+  const extractFields = deps.extractFields;
   const visitorOnly = chat.requireToken('visitor', 'visitor');
 
   router.use(express.json({ limit: '16kb' }));
@@ -51,6 +57,15 @@ function buildRouter(deps = {}) {
   };
   const channel = (sid) => `s:${sid}`;
   const announce = (event) => bus.publish(event).catch((err) => log.error('chat: could not announce', err.message));
+  // Saves what the form assistant says as bot messages (a question, the review card ...) and announces each.
+  const storeBot = async (sid, replies) => {
+    let last = null;
+    for (const r of replies) {
+      last = await chat.addMessage(db, sid, { sender: 'bot', body: r.body, meta: r.meta || {} });
+      await announce({ ch: channel(sid), type: 'message', id: last.id });
+    }
+    return last;
+  };
 
   // ---- start a chat -----------------------------------------------------------------------------------------
   router.post('/session', wrap(async (req, res) => {
@@ -116,6 +131,19 @@ function buildRouter(deps = {}) {
       return res.status(201).json({ id: visitorMsg.id });
     }
 
+    // An open enquiry form takes the visitor's words as its answers: no model call, so no cost. A question that
+    // is not an answer ("what is the delivery time?") goes to the bot below, and the form's question follows it.
+    let reprompt = null;
+    const draft = await forms.activeDraft(db, sid);
+    if (draft) {
+      const out = await forms.handleMessage({ db, session, draft, text, now: now(), sendMail, log });
+      if (!out.pass) {
+        const last = await storeBot(sid, out.replies);
+        return res.status(201).json({ id: visitorMsg.id, replyId: last ? last.id : undefined, form: true });
+      }
+      reprompt = out.reprompt;
+    }
+
     const budget = await chat.checkBudget(db, now());
     if (!budget.ok) {
       const reply = await chat.addMessage(db, sid, { sender: 'bot', body: CAPPED_REPLY, meta: { capped: budget.reason } });
@@ -128,8 +156,10 @@ function buildRouter(deps = {}) {
     const streamId = `b${now().getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
     const streamer = makeStreamer(bus, channel(sid), streamId, log);
     let replyRow;
+    let formToStart = null;
     try {
       const result = await bot({ session, text, history, onToken: streamer.push });
+      if (result.startForm && !reprompt) formToStart = result.startForm;
       await streamer.end();
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
@@ -141,7 +171,38 @@ function buildRouter(deps = {}) {
       replyRow = await chat.addMessage(db, sid, { sender: 'bot', body: FALLBACK_REPLY, meta: { streamId, error: true } });
     }
     await announce({ ch: channel(sid), type: 'message', id: replyRow.id });
+
+    // After the answer: the open form asks its question again, or the bot has just offered a new form.
+    try {
+      if (reprompt) await storeBot(sid, [reprompt]);
+      else if (formToStart) await openForm(session, formToStart, text);
+    } catch (err) {
+      log.error('chat: could not continue the form:', err.message);
+    }
     res.status(201).json({ id: visitorMsg.id, replyId: replyRow.id });
+  }));
+
+  // Opens an enquiry form: saves the first question (or the review card, if the visitor's words already covered
+  // everything) as a bot message. Extraction runs on the visitor's own words only and spends a few tokens.
+  async function openForm(session, formType, text) {
+    const started = await forms.start({ db, session, formType, text, extract: extractFields, now: now() });
+    if (started.usage && (started.usage.input || started.usage.output)) await chat.recordUsage(db, { messages: 0, input: started.usage.input, output: started.usage.output }, now());
+    return storeBot(session.id, started.replies);
+  }
+
+  // The widget's "Get a quote" button: opens a form without going through the bot.
+  router.post('/form/start', visitorOnly, wrap(async (req, res) => {
+    const sid = req.visitor.sid;
+    const hit = sessionLimit.take(`s:${sid}`);
+    if (!hit.allowed) return tooMany(res, hit.retryAfterSec);
+    const formType = (req.body || {}).form;
+    if (!forms.FORMS[formType]) return res.status(400).json({ error: 'Unknown form.', code: 'unknown_form' });
+    const session = await db('chat_sessions').where({ id: sid }).first();
+    if (!session) return res.status(404).json({ error: 'Chat not found.' });
+    if (session.mode !== 'bot') return res.status(409).json({ error: 'You are already talking to our team. Tell them what you need, or ask for the enquiry form later.', code: 'not_bot' });
+    if (formType === 'product' && !session.product_slug) return res.status(400).json({ error: 'Open this chat from a product page to ask about a product, or use the general enquiry.', code: 'no_product' });
+    const last = await openForm(session, formType, '');
+    res.status(201).json({ replyId: last ? last.id : undefined });
   }));
 
   // ---- the visitor ends the chat ----------------------------------------------------------------------------

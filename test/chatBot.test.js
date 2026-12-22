@@ -58,7 +58,7 @@ test('the model is asked with Haiku, low effort, a cached fixed prompt, a separa
   assert.equal(call.system[1].cache_control, undefined);
   assert.match(call.system[1].text, /page language en/);
   assert.match(call.system[1].text, /\/torque-wrenches/);
-  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool']);
+  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool', 'start_form']);
   assert.ok(call.tools.every((t) => t.strict === true && t.input_schema.additionalProperties === false));
   assert.deepEqual(call.messages, [{ role: 'user', content: 'Hi there, who are you?' }]);
   await s.knex.destroy();
@@ -237,4 +237,35 @@ test('the placeholder bot still works when there is no API key', async () => {
   const tokens = [];
   const r = await bots.placeholderBot({ onToken: (t) => tokens.push(t) });
   assert.equal(tokens.join(''), r.text);
+});
+
+test('start_form asks the chat to open the enquiry form, and only the "contact" form is allowed off a product page', async () => {
+  const s = await setup([
+    { tools: [{ name: 'start_form', input: { form: 'contact' } }] },
+    { text: 'I will ask a few quick questions.' },
+  ]);
+  const out = await s.run('Can I get a quotation for two wrenches?');
+  assert.equal(out.startForm, 'contact');
+  assert.match(out.text, /few quick questions/);
+  assert.equal(JSON.parse(toolResult(s.client, 1).content).ok, true);
+  await s.knex.destroy();
+
+  const wrong = await setup([
+    { tools: [{ name: 'start_form', input: { form: 'product' } }] },
+    { text: 'Let me start the general enquiry instead.' },
+  ]);
+  const out2 = await wrong.run('I want a quote');
+  assert.equal(out2.startForm, undefined);
+  assert.equal(toolResult(wrong.client, 1).is_error, true);
+  await wrong.knex.destroy();
+
+  const bad = await setup([{ tools: [{ name: 'start_form', input: { form: 'newsletter' } }] }, { text: 'Sorry.' }]);
+  assert.equal((await bad.run('hello')).startForm, undefined);
+  assert.equal(toolResult(bad.client, 1).is_error, true);
+  await bad.knex.destroy();
+});
+
+test('the fixed instructions tell the bot to call start_form and never to collect details itself', () => {
+  assert.match(bots.SYSTEM_PROMPT, /start_form/);
+  assert.match(bots.SYSTEM_PROMPT, /Never ask for their name, email or phone/);
 });
