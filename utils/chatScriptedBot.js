@@ -3,10 +3,12 @@
 //   "quote", "price", "buy"  a qualified lead (or the enquiry form when the visitor's email is not known)
 //   "person", "manager"      connects a person
 //   "wrench", "torque", "leak", "problem", "help"   an answer, then "has that resolved your question?"
+// With a knowledge base (createScriptedBot({ kb })) it first looks the question up the way the real bot does: a team
+// question-and-answer that matches is given as it is, otherwise the best search result is quoted.
 // Anything else gets a short reply. It is switched on only with CHAT_SCRIPTED_BOT=yes outside production.
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function scriptedBot({ session, text, onToken = () => {} }) {
+const createScriptedBot = ({ kb } = {}) => async function bot({ session, text, onToken = () => {} }) {
   const t = String(text).toLowerCase();
   const out = {};
   let reply = 'I can help with Tritorc tools. Tell me what is going wrong or what you need, for example a torque wrench, or say "quote" to send an enquiry.';
@@ -16,6 +18,9 @@ async function scriptedBot({ session, text, onToken = () => {} }) {
       reply = 'Thank you, that is clear. I have passed your details to our sales team, who will contact you by email.';
       out.lead = { summary: `Visitor said: ${String(text).slice(0, 400)}`, intent: 'quote_request' };
     } else { reply = 'Happy to help with that. I will ask a few quick questions.'; out.startForm = session.product_slug ? 'product' : 'contact'; }
+  } else if (kb && (await lookup(kb, session, text, out))) {
+    reply = out.reply;
+    delete out.reply;
   } else if (/wrench|torque|leak|problem|help|broken|not working/.test(t)) {
     reply = 'Our hydraulic torque wrenches cover a wide range. First check the hose couplings are fully seated, then see the [torque wrenches](/torque-wrenches) page, or use the **bolt torquing calculator**.';
     out.sources = [{ title: 'Torque wrenches', url: '/torque-wrenches' }];
@@ -23,6 +28,26 @@ async function scriptedBot({ session, text, onToken = () => {} }) {
   }
   for (const word of reply.split(/(?<= )/)) { onToken(word); await sleep(15); }
   return { text: reply, usage: { input: 10, output: 10 }, ...out };
+};
+
+// Fills out.reply and out.sources from the knowledge base; false when it knows nothing about the question.
+async function lookup(kb, session, text, out) {
+  const locale = session.locale || 'en';
+  const faq = await kb.matchFaq(text, { locale });
+  if (faq) {
+    out.reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
+    out.sources = faq.url ? [{ title: faq.title, url: faq.url }] : [];
+    out.askResolved = true;
+    return true;
+  }
+  const [best] = await kb.search(text, { locale, limit: 1, excerptChars: 450 });
+  if (!best) return false;
+  out.reply = `${best.text}${best.url ? `\n\nMore on [${best.title}](${best.url}).` : ''}`;
+  out.sources = best.url ? [{ title: best.title, url: best.url }] : [];
+  out.askResolved = true;
+  return true;
 }
 
-module.exports = { scriptedBot };
+const scriptedBot = createScriptedBot();
+
+module.exports = { scriptedBot, createScriptedBot };

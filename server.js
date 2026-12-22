@@ -48,7 +48,7 @@ if (process.env.CHAT_ENABLED === 'true') {
     bot = require('./utils/chatBot').createClaudeBot({ client, kb, db: knex, model: process.env.CHAT_MODEL || undefined });
     extractFields = require('./utils/chatExtract').createExtractor({ client, model: process.env.CHAT_MODEL || undefined });
   } else if (process.env.CHAT_SCRIPTED_BOT === 'yes' && process.env.NODE_ENV !== 'production') {
-    bot = require('./utils/chatScriptedBot').scriptedBot; // local testing only: keyword replies, no model, no cost
+    bot = require('./utils/chatScriptedBot').createScriptedBot({ kb }); // local testing only: keyword replies, no model, no cost
     console.warn('CHAT_SCRIPTED_BOT=yes: the chat uses the scripted test bot, not the model.');
   } else {
     console.warn('CHAT_ENABLED but ANTHROPIC_API_KEY is not set: the chat bot will use its placeholder answer.');
@@ -57,7 +57,7 @@ if (process.env.CHAT_ENABLED === 'true') {
   const reindex = () => require('./utils/chatIndexer').reindex({ db: knex, locales });
   app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus, bot, reindex, extractFields }));
   // The agents' side: login, queue, replies. Its own tokens, its own table of logins.
-  app.use('/api/chat-admin', logger, require('./routes/chatAdmin')({ db: knex, bus: chatBus }));
+  app.use('/api/chat-admin', logger, require('./routes/chatAdmin')({ db: knex, bus: chatBus, kb }));
 }
 
 app.use(bodyParser.json({ limit: '100mb' }));

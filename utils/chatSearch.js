@@ -8,6 +8,8 @@
 //   await kb.matchFaq('How do I clean the tube?', { locale: 'en' })   // a stored answer, or null
 //   await kb.reload()
 
+const { guidanceText } = require('./chatKnowledge');
+
 const STOPWORDS = new Set((
   'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
   'please so than that the their them then there these they this to us was we were what when where which who why will ' +
@@ -67,7 +69,8 @@ function scoreAll(index, queryTerms) {
       const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
       score += idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + B * (doc.len / index.avgLen))));
     }
-    if (score > 0) scored.push({ doc, score });
+    // What the team wrote for the assistant is the most deliberate content: it ranks a little above the CMS copy.
+    if (score > 0) scored.push({ doc, score: doc.row.source_type === 'article' ? score * 1.25 : score });
   }
   return scored.sort((a, b) => b.score - a.score);
 }
@@ -79,6 +82,7 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
   let version = null;
   let checkedAt = 0;
   let loading = null;
+  let guidance = [];
 
   async function currentVersion() {
     const row = await db('chat_kb_meta').where({ key: 'kb_version' }).first();
@@ -95,6 +99,9 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     }
     const next = new Map();
     for (const [locale, list] of byLocale) next.set(locale, buildIndex(list));
+    let rules = [];
+    try { rules = await db('chat_kb_articles').where({ kind: 'guidance', active: true }).orderBy('id').select('locale', 'title', 'body'); } catch { /* the table arrives with a migration */ }
+    guidance = rules;
     indexes = next;
     version = v;
     checkedAt = now();
@@ -129,6 +136,13 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
 
   return {
     async reload() { await load(); },
+    // The team's standing guidance for the assistant (English plus the visitor's language), as one text block.
+    async guidance(locale = 'en') {
+      await ensure();
+      const want = baseLocale(locale);
+      return guidanceText(guidance.filter((g) => g.locale === 'en' || g.locale === want));
+    },
+
     async size() { await ensure(); let n = 0; for (const i of indexes.values()) n += i.docs.length; return n; },
 
     // Best chunks for a question: [{ title, url, heading, kind, text, score }]. One result per source page, so a

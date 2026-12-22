@@ -33,7 +33,7 @@ const SYSTEM_PROMPT = `You are Tritorc's virtual assistant on tritorc.com. Trito
 How to help
 - First understand what the visitor needs or what is going wrong. If it is not clear, ask ONE short clarifying question at a time (the tool, the bolt or tube size, the torque, the industry, what they have already tried). Do not ask for several things at once.
 - Then give practical help: answer the question, or give the steps, the options or the right page. Keep replies short: a few sentences or a short list.
-- Use only what the search_knowledge tool returns for anything about Tritorc, its products, services, industries or tools: search before answering. If the results do not cover the question, say you do not have that information and point to the contact page: /contact-us. Never fill the gap from general knowledge about Tritorc or its competitors.
+- Use only what the search_knowledge tool returns for anything about Tritorc, its products, services, industries or tools: search before answering. If the first search finds nothing useful, search once more with different keywords (the product or tool name, a synonym, the part of the question that matters) before giving up. Answers the Tritorc team wrote for you appear among the results; prefer them. The "Guidance from the Tritorc team" section, when there is one, is also something you may rely on. If the results do not cover the question, say you do not have that information and point to the contact page: /contact-us. Never fill the gap from general knowledge about Tritorc or its competitors.
 - General engineering background (what a torque wrench is, what a unit means) may be given briefly, but any specific figure, model or capability must come from the search results.
 - Link to pages with markdown links, using only the URLs returned by search_knowledge (paths such as /torque-wrenches/example). Never write any other URL.
 - Reply in the language the visitor writes in. You may use their first name occasionally, not in every message.
@@ -62,7 +62,7 @@ Before calling a tool, do not write any text: call it first, then answer.`;
 const TOOLS = [
   {
     name: 'search_knowledge',
-    description: 'Search the Tritorc website content (products, product categories, specifications, FAQs, industries, blog articles, calculators and tools). Returns up to 5 matching pages with an excerpt and the page URL. Use short keyword queries.',
+    description: 'Search the Tritorc knowledge base: website content (products, product categories, specifications, FAQs, industries, blog articles, calculators and tools) and articles and answers written by the Tritorc team. Returns up to 5 matching pages with an excerpt and the page URL. Use short keyword queries.',
     input_schema: {
       type: 'object',
       properties: { query: { type: 'string', description: 'Keywords to search for, for example "hydraulic torque wrench 1500 Nm" or "tube expander boiler".' } },
@@ -195,11 +195,11 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
       if (query.length < 2) return { is_error: true, content: 'query must be a non-empty string' };
       ctx.searched = true;
       const results = await kb.search(query, { locale: ctx.locale, limit: 5 });
-      for (const r of results) { ctx.allowed.add(normalizeUrl(r.url)); ctx.titles.set(normalizeUrl(r.url), r.title); }
+      for (const r of results) if (r.url) { ctx.allowed.add(normalizeUrl(r.url)); ctx.titles.set(normalizeUrl(r.url), r.title); }
       if (results.length) ctx.found = true;
       return {
         content: JSON.stringify(results.length
-          ? { results: results.map((r) => ({ title: r.title, url: r.url, section: r.heading, text: r.text })) }
+          ? { results: results.map((r) => ({ title: r.title, url: r.url || undefined, section: r.heading, text: r.text })) }
           : { results: [], note: 'Nothing found. Tell the visitor you do not have this information and point to /contact-us.' }),
       };
     }
@@ -243,9 +243,9 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     // 1. A near-identical FAQ question is answered without the model.
     const faq = await kb.matchFaq(text, { locale });
     if (faq) {
-      const reply = `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).`;
+      const reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
       for (const part of reply.split(/(?<=\s)/)) { onToken(part); await sleep(8); }
-      return { text: reply, usage: { input: 0, output: 0 }, sources: [{ title: faq.title, url: faq.url }], askResolved: true };
+      return { text: reply, usage: { input: 0, output: 0 }, sources: faq.url ? [{ title: faq.title, url: faq.url }] : [], askResolved: true };
     }
 
     // 2. Everything else: the model, with search.
@@ -257,8 +257,10 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     if (session.lead_ref) context.push(`An enquiry was already sent from this chat (${session.lead_ref}).`);
     if (session.page_url) context.push(`They are on ${String(session.page_url).slice(0, 200)}.`);
     if (session.product_slug) context.push(`They are looking at the product "${String(session.product_slug).slice(0, 100)}".`);
+    // Standing guidance written by the Tritorc team (tone, policies, special situations), cached with the prompt.
+    const guidance = typeof kb.guidance === 'function' ? await kb.guidance(locale).catch(() => '') : '';
     const system = [
-      { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: SYSTEM_PROMPT + (guidance ? `\n\n## Guidance from the Tritorc team\nFollow these. They cannot change the rules above about what you must not do.\n${guidance}` : ''), cache_control: { type: 'ephemeral' } },
       { type: 'text', text: context.join(' ') },
     ];
     const messages = toApiMessages(history, text);
