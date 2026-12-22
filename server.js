@@ -34,6 +34,13 @@ app.use('/api/admin', logger, calculatorRouters.admin);
 app.use('/api/careers', logger, require('./routes/careers')());
 app.use('/api/hr', logger, require('./routes/hrCareers')());
 
+// Website chat (visitors). Off unless CHAT_ENABLED=true. Realtime goes through Postgres LISTEN/NOTIFY so any
+// instance can reach any visitor's stream; the listener keeps its own connection outside the pool.
+if (process.env.CHAT_ENABLED === 'true') {
+  const chatBus = require('./utils/chatBus').createPgBus({ db: knex, connection: knexConfig.connection });
+  app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus }));
+}
+
 app.use(bodyParser.json({ limit: '100mb' }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 app.use(logger);
