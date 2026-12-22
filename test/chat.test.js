@@ -9,11 +9,16 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const { newDb } = require('pg-mem');
 const migration = require('../migrations/20261222100000_create_chat');
+const kbMigration = require('../migrations/20261222110000_create_chat_kb');
 const chatRouter = require('../routes/chat');
 const errorHandler = require('../middleware/errorHandler');
 const { createRateLimiter } = require('../utils/rateLimit');
 const { createMemoryBus, createPgBus } = require('../utils/chatBus');
-const { CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
+const { CAPPED_REPLY, SESSION_CAPPED_REPLY, createClaudeBot } = require('../utils/chatBot');
+const { createKnowledgeBase } = require('../utils/chatSearch');
+const { reindex } = require('../utils/chatIndexer');
+const { fakeClient } = require('./fixtures/chatFakeClient');
+const { fakeCms } = require('./fixtures/chatCms');
 const chat = require('../utils/chat');
 
 const quiet = { error() {}, warn() {}, log() {} };
@@ -39,13 +44,16 @@ function echoBot() {
 async function setup({ instances = 1, ...routerDeps } = {}) {
   const knex = newDb().adapters.createKnex();
   await migration.up(knex);
+  await kbMigration.up(knex);
   const buses = Array.from({ length: instances }, () => createMemoryBus());
   const linked = buses.map((own) => ({
     publish: async (event) => { for (const b of buses) await b.publish(event); },
     subscribe: own.subscribe,
     close() {},
   }));
-  const bot = routerDeps.bot || echoBot();
+  const { makeBot, ...rest } = routerDeps;
+  routerDeps = rest;
+  const bot = makeBot ? makeBot(knex) : (routerDeps.bot || echoBot());
   const servers = linked.map((bus) => {
     const app = express();
     app.use('/api/chat', chatRouter({
@@ -123,7 +131,7 @@ async function setup({ instances = 1, ...routerDeps } = {}) {
     return s;
   };
   return {
-    knex, call, start, stream, bot, bus: linked[0],
+    knex, call, start, stream, bot, bus: linked[0], base: bases[0],
     close() {
       for (const s of streams) s.close();
       for (const s of servers) { s.closeAllConnections(); s.close(); }
@@ -541,4 +549,79 @@ test('a resync announcement makes an open stream re-read, so nothing missed is l
   server.closeAllConnections();
   server.close();
   await knex.destroy();
+});
+
+// ---- the real bot, feedback and re-indexing through the chat API -------------------------------------------------
+const TSL = '/torque-wrenches/hydraulic-torque-wrenches-tsl-series';
+
+test('the real bot answers through the live stream with a grounded link, and its usage is counted', async () => {
+  const client = fakeClient([
+    { tools: [{ name: 'search_knowledge', input: { query: 'torque wrench 4500 Nm' } }] },
+    { chunks: [`The [TSL series](${TSL}) `, 'goes up to 4500 Nm.'] },
+  ]);
+  const s = await setup({
+    makeBot: (knex) => createClaudeBot({ client, kb: createKnowledgeBase({ db: knex, refreshMs: 0 }), db: knex, log: quiet }),
+  });
+  await reindex({ db: s.knex, locales: ['en'], get: fakeCms(), log: quiet });
+  const { token } = await s.start({ locale: 'en' });
+  const stream = await s.stream(token);
+  await stream.waitFor((e) => e.some((x) => x.event === 'ready'));
+  const r = await s.call('POST', '/api/chat/message', { text: 'Which wrench goes up to 4500 Nm?' }, token);
+  assert.equal(r.status, 201);
+  await stream.waitFor((e) => e.filter((x) => x.event === 'message').length === 2);
+  const reply = stream.of('message')[1].data;
+  assert.equal(reply.body, `The [TSL series](${TSL}) goes up to 4500 Nm.`);
+  assert.equal(stream.of('token').map((e) => e.data.text).join(''), reply.body);
+  assert.deepEqual(reply.meta.sources, [{ title: 'TSL Series Hydraulic Torque Wrench', url: TSL }]);
+  const usage = await s.knex('chat_usage').first();
+  assert.equal(usage.messages, 1);
+  assert.equal(usage.input_tokens, 200);
+  assert.equal(usage.output_tokens, 40);
+  await s.close();
+});
+
+test('a visitor can rate a bot answer once, changing their mind updates it, and only their own chat counts', async () => {
+  const s = await setup();
+  const a = await s.start();
+  const b = await s.start();
+  const sent = await s.call('POST', '/api/chat/message', { text: 'hello' }, a.token);
+  const botMessage = sent.body.replyId;
+  const visitorMessage = sent.body.id;
+
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: botMessage, rating: 1 }, a.token)).status, 200);
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: botMessage, rating: -1, comment: 'wrong\u0000model' }, a.token)).status, 200);
+  const rows = await s.knex('chat_feedback');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].rating, -1);
+  assert.equal(rows[0].comment, 'wrong model');
+
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: botMessage, rating: 1 }, b.token)).status, 404, 'not someone else\'s chat');
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: visitorMessage, rating: 1 }, a.token)).status, 404, 'only bot answers');
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: botMessage, rating: 5 }, a.token)).status, 400);
+  assert.equal((await s.call('POST', '/api/chat/feedback', { rating: 1 }, a.token)).status, 400);
+  assert.equal((await s.call('POST', '/api/chat/feedback', { messageId: botMessage, rating: 1 })).status, 401);
+  await s.close();
+});
+
+test('re-indexing needs the secret key, says when it is not set up, and reports when another run is going', async () => {
+  const calls = [];
+  const reindexFn = async () => { calls.push(1); return calls.length === 2 ? { ok: false, skipped: 'another run is in progress' } : { ok: true, counts: { product: 3 }, problems: [] }; };
+
+  const off = await setup({ reindex: reindexFn, reindexKey: '' });
+  assert.equal((await off.call('POST', '/api/chat/reindex', {})).status, 503);
+  await off.close();
+
+  const s = await setup({ reindex: reindexFn, reindexKey: 'secret-key' });
+  const post = async (key) => {
+    const r = await fetch(`${s.base}/api/chat/reindex`, { method: 'POST', headers: key === undefined ? {} : { 'x-reindex-key': key } });
+    return { status: r.status, body: await r.json() };
+  };
+  assert.equal((await post()).status, 401);
+  assert.equal((await post('wrong')).status, 401);
+  assert.equal(calls.length, 0, 'nothing runs without the key');
+  const ok = await post('secret-key');
+  assert.equal(ok.status, 200);
+  assert.deepEqual(ok.body.counts, { product: 3 });
+  assert.equal((await post('secret-key')).status, 409);
+  await s.close();
 });

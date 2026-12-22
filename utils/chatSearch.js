@@ -1,0 +1,189 @@
+// The bot's search over chat_kb_chunks. The whole catalogue is small enough to keep in memory, so each instance
+// loads the table into a BM25 index (the same family of ranking Postgres full-text search and most search
+// engines use) and checks the version in chat_kb_meta now and then, reloading when a re-index bumped it. No
+// extension, no extra service, and it runs the same on the in-memory test database.
+//
+//   const kb = createKnowledgeBase({ db });
+//   await kb.search('hydraulic wrench for M36 studs', { locale: 'en', limit: 5 })
+//   await kb.matchFaq('How do I clean the tube?', { locale: 'en' })   // a stored answer, or null
+//   await kb.reload()
+
+const STOPWORDS = new Set((
+  'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
+  'please so than that the their them then there these they this to us was we were what when where which who why will ' +
+  'with would you your tell about need want looking get give show'
+).split(' '));
+
+// Lower-case words and numbers (any language), keeping things like "m36" or "1000" whole. A trailing "s" is
+// dropped from longer English words so "wrenches" and "wrench" meet.
+function tokenize(text) {
+  const out = [];
+  for (const raw of String(text || '').toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) || []) {
+    if (STOPWORDS.has(raw)) continue;
+    let t = raw;
+    if (t.length > 4 && /^[a-z]+$/.test(t)) {
+      if (t.endsWith('ies')) t = `${t.slice(0, -3)}y`;
+      else if (t.endsWith('ses') || t.endsWith('xes') || t.endsWith('ches') || t.endsWith('shes')) t = t.slice(0, -2);
+      else if (t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1);
+    }
+    out.push(t);
+  }
+  return out;
+}
+
+const K1 = 1.4;
+const B = 0.75;
+
+// One index per locale: documents with their term frequencies, and how many documents hold each term.
+function buildIndex(rows) {
+  const docs = [];
+  const df = new Map();
+  let total = 0;
+  for (const row of rows) {
+    // The title counts three times and the heading twice: a hit there says more than a hit in the body.
+    const terms = [
+      ...tokenize(row.title), ...tokenize(row.title), ...tokenize(row.title),
+      ...tokenize(row.heading), ...tokenize(row.heading),
+      ...tokenize(row.body),
+    ];
+    const tf = new Map();
+    for (const t of terms) tf.set(t, (tf.get(t) || 0) + 1);
+    for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+    docs.push({ row, tf, len: terms.length, titleTerms: new Set(tokenize(row.title)) });
+    total += terms.length;
+  }
+  return { docs, df, avgLen: docs.length ? total / docs.length : 1 };
+}
+
+function scoreAll(index, queryTerms) {
+  const N = index.docs.length;
+  const scored = [];
+  for (const doc of index.docs) {
+    let score = 0;
+    for (const term of queryTerms) {
+      const f = doc.tf.get(term);
+      if (!f) continue;
+      const n = index.df.get(term) || 0;
+      const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+      score += idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + B * (doc.len / index.avgLen))));
+    }
+    if (score > 0) scored.push({ doc, score });
+  }
+  return scored.sort((a, b) => b.score - a.score);
+}
+
+const baseLocale = (locale) => String(locale || 'en').toLowerCase().split(/[-_]/)[0] || 'en';
+
+function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), log = console } = {}) {
+  let indexes = new Map(); // locale -> index
+  let version = null;
+  let checkedAt = 0;
+  let loading = null;
+
+  async function currentVersion() {
+    const row = await db('chat_kb_meta').where({ key: 'kb_version' }).first();
+    return row ? row.value : '0';
+  }
+
+  async function load() {
+    const v = await currentVersion();
+    const rows = await db('chat_kb_chunks').select('id', 'locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'heading', 'body', 'answer');
+    const byLocale = new Map();
+    for (const r of rows) {
+      if (!byLocale.has(r.locale)) byLocale.set(r.locale, []);
+      byLocale.get(r.locale).push(r);
+    }
+    const next = new Map();
+    for (const [locale, list] of byLocale) next.set(locale, buildIndex(list));
+    indexes = next;
+    version = v;
+    checkedAt = now();
+  }
+
+  // Loads on first use and again whenever the version changed, checking at most every refreshMs.
+  async function ensure() {
+    if (version !== null && now() - checkedAt < refreshMs) return;
+    if (loading) return loading;
+    loading = (async () => {
+      try {
+        if (version === null || (await currentVersion()) !== version) await load();
+        else checkedAt = now();
+      } catch (err) {
+        log.error('chat knowledge: could not load', err.message);
+        checkedAt = now(); // keep serving the old index, try again later
+        if (version === null) { indexes = new Map(); version = ''; }
+      } finally {
+        loading = null;
+      }
+    })();
+    return loading;
+  }
+
+  // The visitor's language first, English as the fallback when that language has nothing.
+  function indexFor(locale) {
+    const want = baseLocale(locale);
+    return [indexes.get(want), want !== 'en' ? indexes.get('en') : null].filter(Boolean);
+  }
+
+  const excerpt = (text, max) => (text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, '')}…`);
+
+  return {
+    async reload() { await load(); },
+    async size() { await ensure(); let n = 0; for (const i of indexes.values()) n += i.docs.length; return n; },
+
+    // Best chunks for a question: [{ title, url, heading, kind, text, score }]. One result per source page, so a
+    // product does not fill the list with five of its own chunks.
+    async search(query, { locale = 'en', limit = 5, excerptChars = 700 } = {}) {
+      await ensure();
+      const terms = [...new Set(tokenize(query))];
+      if (!terms.length) return [];
+      for (const index of indexFor(locale)) {
+        const hits = scoreAll(index, terms);
+        if (!hits.length) continue;
+        const best = hits[0].score;
+        const seen = new Set();
+        const out = [];
+        for (const { doc, score } of hits) {
+          if (score < best * 0.35) break; // far behind the best hit: noise
+          const key = `${doc.row.source_type}:${doc.row.source_key}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push({
+            title: doc.row.title, url: doc.row.url, heading: doc.row.heading || undefined, kind: doc.row.kind,
+            text: excerpt(doc.row.kind === 'faq' ? `${doc.row.body}\n${doc.row.answer || ''}` : doc.row.body, excerptChars),
+            score: Math.round(score * 100) / 100,
+          });
+          if (out.length >= limit) break;
+        }
+        if (out.length) return out;
+      }
+      return [];
+    },
+
+    // A stored FAQ answer when the visitor's question is nearly the same as a FAQ question: at least 70% of the
+    // words of the shorter one are in the other. Deliberately strict: a wrong canned answer is worse than a
+    // model answer, which only costs a fraction of a cent.
+    async matchFaq(question, { locale = 'en' } = {}) {
+      await ensure();
+      const q = new Set(tokenize(question));
+      if (q.size < 3) return null;
+      let best = null;
+      for (const index of indexFor(locale)) {
+        for (const doc of index.docs) {
+          if (doc.row.kind !== 'faq' || !doc.row.answer) continue;
+          const f = new Set(tokenize(doc.row.body));
+          if (f.size < 3) continue;
+          let shared = 0;
+          for (const t of q) if (f.has(t)) shared += 1;
+          const ratio = shared / Math.min(q.size, f.size);
+          const union = q.size + f.size - shared;
+          if (ratio >= 0.7 && shared / union >= 0.5 && (!best || ratio > best.ratio)) best = { ratio, row: doc.row };
+        }
+        if (best) break;
+      }
+      return best ? { question: best.row.body, answer: best.row.answer, title: best.row.title, url: best.row.url } : null;
+    },
+  };
+}
+
+module.exports = { createKnowledgeBase, tokenize, buildIndex, scoreAll, baseLocale };

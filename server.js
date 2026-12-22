@@ -38,7 +38,18 @@ app.use('/api/hr', logger, require('./routes/hrCareers')());
 // instance can reach any visitor's stream; the listener keeps its own connection outside the pool.
 if (process.env.CHAT_ENABLED === 'true') {
   const chatBus = require('./utils/chatBus').createPgBus({ db: knex, connection: knexConfig.connection });
-  app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus }));
+  const kb = require('./utils/chatSearch').createKnowledgeBase({ db: knex });
+  // The real bot needs an Anthropic key and a CMS to read; without a key the placeholder answers.
+  let bot;
+  if (process.env.ANTHROPIC_API_KEY) {
+    const Anthropic = require('@anthropic-ai/sdk');
+    bot = require('./utils/chatBot').createClaudeBot({ client: new Anthropic(), kb, db: knex, model: process.env.CHAT_MODEL || undefined });
+  } else {
+    console.warn('CHAT_ENABLED but ANTHROPIC_API_KEY is not set: the chat bot will use its placeholder answer.');
+  }
+  const locales = (process.env.CHAT_KB_LOCALES || 'en').split(',').map((s) => s.trim()).filter(Boolean);
+  const reindex = () => require('./utils/chatIndexer').reindex({ db: knex, locales });
+  app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus, bot, reindex }));
 }
 
 app.use(bodyParser.json({ limit: '100mb' }));

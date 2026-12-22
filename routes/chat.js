@@ -6,6 +6,8 @@
 //   POST /message    visitor says something -> the bot answers over the stream, or an agent sees it
 //   GET  /stream     server-sent events: message, token, mode, ready, reconnect (Bearer token)
 //   POST /end        the visitor ends the chat
+//   POST /feedback   thumbs up or down on a bot answer (Bearer token)
+//   POST /reindex    re-reads the CMS into the bot's knowledge (header x-reindex-key; for the CMS webhook and cron)
 //
 // Realtime works like this: every change is written to the table first, then announced on the bus. A stream
 // listens on its chat's channel and, on any announcement, reads what it has not sent yet, so a dropped
@@ -13,6 +15,7 @@
 // browser reconnects with Last-Event-ID (the last message id it saw) and picks up where it left off. Streams
 // are closed after STREAM_MAX_MS on purpose, well under App Runner's request time limit, and the browser
 // reconnects at once.
+const crypto = require('crypto');
 const express = require('express');
 const chat = require('../utils/chat');
 const { createRateLimiter } = require('../utils/rateLimit');
@@ -151,6 +154,36 @@ function buildRouter(deps = {}) {
       await announce({ ch: 'agents', type: 'closed', sessionId: sid });
     }
     res.json({ ok: true });
+  }));
+
+  // ---- thumbs up / down on a bot answer -----------------------------------------------------------------------
+  router.post('/feedback', visitorOnly, wrap(async (req, res) => {
+    const sid = req.visitor.sid;
+    const hit = sessionLimit.take(`f:${sid}`);
+    if (!hit.allowed) return tooMany(res, hit.retryAfterSec);
+    const body = req.body || {};
+    const messageId = parseInt(body.messageId, 10);
+    if (![1, -1].includes(body.rating) || !Number.isInteger(messageId)) return res.status(400).json({ error: 'Send a messageId and a rating of 1 or -1.' });
+    const message = await db('chat_messages').where({ id: messageId, session_id: sid, sender: 'bot' }).first();
+    if (!message) return res.status(404).json({ error: 'That answer was not found in this chat.' });
+    const values = { rating: body.rating, comment: chat.clean(body.comment, 500) || null };
+    const existing = await db('chat_feedback').where({ session_id: sid, message_id: messageId }).first();
+    if (existing) await db('chat_feedback').where({ id: existing.id }).update(values);
+    else await db('chat_feedback').insert({ session_id: sid, message_id: messageId, ...values });
+    res.json({ ok: true });
+  }));
+
+  // ---- re-read the CMS ----------------------------------------------------------------------------------------
+  // Runs to completion before answering: the work needs the request kept open (see /message). The caller
+  // (a CMS webhook or a scheduled job) does not need to wait for the answer.
+  router.post('/reindex', wrap(async (req, res) => {
+    const key = deps.reindexKey !== undefined ? deps.reindexKey : process.env.CHAT_REINDEX_KEY;
+    if (!key || !deps.reindex) return res.status(503).json({ error: 'Re-indexing is not set up.' });
+    const sent = String(req.headers['x-reindex-key'] || '');
+    const same = crypto.timingSafeEqual(crypto.createHash('sha256').update(sent).digest(), crypto.createHash('sha256').update(key).digest());
+    if (!same) return res.status(401).json({ error: 'Not allowed.' });
+    const result = await deps.reindex();
+    res.status(result.skipped ? 409 : 200).json(result);
   }));
 
   // ---- the live stream --------------------------------------------------------------------------------------
