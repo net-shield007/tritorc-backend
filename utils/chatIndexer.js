@@ -183,8 +183,8 @@ const COLS = ['locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'he
 
 async function saveChunks(db, locales, chunks) {
   await db.transaction(async (trx) => {
-    // Articles written by the team (source_type 'article') are not part of the CMS copy and stay.
-    await trx('chat_kb_chunks').whereIn('locale', locales).whereNot({ source_type: 'article' }).del();
+    // Articles written by the team and the loaded catalogues are not part of the CMS copy and stay.
+    await trx('chat_kb_chunks').whereIn('locale', locales).whereNotIn('source_type', ['article', 'catalogue']).del();
     for (let i = 0; i < chunks.length; i += 100) {
       await trx('chat_kb_chunks').insert(chunks.slice(i, i + 100).map((c) => Object.fromEntries(COLS.map((k) => [k, c[k] ?? null]))));
     }
