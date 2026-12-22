@@ -58,7 +58,7 @@ test('the model is asked with Haiku, low effort, a cached fixed prompt, a separa
   assert.equal(call.system[1].cache_control, undefined);
   assert.match(call.system[1].text, /page language en/);
   assert.match(call.system[1].text, /\/torque-wrenches/);
-  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool', 'start_form']);
+  assert.deepEqual(call.tools.map((t) => t.name), ['search_knowledge', 'find_torque_tool', 'start_form', 'request_human']);
   assert.ok(call.tools.every((t) => t.strict === true && t.input_schema.additionalProperties === false));
   assert.deepEqual(call.messages, [{ role: 'user', content: 'Hi there, who are you?' }]);
   await s.knex.destroy();

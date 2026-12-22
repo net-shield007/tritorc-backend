@@ -6,6 +6,7 @@
 //   POST /message    visitor says something -> the bot answers over the stream, or an agent sees it
 //   GET  /stream     server-sent events: message, token, mode, ready, reconnect (Bearer token)
 //   POST /form/start   open an enquiry form in the chat ({ form: 'product' | 'contact' }), for a "Get a quote" button
+//   POST /handoff   ask for a person ("Talk to a person" button); POST /handoff/cancel goes back to the bot
 //   POST /end        the visitor ends the chat
 //   POST /feedback   thumbs up or down on a bot answer (Bearer token)
 //   POST /reindex    re-reads the CMS into the bot's knowledge (header x-reindex-key; for the CMS webhook and cron)
@@ -23,6 +24,7 @@ const { createRateLimiter } = require('../utils/rateLimit');
 const { ipCountryCode } = require('../utils/ipCountry');
 const { isValidEmail } = require('../utils/mailer');
 const forms = require('../utils/chatForms');
+const { createHandoff } = require('../utils/chatHandoff');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
@@ -46,6 +48,7 @@ function buildRouter(deps = {}) {
   const mailer = require('../utils/mailer');
   const sendMail = deps.sendMail !== undefined ? deps.sendMail : (mailer.isConfigured() ? mailer.sendMail : null);
   const extractFields = deps.extractFields;
+  const handoff = deps.handoff || createHandoff({ db, bus, sendMail, now, log });
   const visitorOnly = chat.requireToken('visitor', 'visitor');
 
   router.use(express.json({ limit: '16kb' }));
@@ -125,6 +128,14 @@ function buildRouter(deps = {}) {
     const visitorMsg = await chat.addMessage(db, sid, { sender: 'visitor', body: text });
     await announce({ ch: channel(sid), type: 'message', id: visitorMsg.id });
 
+    // Nobody came within the wait limit: back to the bot, with a call-back request instead of more waiting.
+    if (session.mode === 'waiting' && await handoff.expireStale(session)) {
+      await storeBot(sid, [{ body: 'Sorry for the wait: nobody from our team is free just now.', meta: { event: 'wait_expired' } }]);
+      const fresh = await db('chat_sessions').where({ id: sid }).first();
+      const last = await openForm(fresh, 'callback', '');
+      return res.status(201).json({ id: visitorMsg.id, replyId: last ? last.id : undefined, expired: true });
+    }
+
     // With a person in the chat, the bot stays out of it: the agent portal is told, and that is all.
     if (session.mode !== 'bot') {
       await announce({ ch: 'agents', type: 'message', sessionId: sid, id: visitorMsg.id });
@@ -157,9 +168,11 @@ function buildRouter(deps = {}) {
     const streamer = makeStreamer(bus, channel(sid), streamId, log);
     let replyRow;
     let formToStart = null;
+    let humanReason = null;
     try {
       const result = await bot({ session, text, history, onToken: streamer.push });
       if (result.startForm && !reprompt) formToStart = result.startForm;
+      if (result.requestHuman) humanReason = result.requestHuman;
       await streamer.end();
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
@@ -174,7 +187,8 @@ function buildRouter(deps = {}) {
 
     // After the answer: the open form asks its question again, or the bot has just offered a new form.
     try {
-      if (reprompt) await storeBot(sid, [reprompt]);
+      if (humanReason) await connectToPerson(session, humanReason, text);
+      else if (reprompt) await storeBot(sid, [reprompt]);
       else if (formToStart) await openForm(session, formToStart, text);
     } catch (err) {
       log.error('chat: could not continue the form:', err.message);
@@ -189,6 +203,38 @@ function buildRouter(deps = {}) {
     if (started.usage && (started.usage.input || started.usage.output)) await chat.recordUsage(db, { messages: 0, input: started.usage.input, output: started.usage.output }, now());
     return storeBot(session.id, started.replies);
   }
+
+  // Sends the chat to the queue for a person; if nobody can take it, offers the call-back form instead. An open
+  // enquiry form is dropped first: the visitor wants a person, not another question.
+  async function connectToPerson(session, reason, text) {
+    await db('chat_form_drafts').where({ session_id: session.id }).whereIn('status', ['collecting', 'review']).update({ status: 'abandoned', updated_at: db.fn.now() });
+    const out = await handoff.request(session, reason);
+    if (out.available === false) await openForm(session, 'callback', text);
+    return out;
+  }
+
+  // The widget's "Talk to a person" button.
+  router.post('/handoff', visitorOnly, wrap(async (req, res) => {
+    const sid = req.visitor.sid;
+    const hit = sessionLimit.take(`s:${sid}`);
+    if (!hit.allowed) return tooMany(res, hit.retryAfterSec);
+    const session = await db('chat_sessions').where({ id: sid }).first();
+    if (!session) return res.status(404).json({ error: 'Chat not found.' });
+    if (session.mode === 'closed') return res.status(409).json({ error: 'This chat has ended.', code: 'closed' });
+    const out = await connectToPerson(session, 'asked', '');
+    if (out.already) return res.json({ already: true, mode: session.mode });
+    res.status(201).json(out.available ? { queued: true, position: out.position } : { queued: false, callback: true });
+  }));
+
+  // The visitor stops waiting for a person and goes back to the assistant.
+  router.post('/handoff/cancel', visitorOnly, wrap(async (req, res) => {
+    const sid = req.visitor.sid;
+    const session = await db('chat_sessions').where({ id: sid }).first();
+    if (!session) return res.status(404).json({ error: 'Chat not found.' });
+    const out = await handoff.cancel(session);
+    if (out.cancelled) await storeBot(sid, [{ body: 'No problem, you are back with the Tritorc assistant. What else can I help you with?', meta: { event: 'handoff_cancelled' } }]);
+    res.json({ cancelled: out.cancelled });
+  }));
 
   // The widget's "Get a quote" button: opens a form without going through the bot.
   router.post('/form/start', visitorOnly, wrap(async (req, res) => {
@@ -211,6 +257,7 @@ function buildRouter(deps = {}) {
     const [session] = await db('chat_sessions').where({ id: sid }).whereNot({ mode: 'closed' })
       .update({ mode: 'closed', closed_at: now() }).returning('*');
     if (session) {
+      await db('chat_handoffs').where({ session_id: sid }).whereIn('status', ['waiting', 'active']).update({ status: 'done', closed_at: now() });
       await announce({ ch: channel(sid), type: 'mode', data: { mode: 'closed' } });
       await announce({ ch: 'agents', type: 'closed', sessionId: sid });
     }

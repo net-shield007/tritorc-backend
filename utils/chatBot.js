@@ -1,7 +1,7 @@
 // The bot's brain.
 //
 // A bot is an async function:
-//   bot({ session, text, history, onToken }) -> { text, usage?: { input, output }, sources?: [{ title, url }], startForm?: 'product' | 'contact' }
+//   bot({ session, text, history, onToken }) -> { text, usage?: { input, output }, sources?: [{ title, url }], startForm?: 'product' | 'contact', requestHuman?: 'asked' | 'complaint' | 'other' }
 // It calls onToken(chunk) as text is produced and returns the whole reply when done. `startForm` asks the chat to
 // open that enquiry form after the reply (the form engine, not the model, then asks the questions).
 //
@@ -40,7 +40,7 @@ What you must not do
 - Do not give prices, discounts, delivery times, stock or availability. Say the team will confirm those, and offer to send an enquiry for them (see "Enquiries" below) or point to /contact-us.
 - Do not give engineering approval, safety sign-off or a guarantee that a tool is right for a particular job. You may say what a product is designed for and that Tritorc's engineers will confirm the choice.
 - find_torque_tool only compares a torque value the visitor gives you with the ranges of Tritorc's wrenches. It does not work out the torque a bolt needs. For that, send the visitor to the bolt torquing calculator at /tools/bolt-torquing-calculator.
-- If the visitor wants to speak to a person, tell them to use /contact-us.
+- If the visitor asks for a person, a call, a manager or a human, or is clearly upset or complaining, call request_human at once instead of trying to solve it yourself. Say in one short sentence that you are connecting them. Do not call it for ordinary product questions or for prices: for those, answer from the search and offer an enquiry.
 
 Enquiries
 - When a visitor wants a quotation, a price, to be contacted, to send an enquiry or to leave their details, call start_form. Use "product" when the visitor context says they are looking at a specific product, otherwise "contact". The chat then asks the questions itself, one at a time. Never ask for their name, email or phone number yourself, and do not ask whether they want to proceed: call the tool, then say in one short sentence that you will ask a few quick questions.
@@ -85,6 +85,18 @@ const TOOLS = [
       type: 'object',
       properties: { form: { type: 'string', enum: ['product', 'contact'], description: 'Which enquiry form to start.' } },
       required: ['form'],
+      additionalProperties: false,
+    },
+    strict: true,
+    eager_input_streaming: true,
+  },
+  {
+    name: 'request_human',
+    description: 'Connect the visitor to a person on the Tritorc team. Use when the visitor asks for a person, a call, a manager or a human, or is upset or complaining. The chat takes care of the connection or, if nobody is available, of leaving a call-back request.',
+    input_schema: {
+      type: 'object',
+      properties: { reason: { type: 'string', enum: ['asked', 'complaint', 'other'], description: 'asked: the visitor wants a person. complaint: the visitor is upset. other: anything else.' } },
+      required: ['reason'],
       additionalProperties: false,
     },
     strict: true,
@@ -166,6 +178,11 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
       ctx.startForm = input.form;
       return { content: JSON.stringify({ ok: true, note: 'The chat will now ask the visitor a few short questions, one at a time, right after your message. Say that in one short sentence and do not ask for their details yourself.' }) };
     }
+    if (block.name === 'request_human') {
+      if (!['asked', 'complaint', 'other'].includes(input.reason)) return { is_error: true, content: 'reason must be "asked", "complaint" or "other"' };
+      ctx.requestHuman = input.reason;
+      return { content: JSON.stringify({ ok: true, note: 'The chat is now connecting the visitor to a person, or offering a call-back request if nobody is available. Say in one short sentence that you are connecting them. Do not ask for their details.' }) };
+    }
     if (block.name === 'find_torque_tool') {
       const torque = input.torque;
       if (typeof torque !== 'number' || !Number.isFinite(torque) || torque <= 0 || torque > 1e6) return { is_error: true, content: 'torque must be a positive number' };
@@ -187,7 +204,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     }
 
     // 2. Everything else: the model, with search.
-    const ctx = { session, locale, allowed: new Set(ALWAYS_LINKABLE), titles: new Map(), searched: false, found: false, startForm: null };
+    const ctx = { session, locale, allowed: new Set(ALWAYS_LINKABLE), titles: new Map(), searched: false, found: false, startForm: null, requestHuman: null };
     const context = [`Visitor context: page language ${locale}.`];
     if (session.page_url) context.push(`They are on ${String(session.page_url).slice(0, 200)}.`);
     if (session.product_slug) context.push(`They are looking at the product "${String(session.product_slug).slice(0, 100)}".`);
@@ -240,7 +257,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     // The pages the reply actually links to (not pages that merely share a prefix with one).
     const linked = new Set([...reply.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => normalizeUrl(m[1])));
     const sources = [...linked].filter((u) => ctx.titles.has(u)).map((u) => ({ title: ctx.titles.get(u), url: u }));
-    return { text: reply, usage, sources, startForm: ctx.startForm || undefined };
+    return { text: reply, usage, sources, startForm: ctx.startForm || undefined, requestHuman: ctx.requestHuman || undefined };
   };
 }
 

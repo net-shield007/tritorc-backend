@@ -97,10 +97,20 @@ const F = {
   // Asked only when the visitor wants a phone call (the number is then required); a typed-in number is still kept.
   phone: { key: 'phone', label: 'Phone', type: 'phone', required: (v) => v.preferredContactMethod === 'phone', when: (v) => v.preferredContactMethod === 'phone', prompt: 'What phone number should we call? Please include the country code.', validate: validators.phone },
   projectStatus: { key: 'projectStatus', label: 'Project stage', type: 'choice', options: PROJECT_STATUS, required: () => false, prompt: 'What stage is the project at? (You can skip this.)', validate: choice(PROJECT_STATUS) },
+  callbackTime: { key: 'callbackTime', label: 'Best time to call', type: 'text', required: () => false, prompt: 'When is the best time to reach you, and in which time zone? For example "weekdays 10-12 Dubai time". (You can skip this.)', validate: text(2, 120, 'the time') },
   quotationDeadline: { key: 'quotationDeadline', label: 'Quotation needed by', type: 'date', required: () => false, prompt: 'By when do you need the quotation? Day/month/year, for example 31/03/2027. (You can skip this.)', validate: date },
 };
 
 const FORMS = {
+  // Offered when nobody is available to chat: the team calls or writes back. Saved like a contact enquiry.
+  callback: {
+    id: 'callback', table: 'contact_submissions', ref: 'TR-C', needsProduct: false,
+    intro: 'Sorry, nobody from our team is available to chat right now. I can ask them to get back to you.',
+    fields: [
+      F.message('What would you like to talk to our team about?'),
+      F.fullName, F.email, F.preferredContactMethod, F.phone, F.callbackTime, F.company,
+    ],
+  },
   product: {
     id: 'product', table: 'product_contact_submissions', ref: 'TR-P', needsProduct: true,
     intro: 'Happy to pass your enquiry to our team.',
@@ -324,6 +334,13 @@ function rowFor(form, state, session) {
   if (form.id === 'product') {
     return { ...base, product_name: state.ctx.productName, product_slug: state.ctx.productSlug, subject: `Enquiry about ${state.ctx.productName}` };
   }
+  if (form.id === 'callback') {
+    return {
+      ...base, subject: 'Call-back request from the website chat', location: 'Not Specified',
+      message: `${v.message}${v.callbackTime ? `\n\nBest time to reach me: ${v.callbackTime}` : ''}${SIGNATURE(session)}`,
+      product_name: state.ctx.productName || null, product_slug: state.ctx.productSlug || null,
+    };
+  }
   return {
     ...base, subject: 'Website chat enquiry', location: v.location || 'Not Specified',
     project_status: v.projectStatus || null, quotation_deadline: v.quotationDeadline || null,
@@ -353,6 +370,10 @@ async function submit({ db, session, draft, sendMail, log = console, notifyTo = 
     return { replies: [{ body: 'Sorry, I could not send your enquiry just now. Your details are still here: type "confirm" to try again, or use the contact form at /contact-us.', meta: { form: { type: form.id, step: 'error' } } }] };
   }
   await db('chat_form_drafts').where({ id: draft.id }).update({ status: 'submitted', submitted_ref: ref, updated_at: db.fn.now() });
+  if (form.id === 'callback') {
+    // The agents' portal lists call-backs from the handoff row, so a person can tick them off.
+    await db('chat_handoffs').where({ session_id: session.id, status: 'callback' }).update({ callback: JSON.stringify({ ref, name: state.values.fullName, email: state.values.email, phone: state.values.phone || null, prefers: state.values.preferredContactMethod, time: state.values.callbackTime || null, message: state.values.message }) });
+  }
   await db('chat_sessions').where({ id: session.id }).update({
     visitor_name: state.values.fullName, visitor_email: state.values.email, visitor_phone: state.values.phone || session.visitor_phone || null, consent_at: now,
   });

@@ -53,6 +53,8 @@ if (process.env.CHAT_ENABLED === 'true') {
   const locales = (process.env.CHAT_KB_LOCALES || 'en').split(',').map((s) => s.trim()).filter(Boolean);
   const reindex = () => require('./utils/chatIndexer').reindex({ db: knex, locales });
   app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus, bot, reindex, extractFields }));
+  // The agents' side: login, queue, replies. Its own tokens, its own table of logins.
+  app.use('/api/chat-admin', logger, require('./routes/chatAdmin')({ db: knex, bus: chatBus }));
 }
 
 app.use(bodyParser.json({ limit: '100mb' }));

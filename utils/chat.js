@@ -107,7 +107,8 @@ const publicMessage = (row) => ({
   agent: row.agent_name || undefined,
 });
 
-async function messagesAfter(db, sessionId, afterId = 0, limit = 200) {
+// `internal: true` (agents only) keeps the agents' private notes in the list; visitors never get them.
+async function messagesAfter(db, sessionId, afterId = 0, limit = 200, { internal = false } = {}) {
   const rows = await db('chat_messages as m')
     .leftJoin('chat_agents as a', 'a.id', 'm.agent_id')
     .where('m.session_id', sessionId)
@@ -115,7 +116,7 @@ async function messagesAfter(db, sessionId, afterId = 0, limit = 200) {
     .orderBy('m.id')
     .limit(limit)
     .select('m.*', 'a.name as agent_name');
-  return rows.filter((r) => !asJson(r.meta, {}).internal).map(publicMessage);
+  return rows.filter((r) => internal || !asJson(r.meta, {}).internal).map(publicMessage);
 }
 
 async function addMessage(db, sessionId, { sender, body, agentId = null, meta = {} }) {
