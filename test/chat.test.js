@@ -10,6 +10,7 @@ const jwt = require('jsonwebtoken');
 const { newDb } = require('pg-mem');
 const migration = require('../migrations/20261222100000_create_chat');
 const kbMigration = require('../migrations/20261222110000_create_chat_kb');
+const detailsMigration = require('../migrations/20261222140000_chat_visitor_details');
 const chatRouter = require('../routes/chat');
 const errorHandler = require('../middleware/errorHandler');
 const { createRateLimiter } = require('../utils/rateLimit');
@@ -45,6 +46,7 @@ async function setup({ instances = 1, ...routerDeps } = {}) {
   const knex = newDb().adapters.createKnex();
   await migration.up(knex);
   await kbMigration.up(knex);
+  await detailsMigration.up(knex);
   const buses = Array.from({ length: instances }, () => createMemoryBus());
   const linked = buses.map((own) => ({
     publish: async (event) => { for (const b of buses) await b.publish(event); },
@@ -523,6 +525,7 @@ test('a resync announcement makes an open stream re-read, so nothing missed is l
   // Stand-in for a bus whose connection dropped while a message was stored: the stream hears only "resync".
   const knex = newDb().adapters.createKnex();
   await migration.up(knex);
+  await detailsMigration.up(knex);
   const bus = createMemoryBus();
   const app = express();
   app.use('/api/chat', chatRouter({ db: knex, bus, bot: echoBot(), log: quiet, startLimiter: open(), sessionLimiter: open(), ipLimiter: open() }));

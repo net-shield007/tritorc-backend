@@ -7,6 +7,7 @@ const express = require('express');
 const { newDb } = require('pg-mem');
 const migration = require('../migrations/20261222100000_create_chat');
 const kbMigration = require('../migrations/20261222110000_create_chat_kb');
+const detailsMigration = require('../migrations/20261222140000_chat_visitor_details');
 const sourceMigration = require('../migrations/20261222120000_add_chat_source_to_enquiries');
 const chatRouter = require('../routes/chat');
 const errorHandler = require('../middleware/errorHandler');
@@ -23,6 +24,7 @@ async function database() {
   const knex = newDb().adapters.createKnex();
   await migration.up(knex);
   await kbMigration.up(knex);
+  await detailsMigration.up(knex);
   // The two enquiry tables as the website forms use them.
   await knex.schema.createTable('contact_submissions', (t) => {
     t.increments('id').primary();

@@ -13,7 +13,7 @@ const chat = require('./chat');
 const ONLINE_WINDOW_MS = 90 * 1000;
 const HOURS_KEY = 'chat_hours';
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-const REASONS = ['asked', 'complaint', 'pricing', 'low_confidence', 'custom', 'other'];
+const REASONS = ['asked', 'complaint', 'pricing', 'low_confidence', 'unresolved', 'custom', 'other'];
 
 // ---- opening hours ----------------------------------------------------------------------------------------------
 // { tz: 'Asia/Dubai', days: { mon: ['09:00', '18:00'], ... } }. No hours set means "always open". A day left out is closed.
@@ -92,6 +92,9 @@ function createHandoff({ db, bus, sendMail = null, alertTo = process.env.CHAT_HA
     if (session.product_slug) lines.push(`Product: ${session.product_slug}`);
     const who = [session.visitor_name, session.visitor_email, session.visitor_phone].filter(Boolean).join(', ');
     if (who) lines.push(`Visitor: ${who}`);
+    if (session.visitor_company) lines.push(`Company: ${session.visitor_company}`);
+    if (session.resolution === 'unresolved') lines.push('The visitor said the assistant did not resolve their question.');
+    if (session.lead_ref) lines.push(`Enquiry already sent: ${session.lead_ref}`);
     if (session.country) lines.push(`Country: ${session.country}`);
     for (const m of said.reverse()) lines.push(`Said: ${String(m.body).replace(/\s+/g, ' ').slice(0, 200)}`);
     return lines.join('\n');
