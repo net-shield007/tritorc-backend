@@ -30,7 +30,7 @@ const forms = require('../utils/chatForms');
 const { createHandoff } = require('../utils/chatHandoff');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
-const greeting = (first) => `Hi${first ? ` ${first}` : ''}, I am Tritorc's virtual assistant. I can answer questions about our bolting tools, tube tools, machining services and calculators, help you work out what is going wrong, and pass an enquiry to our team. What is the problem, or what do you need help with?`;
+const GREETING = "Hi, I am Tritorc's virtual assistant. How may I help you?";
 const RESOLVED_CHOICES = { kind: 'resolved', options: [{ id: 'resolved_yes', label: 'Yes, resolved' }, { id: 'resolved_no', label: 'No, not yet' }] };
 const HANDOFF_CHOICES = { kind: 'handoff', options: [{ id: 'human', label: 'Connect me with a person' }, { id: 'continue', label: 'Tell the assistant more' }] };
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
@@ -106,8 +106,7 @@ function buildRouter(deps = {}) {
     const [session] = await db('chat_sessions').insert(row).returning('*');
     // The assistant introduces itself: a real message in the chat, so the agent who later reads it sees the whole story.
     if (body.greet === true) {
-      const first = (session.visitor_name || '').split(/\s+/)[0];
-      await chat.addMessage(db, session.id, { sender: 'bot', body: greeting(first), meta: { event: 'greeting' } });
+      await chat.addMessage(db, session.id, { sender: 'bot', body: GREETING, meta: { event: 'greeting' } });
     }
     const token = chat.signToken('visitor', { sid: session.id }, '24h');
     res.status(201).json({ token, session: { id: session.id, mode: session.mode } });

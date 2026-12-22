@@ -106,15 +106,14 @@ const LEAD = { summary: 'Four 1500 Nm hydraulic torque wrenches for turbine towe
 const say = (extra = {}) => async ({ onToken }) => { onToken('Answer.'); return { text: 'Answer.', usage: { input: 1, output: 1 }, ...extra }; };
 const lastBot = async (t, v) => { const m = (await v.messages()).messages.filter((x) => x.sender === 'bot'); return m[m.length - 1]; };
 
-test('with details and greet the chat opens with the assistant introducing itself, and the details are kept', async () => {
+test('with details and greet the chat opens with a short introduction from the assistant, and the details are kept', async () => {
   process.env.CHAT_LEAD_NOTIFY_TO = 'sales@example.com';
   const t = await setup();
   try {
     const v = await t.visitor(DETAILS);
     const first = (await v.messages()).messages[0];
     assert.equal(first.sender, 'bot');
-    assert.match(first.body, /^Hi Priya, I am Tritorc's virtual assistant/);
-    assert.match(first.body, /What is the problem, or what do you need help with\?/);
+    assert.equal(first.body, "Hi, I am Tritorc's virtual assistant. How may I help you?");
     const row = await t.knex('chat_sessions').where({ id: v.id }).first();
     assert.equal(row.visitor_name, 'Priya Shah');
     assert.equal(row.visitor_email, 'priya@windcorp.example');
