@@ -21,6 +21,7 @@ const crypto = require('crypto');
 const express = require('express');
 const chat = require('../utils/chat');
 const { createRateLimiter } = require('../utils/rateLimit');
+const { createGate } = require('../utils/gate');
 const { ipCountryCode } = require('../utils/ipCountry');
 const { isValidEmail } = require('../utils/mailer');
 const forms = require('../utils/chatForms');
@@ -40,6 +41,9 @@ function buildRouter(deps = {}) {
   const now = deps.now || (() => new Date());
   const heartbeatMs = deps.heartbeatMs || 15000;
   const streamMaxMs = deps.streamMaxMs || 90000;
+  // Opening a stream reads the database. When every visitor's page reconnects at once this must queue rather than take
+  // every connection (the same database serves the whole site).
+  const streamGate = deps.streamGate || createGate(Number(process.env.CHAT_STREAM_DB_CONCURRENCY) || 10);
   const startLimit = deps.startLimiter || createRateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
   const sessionLimit = deps.sessionLimiter || createRateLimiter({ limit: 15, windowMs: 60 * 1000 });
   const ipLimit = deps.ipLimiter || createRateLimiter({ limit: 60, windowMs: 60 * 1000 });
@@ -297,7 +301,7 @@ function buildRouter(deps = {}) {
   // ---- the live stream --------------------------------------------------------------------------------------
   router.get('/stream', visitorOnly, wrap(async (req, res) => {
     const sid = req.visitor.sid;
-    const session = await db('chat_sessions').where({ id: sid }).first();
+    const session = await streamGate.run(() => db('chat_sessions').where({ id: sid }).first());
     if (!session) return res.status(404).json({ error: 'Chat not found.' });
 
     res.status(200).set({
@@ -318,7 +322,7 @@ function buildRouter(deps = {}) {
     const enqueue = (fn) => { chain = chain.then(fn).catch((err) => log.error('chat stream:', err)); };
     const catchUp = async () => {
       for (;;) {
-        const rows = await chat.messagesAfter(db, sid, lastId, 200);
+        const rows = await streamGate.run(() => chat.messagesAfter(db, sid, lastId, 200));
         for (const m of rows) { send('message', m, m.id); lastId = m.id; }
         if (rows.length < 200) break;
       }

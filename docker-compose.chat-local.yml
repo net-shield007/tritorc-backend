@@ -1,0 +1,12 @@
+# A throwaway Postgres for trying the website chat on your own machine. Nothing here touches the real database.
+#   docker compose -f docker-compose.chat-local.yml up -d
+# Listens on 127.0.0.1:5433 only. The password is a test value for this local container.
+services:
+  chat-pg:
+    image: postgres:16
+    container_name: tritorc-chat-pg
+    environment:
+      POSTGRES_PASSWORD: local-test-only
+      POSTGRES_DB: tritorc_chat
+    ports:
+      - "127.0.0.1:5433:5432"
