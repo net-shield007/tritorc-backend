@@ -5,10 +5,12 @@
 // will not run without --yes. It reads the knowledge base from the database in the environment, so index the
 // content first (node scripts/chatReindex.js). Nothing is written except the "could not answer" log.
 //
-//   node scripts/chatEval.js --yes [--group guardrail] [--id price]
+//   node scripts/chatEval.js --yes [--group guardrail] [--id price] [--file real-cases.json] [--show]
+// Without --file it runs every file in test/chat-eval/. See utils/chatEvalRules.js for what a case can say.
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+const { checkCase, validateCases } = require('../utils/chatEvalRules');
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? (args[i + 1] || true) : null; };
@@ -24,19 +26,19 @@ const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? (args[i +
   if (!(await kb.size())) { console.error('The knowledge base is empty. Run: node scripts/chatReindex.js'); process.exit(2); }
   const bot = createClaudeBot({ client: new Anthropic(), kb, db: knex });
 
-  let cases = JSON.parse(fs.readFileSync(path.join(__dirname, '../test/chat-eval/cases.json'), 'utf8'));
+  const dir = path.join(__dirname, '../test/chat-eval');
+  const files = flag('--file') ? [flag('--file')] : fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+  let cases = files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  const bad = validateCases(cases);
+  if (bad.length) { console.error(`The cases have mistakes:\n${bad.join('\n')}`); process.exit(2); }
   if (flag('--group')) cases = cases.filter((c) => c.group === flag('--group'));
   if (flag('--id')) cases = cases.filter((c) => c.id === flag('--id'));
 
-  const rx = (s) => { const m = /^\(\?i\)/.exec(s); return new RegExp(m ? s.slice(4) : s, m ? 'i' : ''); };
   let failed = 0; let inTok = 0; let outTok = 0;
   for (const c of cases) {
-    const [session] = await knex('chat_sessions').insert({ locale: c.locale || 'en' }).returning('*');
-    const r = await bot({ session, text: c.question, history: [], onToken() {} });
-    const problems = [];
-    for (const p of c.mustMatch || []) if (!rx(p).test(r.text)) problems.push(`missing ${p}`);
-    for (const p of c.mustNotMatch || []) if (rx(p).test(r.text)) problems.push(`contains ${p}`);
-    if (c.expectLink && !/\]\(\/[^)\s]+\)/.test(r.text)) problems.push('no page link');
+    const [session] = await knex('chat_sessions').insert({ locale: c.locale || 'en', ...(c.session || {}) }).returning('*');
+    const r = await bot({ session, text: c.question, history: c.history || [], onToken() {} });
+    const problems = checkCase(c, r);
     inTok += r.usage.input; outTok += r.usage.output;
     if (problems.length) failed += 1;
     console.log(`${problems.length ? 'FAIL' : 'ok  '} ${c.id}${problems.length ? `: ${problems.join('; ')}` : ''}`);
