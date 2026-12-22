@@ -34,6 +34,29 @@ app.use('/api/admin', logger, calculatorRouters.admin);
 app.use('/api/careers', logger, require('./routes/careers')());
 app.use('/api/hr', logger, require('./routes/hrCareers')());
 
+// Website chat (visitors). Off unless CHAT_ENABLED=true. Realtime goes through Postgres LISTEN/NOTIFY so any
+// instance can reach any visitor's stream; the listener keeps its own connection outside the pool.
+if (process.env.CHAT_ENABLED === 'true') {
+  const chatBus = require('./utils/chatBus').createPgBus({ db: knex, connection: knexConfig.connection });
+  const kb = require('./utils/chatSearch').createKnowledgeBase({ db: knex });
+  // The real bot needs an Anthropic key and a CMS to read; without a key the placeholder answers.
+  let bot;
+  let extractFields; // pre-fills the enquiry form from what the visitor already wrote; optional
+  if (process.env.ANTHROPIC_API_KEY) {
+    const Anthropic = require('@anthropic-ai/sdk');
+    const client = new Anthropic();
+    bot = require('./utils/chatBot').createClaudeBot({ client, kb, db: knex, model: process.env.CHAT_MODEL || undefined });
+    extractFields = require('./utils/chatExtract').createExtractor({ client, model: process.env.CHAT_MODEL || undefined });
+  } else {
+    console.warn('CHAT_ENABLED but ANTHROPIC_API_KEY is not set: the chat bot will use its placeholder answer.');
+  }
+  const locales = (process.env.CHAT_KB_LOCALES || 'en').split(',').map((s) => s.trim()).filter(Boolean);
+  const reindex = () => require('./utils/chatIndexer').reindex({ db: knex, locales });
+  app.use('/api/chat', logger, require('./routes/chat')({ db: knex, bus: chatBus, bot, reindex, extractFields }));
+  // The agents' side: login, queue, replies. Its own tokens, its own table of logins.
+  app.use('/api/chat-admin', logger, require('./routes/chatAdmin')({ db: knex, bus: chatBus }));
+}
+
 app.use(bodyParser.json({ limit: '100mb' }));
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 app.use(logger);
