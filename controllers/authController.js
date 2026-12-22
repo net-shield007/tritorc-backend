@@ -43,3 +43,32 @@ exports.login = async (req, res, next) => {
     next(err);
   }
 };
+
+// Everyone who can log in to the leads dashboard (never returns the password hash).
+exports.listUsers = async (req, res, next) => {
+  try {
+    const users = await knex('users').select('id', 'name', 'email', 'role').orderBy('id');
+    res.json({ data: users });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Set a new password for a user. Admins cannot touch super admins.
+exports.setUserPassword = async (req, res, next) => {
+  const { password } = req.body || {};
+  try {
+    if (typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters' });
+    }
+    const user = await knex('users').where({ id: req.params.id }).first();
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    if (user.role === 'superadmin' && req.user.role !== 'superadmin') {
+      return res.status(403).json({ message: 'Only a super admin can change a super admin password' });
+    }
+    await knex('users').where({ id: user.id }).update({ password: await bcrypt.hash(password, 10) });
+    res.json({ message: 'Password updated' });
+  } catch (err) {
+    next(err);
+  }
+};
