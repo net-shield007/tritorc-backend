@@ -2,7 +2,7 @@
 // token (signed apart from the visitors' tokens and from the leads and HR logins, so none of them opens another),
 // sent in the Authorization header, never in the URL.
 //
-//   POST /auth/login, POST /auth/password, GET /me, POST /presence
+//   POST /auth/login, POST /auth/sso, POST /auth/password, GET /me, POST /presence
 //   GET  /queue                    waiting chats, my chats, call-back requests
 //   GET  /sessions/:id             one chat with its messages (private notes included), handoff and form status
 //   GET  /sessions/:id/messages    messages after an id
@@ -18,6 +18,9 @@
 
 const express = require('express');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
+const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../utils/jwtSecret');
 const chat = require('../utils/chat');
 const { createHandoff, checkHours } = require('../utils/chatHandoff');
 const { createRateLimiter } = require('../utils/rateLimit');
@@ -25,6 +28,9 @@ const { isValidEmail } = require('../utils/mailer');
 
 const PRESENCE = ['online', 'away', 'offline'];
 const ROLES = ['agent', 'supervisor'];
+// Leads-dashboard roles that may answer chats, and the chat role each one gets. Viewers (and the plain "user" role)
+// cannot reach the chat inbox.
+const SSO_ROLES = { superadmin: 'supervisor', admin: 'supervisor', editor: 'agent' };
 const DUMMY_HASH = '$2b$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvalidi';
 
 const publicAgent = (a) => ({ id: a.id, name: a.name, email: a.email, role: a.role, team: a.team, presence: a.presence, active: a.active, maxChats: a.max_chats });
@@ -55,6 +61,44 @@ function buildRouter(deps = {}) {
     if (!agent || !ok) return res.status(400).json({ error: 'Email or password is not right.' });
     await db('chat_agents').where({ id: agent.id }).update({ presence: 'online', last_seen_at: now() });
     res.json({ token: chat.signToken('agent', { aid: agent.id }, '12h'), agent: publicAgent({ ...agent, presence: 'online' }) });
+  }));
+
+  // Sign in with the leads dashboard login: the dashboard token is checked, the user must still exist and have a role
+  // that may answer chats, and a chat agent with the same email is created or updated (the dashboard is the authority
+  // for name and role; a person switched off in the chat team stays switched off). The result is the same chat token
+  // the password login gives, so everything after it is unchanged. The agent gets a random password nobody knows:
+  // a person who wants the chat login on its own sets one in Settings.
+  router.post('/auth/sso', wrap(async (req, res) => {
+    const hit = loginLimit.take(req.ip);
+    if (!hit.allowed) { res.set('Retry-After', String(hit.retryAfterSec)); return res.status(429).json({ error: 'Too many attempts. Please try again later.' }); }
+    const header = req.headers.authorization || '';
+    const bearer = header.startsWith('Bearer ') ? header.slice(7) : '';
+    let claims;
+    try { claims = bearer ? jwt.verify(bearer, getJwtSecret()) : null; } catch { claims = null; }
+    // A chat token is signed with a different key, so only a real dashboard token gets through verify above; the
+    // kind check is a second guard against any token that carries one.
+    if (!claims || claims.kind || !claims.id) return res.status(401).json({ error: 'Sign in to the dashboard again.' });
+    const user = await db('users').where({ id: claims.id }).first();
+    if (!user) return res.status(401).json({ error: 'Sign in to the dashboard again.' });
+    const role = SSO_ROLES[user.role];
+    if (!role) return res.status(403).json({ error: 'Your dashboard role cannot answer chats. Ask an admin.' });
+    const email = chat.clean(user.email, 254).toLowerCase();
+    const name = chat.clean(user.name, 200) || email;
+    let agent = await db('chat_agents').where({ email }).first();
+    if (agent && !agent.active) return res.status(403).json({ error: 'Your chat access is switched off. Ask a supervisor.' });
+    if (!agent) {
+      const password = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
+      try {
+        [agent] = await db('chat_agents').insert({ name, email, password, role, team: 'sales', presence: 'online', last_seen_at: now() }).returning('*');
+      } catch (err) {
+        agent = await db('chat_agents').where({ email }).first(); // two first sign-ins at once: the other one made it
+        if (!agent) throw err;
+      }
+    }
+    if (agent.name !== name || agent.role !== role) await db('chat_agents').where({ id: agent.id }).update({ name, role });
+    await db('chat_agents').where({ id: agent.id }).update({ presence: 'online', last_seen_at: now() });
+    agent = { ...agent, name, role, presence: 'online' };
+    res.json({ token: chat.signToken('agent', { aid: agent.id }, '12h'), agent: publicAgent(agent) });
   }));
 
   router.use(chat.requireToken('agent', 'agentToken'));
