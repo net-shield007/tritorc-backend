@@ -8,6 +8,7 @@
 // Anything else gets a short reply. It is switched on only with CHAT_SCRIPTED_BOT=yes outside production.
 const { cardTitle, sharesWord } = require('./chatMedia');
 const { tensionersCovering } = require('./chatSearch');
+const { lookupNut, SOCKET_NOTE } = require('./chatNutSizes');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Every product answer ends with what the team needs to recommend the right one (pressure range, size, power ...).
@@ -70,6 +71,14 @@ async function lookup(kb, session, text, out) {
       out.askResolved = false;
       return true;
     }
+  }
+  // A nut or bolt size ("nut across flat for M30", "socket for 46 mm nut"): answered from the size table, not from a search hit.
+  const nut = /\b(nut|socket|a\/f|across flat|across flats|spanner)\b/i.test(text) ? lookupNut(text) : null;
+  if (nut && nut.nuts.length) {
+    out.reply = [nut.text, SOCKET_NOTE, 'If you tell me the bolt size, the number of bolts and the torque or tensioning force you need, I can point you to the right tool.'].join('\n\n');
+    out.sources = [{ title: 'Nut across flat sizes and sockets', url: '/tools/bolt-torquing-calculator' }];
+    out.askResolved = false;
+    return true;
   }
   const results = await kb.search(text, { locale, limit: 6, excerptChars: 1500 });
   if (!results.length) return false;

@@ -184,3 +184,25 @@ test('a tensioning load in kN is matched to the series whose range covers it, as
     assert.equal(out.askResolved, false);
   } finally { await knex.destroy(); }
 });
+
+test('a nut or bolt size is answered from the size table (the socket equals the nut across flat), and a load with a nut size still gets the tensioners', async () => {
+  const { lookupNut } = require('../utils/chatNutSizes');
+  assert.equal(lookupNut('nut across flat for M30').nuts[0].nut, '46 mm');
+  assert.equal(lookupNut('socket for 46 mm nut').nuts[0].bolt, 'M30');
+  assert.equal(lookupNut('socket for a 1 inch stud').nuts[0].nut, '1-5/8"');
+  assert.equal(lookupNut('1-1/8" stud nut').nuts[0].nut, '1-13/16"');
+  assert.deepEqual(lookupNut('47 mm nut').nuts, []);
+  assert.equal(lookupNut('M12 nut').nuts.length, 0);
+  assert.equal(lookupNut('hello'), null);
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    await saveChunks(knex, ['en'], [{ locale: 'en', source_type: 'product', source_key: 't3', kind: 'page', title: 'Spring Return Hydraulic Bolt Tensioner', url: '/bolt-tensioners/slt', heading: 'Specifications', body: 'Minimum Tensioning Load Range: 160 KN\nMaximum Tensioning Load Range: 3200 KN', image: IMG }]);
+    const bot = createScriptedBot({ kb: createKnowledgeBase({ db: knex, log: { error() {} } }) });
+    const a = await bot({ session: {}, text: 'what socket do I need for a 46 mm nut' });
+    assert.match(a.text, /M30 bolt or stud, and takes a 46 mm socket/);
+    assert.match(a.text, /socket across flat size equals the nut/);
+    const b = await bot({ session: {}, text: 'Nut across flat is 46 mm and I need 514 Kn pulling force' });
+    assert.match(b.text, /514 kN is within the load range/);
+  } finally { await knex.destroy(); }
+});
