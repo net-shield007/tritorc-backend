@@ -61,6 +61,14 @@ test('chunks: one per page, the catalogue and page named, contents and empty pag
   assert.deepEqual(catalogueChunks('no front matter', 'x'), []);
 });
 
+test('the old enquiry address printed in a catalogue becomes response@', () => {
+  const md = '---\ntitle: "X"\nsource: "x.pdf"\n---\n## Page 3\n\nTo order write to ENQUIRY@tritorc.com or call 022 - 4126 6025 and ask for the sales team about the tool range.\n';
+  const chunks = catalogueChunks(md, 'x');
+  assert.equal(chunks.length, 1);
+  assert.match(chunks[0].body, /response@tritorc\.com/);
+  assert.doesNotMatch(chunks[0].body, /enquiry@/i);
+});
+
 test('a long page is split and every part keeps the page heading', () => {
   const para = (n) => `${'word '.repeat(60)}${n}`;
   const md = `---\ntitle: "Big"\nsource: "Big.pdf"\n---\n\n## Page 5\n\n### Part list\n${[1, 2, 3, 4, 5].map(para).join('\n')}\n`;

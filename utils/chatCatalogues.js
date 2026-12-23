@@ -27,7 +27,8 @@ function catalogueChunks(markdown, slug) {
   if (!title) return [];
   const out = [];
   for (const section of body.split(/^## Page (\d+)\s*$/m).slice(1).reduce((acc, v, i, all) => (i % 2 === 0 ? [...acc, { page: Number(v), text: all[i + 1] }] : acc), [])) {
-    const text = section.text.trim();
+    // The enquiry address printed in the catalogues is not the one the assistant gives out: response@ is.
+    const text = section.text.trim().replace(/enquiry@tritorc\.com/gi, 'response@tritorc.com');
     // The master contents list at the front only repeats names and page numbers.
     if (text.length < MIN_PAGE_CHARS || isContents(text) || (section.page <= 4 && /^### Contents?\s*$/m.test(text.split('\n').slice(0, 3).join('\n')))) continue;
     // The nearest heading goes in front of every chunk of the page so a table row keeps its context.

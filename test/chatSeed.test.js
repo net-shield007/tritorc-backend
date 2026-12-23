@@ -10,7 +10,7 @@ const { articleFields, syncArticles } = require('../utils/chatKnowledge');
 const { createKnowledgeBase } = require('../utils/chatSearch');
 const seed = require('../scripts/data/chat-knowledge-seed');
 
-const PUBLISHED = ['enquiry@tritorc.com', 'response@tritorc.com', 'hr@tritorc.com', '+91 8433708957', '022 - 4126 6025', '+1 (832) 831-4342', '+971 65529407'];
+const PUBLISHED = ['response@tritorc.com', 'hr@tritorc.com', '+91 8433708957', '022 - 4126 6025', '+1 (832) 831-4342', '+971 65529407'];
 
 test('every seed entry is valid, titles are unique, and each says where it comes from', () => {
   const keys = new Set();
@@ -22,6 +22,10 @@ test('every seed entry is valid, titles are unique, and each says where it comes
     keys.add(key);
     assert.ok(e.source, `${key} has no source`);
   }
+});
+
+test('enquiry@ is never given: response@ is the only enquiry address', () => {
+  assert.doesNotMatch(seed.map((e) => e.body).join('\n'), /enquiry@/i);
 });
 
 test('no phone number or email address except the ones Tritorc publishes', () => {

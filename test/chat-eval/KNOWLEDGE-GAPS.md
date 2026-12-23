@@ -34,8 +34,8 @@ customisation answer, the specifications-by-e-mail answer, and the standard poli
 Still missing, only the team can supply:
 1. The names and contact details of the agents and distributors (the catalogue lists countries only). The assistant
    offers to connect the visitor through the team.
-2. Which e-mail to give for general enquiries: the catalogues print enquiry@tritorc.com, the chat formats say
-   response@tritorc.com. The assistant currently gives response@tritorc.com (head office entry still lists both).
+2. (Decided 2026-12-23) response@tritorc.com is the only enquiry e-mail; enquiry@ is rewritten to it in the
+   catalogues and never given.
 3. Minimum order policy.
 4. What data sheets, catalogues and CAD (STEP) files can be shared, and how.
 5. Whether the chat formats (written in 2023) are still current.
