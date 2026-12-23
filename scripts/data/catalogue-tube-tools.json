@@ -5590,6 +5590,444 @@
    "notes": [],
    "variants": [],
    "text": "Tube end facer for a 2-1/2\" (63.50 mm) tube, gauge BWG 11-18: TTF - 2500; TTFB - 2500; TTFB - 2500 - SS (stainless steel version)."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TTC-40",
+   "page": 65,
+   "kind": "tube tool lookup",
+   "heading": "TTC-40 electric tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "TTC-40 electric tube cleaner for tube o.d. 6.4-25.4 mm (1/4-1 in). Motor power 1/2 HP (0.40 kW), speed 890 RPM. Weight 62 lbs (28 kg). Dimensions: 38\" (975mm) high, 21\" (535mm) wide, 18\" (457mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TTC-60",
+   "page": 65,
+   "kind": "tube tool lookup",
+   "heading": "TTC-60 electric tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "TTC-60 electric tube cleaner for tube o.d. 6.4-25.4 mm (1/4-1 in). Motor power 3/4 HP (0.60 kW), speed 890 RPM. Weight 66 lbs (30 kg). Dimensions: 38\" (975mm) high, 21\" (535mm) wide, 18\" (457mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TTC-75",
+   "page": 65,
+   "kind": "tube tool lookup",
+   "heading": "TTC-75 electric tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "TTC-75 electric tube cleaner for tube o.d. 25.4 & UP mm (1 & UP in). Motor power 1 HP (0.75 kW), speed 1780 RPM. Weight 70 lbs (32 kg). Dimensions: 38\" (975mm) high, 21\" (535mm) wide, 18\" (457mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TTC-150",
+   "page": 65,
+   "kind": "tube tool lookup",
+   "heading": "TTC-150 electric tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "TTC-150 electric tube cleaner for tube o.d. 25.4 & UP mm (1 & UP in). Motor power 2 HP (1.50 kW), speed 1780 RPM. Weight 84 lbs (38 kg). Dimensions: 40\" (1015mm) high, 22\" (560mm) wide, 19\" (482mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TATC-300",
+   "page": 66,
+   "kind": "tube tool lookup",
+   "heading": "TATC-300 pneumatic tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "TATC-300 pneumatic tube cleaner for tube o.d. 6.4 & UP mm (1/4 & UP in). Motor power 4 HP (3.00 kW), speed 300-3000 RPM. Weight 64 lbs (29 kg). Dimensions: 38\" (975mm) high, 22\" (560mm) wide, 16\" (406mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "PORTA",
+   "page": 69,
+   "kind": "tube tool lookup",
+   "heading": "PORTA portable electric tube cleaner",
+   "notes": [],
+   "variants": [],
+   "text": "PORTA portable electric tube cleaner for tube o.d. 6.4 - 25.4 mm (1/4-1 in). Motor power 1/2 HP (0.40 kW), speed 1760 RPM. Weight 36 lbs (16 kg). Dimensions: 10\" (254mm) high, 11\" (279mm) wide, 18\" (457mm) deep."
+  },
+  {
+   "series": "TUBECLEANER",
+   "model": "TATC-100",
+   "page": 68,
+   "kind": "tube tool lookup",
+   "heading": "TATC-100 portable pneumatic tube cleaner",
+   "notes": [
+    "1.7 HP and 1.1 kW do not match"
+   ],
+   "variants": [],
+   "text": "TATC-100 portable pneumatic tube cleaner for tube i.d. 6.4 & UP mm (1/4 & UP in). Motor power 1.7 HP (1.1 kW), speed 300-3000 RPM. Air supply 60psi@15cfm to 100psi@70cfm. Weight 26 lbs (12 kg). Dimensions: 10.3/8\" (655mm) high, 6\" (152mm) wide, 19\" (483mm) deep. Note: in the catalogue 1.7 HP and 1.1 kW do not match. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TR - 095/66",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TR - 095/66 tube sheet hole reamer for a 3/8\" tube",
+   "notes": [
+    "lengths 2.60 in / 66.00 mm or 5.70 in / 146.00 mm do not match"
+   ],
+   "variants": [],
+   "text": "TR - 095/66 tube sheet hole reamer for a 3/8\" (9.53 mm) tube; TEMA hole size 0.380 in (9.65 mm). Flute length 2.60 in (66.00 mm); overall length 5.70 in (146.00 mm). Note: in the catalogue lengths 2.60 in / 66.00 mm or 5.70 in / 146.00 mm do not match. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TR - 095/101",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TR - 095/101 tube sheet hole reamer for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TR - 095/101 tube sheet hole reamer for a 3/8\" (9.53 mm) tube; TEMA hole size 0.380 in (9.65 mm). Flute length 3.97 in (101.00 mm); overall length 7.12 in (181.00 mm); Morse taper 1."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 095/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 095/152 tube sheet hole reamer for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 095/152 tube sheet hole reamer for a 3/8\" (9.53 mm) tube; TEMA hole size 0.380 in (9.65 mm). Flute length 5.98 in (152.00 mm); overall length 9.13 in (232.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 127/76",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 127/76 tube sheet hole reamer for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 127/76 tube sheet hole reamer for a 1/2\" (12.70 mm) tube; TEMA hole size 0.505 in (12.83 mm). Flute length 2.99 in (76.00 mm); overall length 6.14 in (156.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 127/101",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 127/101 tube sheet hole reamer for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 127/101 tube sheet hole reamer for a 1/2\" (12.70 mm) tube; TEMA hole size 0.505 in (12.83 mm). Flute length 3.97 in (101.00 mm); overall length 7.12 in (181.00 mm); Morse taper 1."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 127/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 127/152 tube sheet hole reamer for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 127/152 tube sheet hole reamer for a 1/2\" (12.70 mm) tube; TEMA hole size 0.505 in (12.83 mm). Flute length 5.98 in (152.00 mm); overall length 9.13 in (232.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 158/87",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 158/87 tube sheet hole reamer for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 158/87 tube sheet hole reamer for a 5/8\" (15.87 mm) tube; TEMA hole size 0.631 in (16.03 mm). Flute length 3.42 in (87.00 mm); overall length 7.36 in (187.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 158/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 158/152 tube sheet hole reamer for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 158/152 tube sheet hole reamer for a 5/8\" (15.87 mm) tube; TEMA hole size 0.631 in (16.03 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 158/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 158/203 tube sheet hole reamer for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 158/203 tube sheet hole reamer for a 5/8\" (15.87 mm) tube; TEMA hole size 0.631 in (16.03 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 160/87",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 160/87 tube sheet hole reamer for a 16.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 160/87 tube sheet hole reamer for a 16.00 mm tube; TEMA hole size 0.636 in (16.16 mm). Flute length 3.42 in (87.00 mm); overall length 7.36 in (187.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 160/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 160/152 tube sheet hole reamer for a 16.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 160/152 tube sheet hole reamer for a 16.00 mm tube; TEMA hole size 0.636 in (16.16 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 160/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 160/203 tube sheet hole reamer for a 16.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 160/203 tube sheet hole reamer for a 16.00 mm tube; TEMA hole size 0.636 in (16.16 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 190/100",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 190/100 tube sheet hole reamer for a 3/4\" tube",
+   "notes": [
+    "lengths 3.90 in / 100.00 mm or 7.87 in / 200.00 mm do not match"
+   ],
+   "variants": [],
+   "text": "TM - 190/100 tube sheet hole reamer for a 3/4\" (19.05 mm) tube; TEMA hole size 0.758 in (19.25 mm). Flute length 3.90 in (100.00 mm); overall length 7.87 in (200.00 mm). Note: in the catalogue lengths 3.90 in / 100.00 mm or 7.87 in / 200.00 mm do not match. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 190/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 190/152 tube sheet hole reamer for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 190/152 tube sheet hole reamer for a 3/4\" (19.05 mm) tube; TEMA hole size 0.758 in (19.25 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 190/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 190/203 tube sheet hole reamer for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 190/203 tube sheet hole reamer for a 3/4\" (19.05 mm) tube; TEMA hole size 0.758 in (19.25 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 200/100",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 200/100 tube sheet hole reamer for a 20.00 mm tube",
+   "notes": [
+    "lengths 3.90 in / 100.00 mm or 7.87 in / 200.00 mm do not match"
+   ],
+   "variants": [],
+   "text": "TM - 200/100 tube sheet hole reamer for a 20.00 mm tube; TEMA hole size 0.795 in (20.20 mm). Flute length 3.90 in (100.00 mm); overall length 7.87 in (200.00 mm). Note: in the catalogue lengths 3.90 in / 100.00 mm or 7.87 in / 200.00 mm do not match. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 200/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 200/152 tube sheet hole reamer for a 20.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 200/152 tube sheet hole reamer for a 20.00 mm tube; TEMA hole size 0.795 in (20.20 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 200/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 200/203 tube sheet hole reamer for a 20.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 200/203 tube sheet hole reamer for a 20.00 mm tube; TEMA hole size 0.795 in (20.20 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 220/107",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 220/107 tube sheet hole reamer for a 22.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 220/107 tube sheet hole reamer for a 22.00 mm tube; TEMA hole size 0.875 in (22.22 mm). Flute length 4.21 in (107.00 mm); overall length 8.15 in (207.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 220/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 220/152 tube sheet hole reamer for a 22.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 220/152 tube sheet hole reamer for a 22.00 mm tube; TEMA hole size 0.875 in (22.22 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 220/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 220/203 tube sheet hole reamer for a 22.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 220/203 tube sheet hole reamer for a 22.00 mm tube; TEMA hole size 0.875 in (22.22 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 222/107",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 222/107 tube sheet hole reamer for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 222/107 tube sheet hole reamer for a 7/8\" (22.22 mm) tube; TEMA hole size 0.883 in (22.42 mm). Flute length 4.21 in (107.00 mm); overall length 8.15 in (207.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 222/152",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 222/152 tube sheet hole reamer for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 222/152 tube sheet hole reamer for a 7/8\" (22.22 mm) tube; TEMA hole size 0.883 in (22.42 mm). Flute length 5.98 in (152.00 mm); overall length 9.92 in (252.00 mm); Morse taper 2."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 222/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 222/203 tube sheet hole reamer for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 222/203 tube sheet hole reamer for a 7/8\" (22.22 mm) tube; TEMA hole size 0.883 in (22.42 mm). Flute length 7.99 in (203.00 mm); overall length 11.93 in (303.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 250/115",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 250/115 tube sheet hole reamer for a 25.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 250/115 tube sheet hole reamer for a 25.00 mm tube; TEMA hole size 0.994 in (25.25 mm). Flute length 4.53 in (115.00 mm); overall length 9.53 in (242.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 250/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 250/203 tube sheet hole reamer for a 25.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 250/203 tube sheet hole reamer for a 25.00 mm tube; TEMA hole size 0.994 in (25.25 mm). Flute length 7.99 in (203.00 mm); overall length 12.99 in (330.00 mm); Morse taper 3."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 250/254",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 250/254 tube sheet hole reamer for a 25.00 mm tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 250/254 tube sheet hole reamer for a 25.00 mm tube; TEMA hole size 0.994 in (25.25 mm). Flute length 10.00 in (254.00 mm); overall length 15.00 in (381.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 254/115",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 254/115 tube sheet hole reamer for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 254/115 tube sheet hole reamer for a 1\" (25.40 mm) tube; TEMA hole size 1.010 in (25.65 mm). Flute length 4.53 in (115.00 mm); overall length 9.53 in (242.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 254/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 254/203 tube sheet hole reamer for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 254/203 tube sheet hole reamer for a 1\" (25.40 mm) tube; TEMA hole size 1.010 in (25.65 mm). Flute length 7.99 in (203.00 mm); overall length 12.99 in (330.00 mm); Morse taper 3."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 254/254",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 254/254 tube sheet hole reamer for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 254/254 tube sheet hole reamer for a 1\" (25.40 mm) tube; TEMA hole size 1.010 in (25.65 mm). Flute length 10.00 in (254.00 mm); overall length 15.00 in (381.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 285/124",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 285/124 tube sheet hole reamer for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 285/124 tube sheet hole reamer for a 1-1/8\" (28.57 mm) tube; TEMA hole size 1.136 in (28.86 mm). Flute length 4.88 in (124.00 mm); overall length 9.88 in (251.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 285/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 285/203 tube sheet hole reamer for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 285/203 tube sheet hole reamer for a 1-1/8\" (28.57 mm) tube; TEMA hole size 1.136 in (28.86 mm). Flute length 7.99 in (203.00 mm); overall length 12.99 in (330.00 mm); Morse taper 3."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 285/254",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 285/254 tube sheet hole reamer for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 285/254 tube sheet hole reamer for a 1-1/8\" (28.57 mm) tube; TEMA hole size 1.136 in (28.86 mm). Flute length 10.00 in (254.00 mm); overall length 15.00 in (381.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 317/133",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 317/133 tube sheet hole reamer for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 317/133 tube sheet hole reamer for a 1-1/4\" (31.75 mm) tube; TEMA hole size 1.262 in (32.07 mm). Flute length 5.23 in (133.00 mm); overall length 11.53 in (293.00 mm)."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 317/203",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 317/203 tube sheet hole reamer for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 317/203 tube sheet hole reamer for a 1-1/4\" (31.75 mm) tube; TEMA hole size 1.262 in (32.07 mm). Flute length 7.99 in (203.00 mm); overall length 14.29 in (363.00 mm); Morse taper 4."
+  },
+  {
+   "series": "TREAMER",
+   "model": "TM - 317/254",
+   "page": 46,
+   "kind": "tube tool lookup",
+   "heading": "TM - 317/254 tube sheet hole reamer for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TM - 317/254 tube sheet hole reamer for a 1-1/4\" (31.75 mm) tube; TEMA hole size 1.262 in (32.07 mm). Flute length 10.00 in (254.00 mm); overall length 16.30 in (414.00 mm)."
   }
  ],
  "summaries": [],
@@ -5614,10 +6052,15 @@
   30,
   32,
   34,
+  46,
   47,
   61,
   62,
   63,
-  64
+  64,
+  65,
+  66,
+  68,
+  69
  ]
 }

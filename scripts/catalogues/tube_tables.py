@@ -407,6 +407,63 @@ def misc_records(reader, problems):
         add("TTF", models[0], 47, f"Tube end facer for a {od} tube", f"Tube end facer for a {od} ({m.group(2)} mm) tube, gauge BWG {m.group(3)}: {models[0]}; {models[1]}; {models[2]} (stainless steel version).")
     return recs
 
+def more_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text.replace("\u201d", '"')})
+    # tube cleaners (pages 65, 66, 68, 69): one row per machine; the column order is the printed header order
+    for page, kind, size_label in ((65, "electric tube cleaner", "Tube O.D."), (66, "pneumatic tube cleaner", "Tube O.D."), (69, "portable electric tube cleaner", "Tube O.D."), (68, "portable pneumatic tube cleaner", "Tube I.D.")):
+        for y, pieces in rows(reader, page):
+            t = [tx.strip() for x, tx in sorted(pieces)]
+            n = 13 if page == 68 else 11
+            if len(t) != n or not re.match(r"^(TTC|TATC|PORTA)", t[2]): continue
+            if page == 68: size_mm, size_in, model, hp, kw, rpm, amin, amax, lbs, kg, h, w, d = t
+            else: size_mm, size_in, model, hp, kw, rpm, lbs, kg, h, w, d = t; amin = amax = None
+            notes = []
+            try:
+                if abs(float(kw) - eval(hp.replace("/", "/")) * 0.7457) > 0.06 * max(float(kw), 0.1) + 0.03: notes.append(f"{hp} HP and {kw} kW do not match")
+                if abs(float(kg) - float(lbs) * 0.4536) > 0.04 * float(lbs) + 1: notes.append(f"{lbs} lbs and {kg} kg do not match")
+            except Exception: notes.append("a power or weight figure could not be read")
+            for n_ in notes: problems.append(f"p{page} {model}: {n_}")
+            air = f" Air supply {amin} to {amax}." if amin else ""
+            add("TUBECLEANER", model, page, f"{model} {kind}", f"{model} {kind} for {size_label.lower()} {size_mm} mm ({size_in} in). Motor power {hp} HP ({kw} kW), speed {rpm} RPM.{air} Weight {lbs} lbs ({kg} kg). Dimensions: {h} high, {w} wide, {d} deep.", notes)
+    # page 46: tube sheet hole reamers. Each model row has flute and overall length; the tube size and hole diameter sit once beside a group of models that share the number before the slash
+    rs = rows(reader, 46); models = []; labels = []
+    # a model name and its figures can land on two rows a few points apart: join them
+    joined = []
+    for y, pieces in rs:
+        has_fig = sum(1 for x, tx in pieces if x > 320 and re.match(r"^[\d.]+$", tx.strip())) >= 4
+        has_mod = any(re.match(r"^T[RM] - \d+/\d+$", tx.strip()) for x, tx in pieces)
+        if joined and abs(joined[-1][0] - y) < 4.5 and ((has_fig and not has_mod and not joined[-1][2] and joined[-1][3]) or (has_mod and not has_fig and joined[-1][2] and not joined[-1][3])):
+            joined[-1] = (joined[-1][0], joined[-1][1] + pieces, joined[-1][2] or has_fig, joined[-1][3] or has_mod)
+        else: joined.append((y, list(pieces), has_fig, has_mod))
+    for y, pieces, _f, _m in joined:
+        t = [(x, tx.strip()) for x, tx in pieces]
+        mod = next((tx for x, tx in t if re.match(r"^T[RM] - \d+/\d+$", tx)), None)
+        figs = [tx for x, tx in t if x > 320 and re.match(r"^[\d.]+$", tx)]
+        if mod and len(figs) >= 4: models.append((y, mod, figs[:4], next((tx for x, tx in t if x > 495 and re.match(r"^\d$", tx)), None)))
+        lab = [tx for x, tx in t if x < 260]
+        if len(lab) >= 4 and re.match(r"^([\d/\u00bd.\u201d]+|\*\*)$", lab[0]): labels.append((y, lab[:4]))
+    groups = {}
+    for y, mod, figs, mt in models: groups.setdefault(re.match(r"^T[RM] - (\d+)/", mod).group(1), []).append((y, mod, figs, mt))
+    for key, g in groups.items():
+        lo, hi = min(y for y, *_ in g) - 8, max(y for y, *_ in g) + 8
+        lab = next((l for y, l in labels if lo <= y <= hi), None)
+        if not lab: problems.append(f"p46 group {key}: no tube size label"); continue
+        od_in, od_mm, hole_in, hole_mm = lab
+        notes = []
+        metric = od_in == "**"
+        if not metric and abs(float(od_mm) / 25.4 - od_value(frac_od(od_in))) > 0.01: notes.append(f"tube size {od_in} in is printed as {od_mm} mm")
+        size_txt = f"{od_mm} mm" if metric else f"{frac_od(od_in)} ({od_mm} mm)"
+        for y, mod, figs, mt in g:
+            fi, fm, oi, om = figs
+            n2 = list(notes)
+            if abs(float(fi) * 25.4 - float(fm)) > 0.6 or abs(float(oi) * 25.4 - float(om)) > 0.6: n2.append(f"lengths {fi} in / {fm} mm or {oi} in / {om} mm do not match")
+            for n_ in n2: problems.append(f"p46 {mod}: {n_}")
+            add("TREAMER", mod, 46, f"{mod} tube sheet hole reamer for a {od_mm} mm tube" if metric else f"{mod} tube sheet hole reamer for a {frac_od(od_in)} tube", f"{mod} tube sheet hole reamer for a {size_txt} tube; TEMA hole size {hole_in} in ({hole_mm} mm). Flute length {fi} in ({fm} mm); overall length {oi} in ({om} mm)" + (f"; Morse taper {mt}" if mt else "") + ".", n2)
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -432,6 +489,7 @@ if __name__ == "__main__":
             models.append({"series": series, "model": f'{series} boiler tube {od_txt} BWG {r["gauge1"]} p{page} y{round(r["y"])}', "page": page, "kind": "boiler tube expander lookup", "heading": f'{series} boiler expander for a {od_txt} tube, BWG {r["gauge1"]}', "notes": r["notes"], "variants": [], "text": boiler_text(r2, series)})
         print("page", page, st)
     models += misc_records(reader, problems)
+    models += more_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 47, 61, 62, 63, 64]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")
