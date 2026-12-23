@@ -41,11 +41,21 @@ async function lookup(kb, session, text, out) {
     out.askResolved = true;
     return true;
   }
-  const [best] = await kb.search(text, { locale, limit: 1, excerptChars: 450 });
-  if (!best) return false;
-  out.reply = `${best.text}${best.url ? `\n\nMore on [${best.title}](${best.url}).` : ''}`;
+  const results = await kb.search(text, { locale, limit: 6, excerptChars: 450 });
+  if (!results.length) return false;
+  // Prefer a page of the website to a catalogue page; those are laid out for print and read badly as chat text.
+  const best = results.find((r) => r.type !== 'catalogue') || results[0];
+  const sentences = best.text.replace(/\s*\n\s*/g, ' ').split(/(?<=[.!?])\s+/);
+  const summary = best.type === 'product' || best.type === 'category' ? sentences.slice(0, 2).join(' ') : best.text;
+  const related = results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category')).slice(0, 2);
+  out.reply = [
+    best.type === 'product' || best.type === 'category' ? `**${best.title}**\n${summary}` : summary,
+    best.url ? `More on [${best.title}](${best.url}).` : '',
+    related.length ? `You may also like:\n${related.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+  ].filter(Boolean).join('\n\n');
   out.sources = best.url ? [{ title: best.title, url: best.url }] : [];
-  if (best.url && best.image) out.cards = [{ title: best.title, url: best.url, image: best.image }];
+  out.cards = [best, ...related].filter((r) => r.url && r.image).slice(0, 3).map((r) => ({ title: r.title, url: r.url, image: r.image }));
+  if (!out.cards.length) delete out.cards;
   out.askResolved = true;
   return true;
 }

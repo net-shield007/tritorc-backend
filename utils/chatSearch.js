@@ -57,6 +57,17 @@ function buildIndex(rows) {
   return { docs, df, avgLen: docs.length ? total / docs.length : 1 };
 }
 
+// What the team wrote for the assistant is the most deliberate content: it ranks a little above the CMS copy. The
+// product and category pages answer product questions better than the catalogue pages (which are laid out for print and
+// read badly as text), and the team's "What to ask for" notes are for the assistant to look up, so they only come up when
+// the question is about what to ask.
+function weight(row, queryTerms) {
+  if (row.source_type === 'article') return row.heading === 'Questions to ask' && !queryTerms.includes('ask') ? 0.4 : 1.25;
+  if (row.source_type === 'catalogue') return 0.8;
+  if (row.source_type === 'product' || row.source_type === 'category') return 1.15;
+  return 1;
+}
+
 function scoreAll(index, queryTerms) {
   const N = index.docs.length;
   const scored = [];
@@ -69,8 +80,7 @@ function scoreAll(index, queryTerms) {
       const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
       score += idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + B * (doc.len / index.avgLen))));
     }
-    // What the team wrote for the assistant is the most deliberate content: it ranks a little above the CMS copy.
-    if (score > 0) scored.push({ doc, score: doc.row.source_type === 'article' ? score * 1.25 : score });
+    if (score > 0) scored.push({ doc, score: score * weight(doc.row, queryTerms) });
   }
   return scored.sort((a, b) => b.score - a.score);
 }
@@ -165,7 +175,7 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
           if (seen.has(key)) continue;
           seen.add(key);
           out.push({
-            title: doc.row.title, url: doc.row.url, heading: doc.row.heading || undefined, kind: doc.row.kind, image: doc.row.image || undefined,
+            title: doc.row.title, url: doc.row.url, heading: doc.row.heading || undefined, kind: doc.row.kind, type: doc.row.source_type, image: doc.row.image || undefined,
             text: excerpt(doc.row.kind === 'faq' ? `${doc.row.body}\n${doc.row.answer || ''}` : doc.row.body, excerptChars),
             score: Math.round(score * 100) / 100,
           });
