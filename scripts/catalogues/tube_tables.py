@@ -622,6 +622,56 @@ def seal_pump_records(reader, problems):
         add("TTK", f"{seal} {od}\" BWG {bwg}", 51, f"Tube seal {seal} for a {od}\" tube, BWG {bwg}", f"Tube seal {seal} for a {od}\" tube, tube gauge BWG {bwg}, tube inside diameter range {idmm} mm ({idin} in). Seal diameter {sd} mm ({sdi} in).{ex}", notes)
     return recs
 
+def guide_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text.replace("\u201d", '"')})
+    ws = rows(reader, 48)
+    def lab(tx): return frac_od(tx.strip()) if re.match(r"^[\d./\u00bd-]+[\"\u201d]$", tx.strip()) else None
+    def sections(y_hi, y_lo, gx, mx, lx, lmx):
+        """Gauge+model rows of one table in reading order, plus the tube size labels. A group starts where the gauge range does not rise."""
+        rows_, labels = [], []
+        for y, p in ws:
+            if not (y_lo < y < y_hi): continue
+            for x, tx in p:
+                tx = tx.strip()
+                if abs(x - lx) < 12 and lab(tx): labels.append((y, lab(tx), next((t2.strip() for x2, t2 in p if abs(x2 - lmx) < 12), None)))
+            g = next((tx.strip() for x, tx in p if abs(x - gx) < 12 and re.match(r"^\d+-\d+$", tx.strip())), None); m = next((tx.strip() for x, tx in p if abs(x - mx) < 14 and tx.strip().startswith("TTG")), None)
+            if g and m: rows_.append((y, g, m))
+        return rows_, labels
+    for (y_hi, y_lo, gx, mx, lx, lmx, name) in ((640, 380, 153, 220, 60, 107, "left"), (556, 380, 416, 487, 313, 363, "right")):
+        rows_, labels = sections(y_hi, y_lo, gx, mx, lx, lmx)
+        if name == "left": labels = [l for l in labels if l[0] > 400 or True]
+        groups = []; last = 99
+        for y, g, m in rows_:
+            lo = int(g.split("-")[0])
+            if not groups or lo <= last: groups.append([])
+            groups[-1].append((y, g, m)); last = int(g.split("-")[0])
+        labels = [l for l in sorted(labels, key=lambda l: -l[0]) if not (name == "left" and l[1] == "1/2\"" and False)]
+        if len(groups) != len(labels): problems.append(f"p48 guides ({name}): {len(groups)} groups but {len(labels)} tube size labels, left out"); continue
+        for grp, (ly, od, mm) in zip(groups, labels):
+            notes = []
+            if mm and abs(float(mm) - od_value(od) * 25.4) > 0.1: notes.append(f"{od} is printed as {mm} mm")
+            ys = [y for y, g, m in grp]
+            if not (min(ys) - 14 <= ly <= max(ys) + 14): problems.append(f"p48 guides ({name}) {od}: label is not beside its group")
+            for y, g, m in grp:
+                add("TTG", f"{m} ({od})", 48, f"{m} tube guide for a {od} tube", f"{m} tube guide for a {od} tube ({mm} mm), tube gauge BWG {g}.", notes)
+    # flaring tools: two rows per tube size, in order
+    tft = []; lab2 = []
+    for y, p in ws:
+        if not (0 < y < 262): continue
+        m = next((tx.strip() for x, tx in p if 215 < x < 240 and re.match(r"^TFT - \d+$", tx.strip())), None); g = next((tx.strip() for x, tx in p if 150 < x < 170 and re.match(r"^\d+-\d+$", tx.strip())), None)
+        if m and g: tft.append((m, g))
+        for x, tx in p:
+            if x < 70 and lab(tx): lab2.append((y, lab(tx), next((t2.strip() for x2, t2 in p if 100 < x2 < 125), None)))
+    lab2.sort(key=lambda l: -l[0])
+    if len(tft) == 2 * len(lab2) - 1:
+        for i, (y, od, mm) in enumerate(lab2):
+            for m, g in tft[2 * i:2 * i + 2]: add("TFT", m, 48, f"{m} flaring tool for a {od} tube", f"{m} flaring tool for a {od} ({mm} mm) tube, tube gauge BWG {g}.")
+    else: problems.append(f"p48 flaring tools: {len(tft)} rows for {len(lab2)} sizes, left out")
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -651,6 +701,7 @@ if __name__ == "__main__":
     models += brush_records(reader, problems)
     models += tool_records(reader, problems)
     models += seal_pump_records(reader, problems)
+    models += guide_records(reader, problems)
     for p in problems: print("CHECK", p)
     json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 51, 59, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

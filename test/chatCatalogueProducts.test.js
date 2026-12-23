@@ -99,7 +99,9 @@ test('a socket table that runs over several chunks keeps its column line in each
 test('the tube expander lookup tables are rebuilt row by row: tube size and gauge to expander, roll set and mandrel', () => {
   const tube = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data', 'catalogue-tube-tools.json'), 'utf8'));
   const by = (re) => tube.models.find((m) => re.test(m.model));
-  assert.equal(tube.models.length, 738);
+  assert.equal(tube.models.length, 788);
+  assert.match(by(/^TTG - 5 \(5\/8"\)$/).text, /tube guide for a 5\/8" tube \(15\.87 mm\), tube gauge BWG 17-20/);
+  assert.match(by(/^TFT - 14$/).text, /flaring tool for a 1-1\/4"/);
   assert.match(by(/^TSHPG - 30$/).text, /pulling capacity 30 tons.*weight 25 kg \(55 lbs\), free pulling speed 2 metres per minute/);
   assert.match(by(/^TTK-790N 1" BWG 14-15$/).text, /Tube seal TTK-790N for a 1" tube.*Seal diameter 20\.1 mm/);
   assert.match(by(/^TST-750$/).text, /3\/4" \(19\.05 mm\) tube: TST-750\. .*TST-751; .*TST-751-S/);

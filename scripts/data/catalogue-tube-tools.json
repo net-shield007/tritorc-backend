@@ -7448,6 +7448,506 @@
    "notes": [],
    "variants": [],
    "text": "Tube seal TTK-1100N for a 1-1/4\" tube, tube gauge BWG 18-24, tube inside diameter range 29.27 - 30.65 mm (1.152 - 1.206 in). Seal diameter 29.2 mm (1.149 in). Accessories printed for this tube size: TTM-15-405-1.1/4, TTK-15-405, TTK-16-1.1/4."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 1 (1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 1 tube guide for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 1 tube guide for a 1/2\" tube (12.70 mm), tube gauge BWG 16-18."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 2 (1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 2 tube guide for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 2 tube guide for a 1/2\" tube (12.70 mm), tube gauge BWG 19-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 2.5 (1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 2.5 tube guide for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 2.5 tube guide for a 1/2\" tube (12.70 mm), tube gauge BWG 21-23."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 3 (5/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 3 tube guide for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 3 tube guide for a 5/8\" tube (15.87 mm), tube gauge BWG 12-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 4 (5/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 4 tube guide for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 4 tube guide for a 5/8\" tube (15.87 mm), tube gauge BWG 14-16."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 5 (5/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 5 tube guide for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 5 tube guide for a 5/8\" tube (15.87 mm), tube gauge BWG 17-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 5.5 (5/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 5.5 tube guide for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 5.5 tube guide for a 5/8\" tube (15.87 mm), tube gauge BWG 22-24."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 6 (3/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 6 tube guide for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 6 tube guide for a 3/4\" tube (19.05 mm), tube gauge BWG 10-12."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 7 (3/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 7 tube guide for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 7 tube guide for a 3/4\" tube (19.05 mm), tube gauge BWG 13-16."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 8 (3/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 8 tube guide for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 8 tube guide for a 3/4\" tube (19.05 mm), tube gauge BWG 17-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 8.5 (3/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 8.5 tube guide for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 8.5 tube guide for a 3/4\" tube (19.05 mm), tube gauge BWG 22-24."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 9 (7/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 9 tube guide for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 9 tube guide for a 7/8\" tube (22.22 mm), tube gauge BWG 10-12."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 10 (7/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 10 tube guide for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 10 tube guide for a 7/8\" tube (22.22 mm), tube gauge BWG 13-16."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 11 (7/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 11 tube guide for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 11 tube guide for a 7/8\" tube (22.22 mm), tube gauge BWG 17-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 11.5 (7/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 11.5 tube guide for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 11.5 tube guide for a 7/8\" tube (22.22 mm), tube gauge BWG 21-22."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 11.5 (1\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 11.5 tube guide for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 11.5 tube guide for a 1\" tube (25.40 mm), tube gauge BWG 8-9."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 12 (1\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 12 tube guide for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 12 tube guide for a 1\" tube (25.40 mm), tube gauge BWG 10-12."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 13 (1\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 13 tube guide for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 13 tube guide for a 1\" tube (25.40 mm), tube gauge BWG 13-16."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 14 (1\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 14 tube guide for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 14 tube guide for a 1\" tube (25.40 mm), tube gauge BWG 17-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 14.5 (1\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 14.5 tube guide for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 14.5 tube guide for a 1\" tube (25.40 mm), tube gauge BWG 21-23."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 15 (1-1/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 15 tube guide for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 15 tube guide for a 1-1/4\" tube (31.75 mm), tube gauge BWG 10-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 16 (1-1/4\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 16 tube guide for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 16 tube guide for a 1-1/4\" tube (31.75 mm), tube gauge BWG 14-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 17 (1-3/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 17 tube guide for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 17 tube guide for a 1-3/8\" tube (34.92 mm), tube gauge BWG 8-9."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 18 (1-3/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 18 tube guide for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 18 tube guide for a 1-3/8\" tube (34.92 mm), tube gauge BWG 10-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 19 (1-3/8\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 19 tube guide for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 19 tube guide for a 1-3/8\" tube (34.92 mm), tube gauge BWG 14-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 20 (1-1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 20 tube guide for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 20 tube guide for a 1-1/2\" tube (38.10 mm), tube gauge BWG 8-9."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 21 (1-1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 21 tube guide for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 21 tube guide for a 1-1/2\" tube (38.10 mm), tube gauge BWG 10-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 22 (1-1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 22 tube guide for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 22 tube guide for a 1-1/2\" tube (38.10 mm), tube gauge BWG 14-20."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 23 (2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 23 tube guide for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 23 tube guide for a 2\" tube (50.80 mm), tube gauge BWG 8-10."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 24 (2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 24 tube guide for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 24 tube guide for a 2\" tube (50.80 mm), tube gauge BWG 11-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 25 (2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 25 tube guide for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 25 tube guide for a 2\" tube (50.80 mm), tube gauge BWG 14-16."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 26 (2-1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 26 tube guide for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 26 tube guide for a 2-1/2\" tube (63.50 mm), tube gauge BWG 10-13."
+  },
+  {
+   "series": "TTG",
+   "model": "TTG - 27 (2-1/2\")",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TTG - 27 tube guide for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TTG - 27 tube guide for a 2-1/2\" tube (63.50 mm), tube gauge BWG 14-16."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 1",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 1 flaring tool for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 1 flaring tool for a 1/2\" (12.70 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 2",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 2 flaring tool for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 2 flaring tool for a 1/2\" (12.70 mm) tube, tube gauge BWG 14-15."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 3",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 3 flaring tool for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 3 flaring tool for a 5/8\" (15.87 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 4 flaring tool for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 4 flaring tool for a 5/8\" (15.87 mm) tube, tube gauge BWG 14-15."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 5",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 5 flaring tool for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 5 flaring tool for a 3/4\" (19.05 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 6",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 6 flaring tool for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 6 flaring tool for a 3/4\" (19.05 mm) tube, tube gauge BWG 14-15."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 7",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 7 flaring tool for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 7 flaring tool for a 7/8\" (22.22 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 8",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 8 flaring tool for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 8 flaring tool for a 7/8\" (22.22 mm) tube, tube gauge BWG 12-15."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 9",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 9 flaring tool for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 9 flaring tool for a 1\" (25.40 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 10",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 10 flaring tool for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 10 flaring tool for a 1\" (25.40 mm) tube, tube gauge BWG 12-15."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 11",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 11 flaring tool for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 11 flaring tool for a 1-1/8\" (28.57 mm) tube, tube gauge BWG 16-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 12",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 12 flaring tool for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 12 flaring tool for a 1-1/8\" (28.57 mm) tube, tube gauge BWG 8-14."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 13",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 13 flaring tool for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 13 flaring tool for a 1-1/4\" (31.75 mm) tube, tube gauge BWG 15-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 14",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 14 flaring tool for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 14 flaring tool for a 1-1/4\" (31.75 mm) tube, tube gauge BWG 8-14."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 15",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 15 flaring tool for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 15 flaring tool for a 1-3/8\" (34.92 mm) tube, tube gauge BWG 15-22."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 16",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 16 flaring tool for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 16 flaring tool for a 1-3/8\" (34.92 mm) tube, tube gauge BWG 8-14."
+  },
+  {
+   "series": "TFT",
+   "model": "TFT - 17",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TFT - 17 flaring tool for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TFT - 17 flaring tool for a 1-1/2\" (38.10 mm) tube, tube gauge BWG 15-22."
   }
  ],
  "summaries": [],
