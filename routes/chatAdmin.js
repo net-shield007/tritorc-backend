@@ -3,7 +3,8 @@
 // sent in the Authorization header, never in the URL.
 //
 //   POST /auth/login, POST /auth/sso, POST /auth/password, GET /me, POST /presence
-//   GET  /queue                    waiting chats, my chats, call-back requests
+//   GET  /queue                    waiting chats, my chats, call-back requests, chats with the assistant
+//   GET  /history?q=               ended chats (newest first), searchable
 //   GET  /sessions/:id             one chat with its messages (private notes included), handoff and form status
 //   GET  /sessions/:id/messages    messages after an id
 //   POST /sessions/:id/accept | messages | notes | transfer | close
@@ -174,6 +175,36 @@ function buildRouter(deps = {}) {
       callbacks,
       available: await handoff.availability(req.agent.team),
     });
+  }));
+
+  // ---- ended chats ------------------------------------------------------------------------------------------
+  // The newest ended chats, searchable by the visitor's name, e-mail or company. A supervisor sees all of them; an agent sees
+  // the ones nobody handled and the ones they handled themselves (like the live lists).
+  router.get('/history', wrap(async (req, res) => {
+    const term = chat.clean(req.query.q, 100).toLowerCase();
+    const rows = await db('chat_sessions as s').where('s.mode', 'closed').orderBy('s.closed_at', 'desc').limit(term ? 500 : 150)
+      .select('s.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.created_at', 's.closed_at');
+    const ids = rows.map((r) => r.sessionId);
+    const handoffs = ids.length ? await db('chat_handoffs as h').leftJoin('chat_agents as a', 'a.id', 'h.agent_id').whereIn('h.session_id', ids).whereNotNull('h.agent_id').select('h.session_id', 'h.agent_id', 'a.name as agentName') : [];
+    const ends = ids.length ? await db('chat_messages').whereIn('session_id', ids).where({ sender: 'system' }).orderBy('id').select('session_id', 'meta') : [];
+    const endedBy = {};
+    for (const m of ends) {
+      const event = chat.asJson(m.meta, {}).event;
+      if (event === 'visitor_ended') endedBy[m.session_id] = 'visitor';
+      else if (event === 'closed' && !endedBy[m.session_id]) endedBy[m.session_id] = 'agent';
+    }
+    const handled = {};
+    for (const h of handoffs) (handled[h.session_id] = handled[h.session_id] || []).push(h);
+    const out = [];
+    for (const r of rows) {
+      const hs = handled[r.sessionId] || [];
+      if (req.agent.role !== 'supervisor' && hs.some((h) => h.agent_id !== req.agent.id)) continue;
+      if (term && !`${r.visitor_name || ''} ${r.visitor_email || ''} ${r.visitor_company || ''}`.toLowerCase().includes(term)) continue;
+      const last = await db('chat_messages').where({ session_id: r.sessionId, sender: 'visitor' }).orderBy('id', 'desc').first('body');
+      out.push({ ...r, endedBy: endedBy[r.sessionId] || null, handledBy: hs.length ? hs[hs.length - 1].agentName : null, lastVisitorMessage: last ? String(last.body).slice(0, 140) : null });
+      if (out.length >= 60) break;
+    }
+    res.json({ chats: out });
   }));
 
   // ---- one chat ---------------------------------------------------------------------------------------------

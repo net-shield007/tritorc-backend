@@ -173,6 +173,47 @@ test('a chat the assistant is handling is listed for the team with who the visit
   } finally { await t.close(); }
 });
 
+test('ended chats: the transcript says the visitor ended it, and the history lists it, searchable and by who may see it', async () => {
+  const t = await setup();
+  try {
+    const sam = await t.addAgent('Sam');
+    const lee = await t.addAgent('Lee');
+    const boss = await t.addAgent('Boss', { role: 'supervisor' });
+    // a chat the visitor ends while still with the assistant
+    const a = await t.visitor({ ...DETAILS });
+    await a.as('POST', '/message', { text: 'Which wrench for M36 bolts?' });
+    await a.as('POST', '/end', {});
+    // a chat Sam handled and Sam closed
+    const b = await t.visitor({ ...DETAILS, name: 'Ravi Nair', email: 'ravi@steelco.example', company: 'Steelco' });
+    await b.as('POST', '/handoff', {});
+    await sam.as('POST', `/sessions/${b.id}/accept`, {});
+    assert.equal((await sam.as('POST', `/sessions/${b.id}/close`, {})).status, 200);
+
+    // the visitor never sees the note; the team does
+    assert.ok(!(await a.messages()).messages.some((m) => /visitor ended/i.test(m.body)));
+    const view = (await sam.as('GET', `/sessions/${a.id}`)).body;
+    assert.ok(view.messages.some((m) => m.sender === 'system' && m.body === 'The visitor ended the chat.'));
+
+    const lists = {};
+    for (const [name, who] of [['sam', sam], ['lee', lee], ['boss', boss]]) lists[name] = (await who.as('GET', '/history')).body.chats;
+    const row = (list, id) => list.find((c) => c.sessionId === id);
+    assert.equal(row(lists.sam, a.id).endedBy, 'visitor');
+    assert.equal(row(lists.sam, a.id).lastVisitorMessage, 'Which wrench for M36 bolts?');
+    assert.equal(row(lists.sam, b.id).endedBy, 'agent');
+    assert.equal(row(lists.sam, b.id).handledBy, 'Sam');
+    assert.ok(row(lists.boss, b.id), 'a supervisor sees every ended chat');
+    assert.ok(row(lists.lee, a.id), 'an agent sees ended chats nobody handled');
+    assert.ok(!row(lists.lee, b.id), 'an agent does not see a chat another agent handled');
+    assert.equal(lists.boss[0].sessionId, b.id, 'newest first');
+    // search by name, e-mail or company
+    assert.deepEqual((await boss.as('GET', '/history?q=steelco')).body.chats.map((c) => c.sessionId), [b.id]);
+    assert.deepEqual((await boss.as('GET', '/history?q=nobody-by-this-name')).body.chats, []);
+    // live chats are not in the history
+    const live = await t.visitor({ ...DETAILS, email: 'live@windcorp.example' });
+    assert.ok(!row((await boss.as('GET', '/history')).body.chats, live.id));
+  } finally { await t.close(); }
+});
+
 test('after an answer the assistant asks "has that resolved your question?" with buttons, once, and "yes" closes the question', async () => {
   const t = await setup({ bot: say({ askResolved: true }) });
   try {

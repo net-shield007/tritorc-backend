@@ -334,6 +334,8 @@ function buildRouter(deps = {}) {
       .update({ mode: 'closed', closed_at: now() }).returning('*');
     if (session) {
       await db('chat_handoffs').where({ session_id: sid }).whereIn('status', ['waiting', 'active']).update({ status: 'done', closed_at: now() });
+      // For the team only (the visitor never sees it): who ended the chat, so the transcript tells the whole story.
+      await chat.addMessage(db, sid, { sender: 'system', body: 'The visitor ended the chat.', meta: { internal: true, event: 'visitor_ended' } });
       await announce({ ch: channel(sid), type: 'mode', data: { mode: 'closed' } });
       await announce({ ch: 'agents', type: 'closed', sessionId: sid });
     }
