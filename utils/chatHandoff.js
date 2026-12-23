@@ -120,8 +120,9 @@ function createHandoff({ db, bus, sendMail = null, alertTo = process.env.CHAT_HA
     const [handoff] = await db('chat_handoffs').insert({ session_id: session.id, reason, status: 'waiting', team }).returning('*');
     await db('chat_sessions').where({ id: session.id }).update({ mode: 'waiting', summary: await summarise(session) });
     const spot = await position(handoff);
-    await system(session.id, spot > 1 ? `Connecting you to our team. There ${spot - 1 === 1 ? 'is 1 chat' : `are ${spot - 1} chats`} ahead of yours.` : 'Connecting you to our team. Someone will join in a moment.', { event: 'waiting', position: spot });
-    await toVisitor(session.id, { mode: 'waiting', position: spot });
+    // The visitor is never told how many chats are ahead of theirs; the position stays in the event for the team.
+    await system(session.id, 'Connecting you to our team. Someone will join in a moment.', { event: 'waiting', position: spot });
+    await toVisitor(session.id, { mode: 'waiting' });
     await toAgents({ sessionId: session.id });
     if (sendMail && alertTo) {
       sendMail({ to: alertTo, subject: `Chat waiting for a person (#${session.id})`, text: `A visitor asked for a person in the website chat.\nReason: ${reason}\nPage: ${session.page_url || '-'}\n\nOpen the chat portal to accept it.` })
