@@ -26,13 +26,19 @@ three guidance rules (job seekers, figures the assistant must not work out, cont
 Drafted from how the Zendesk agents answered (check the wording): spare parts (ask for the tool model and serial
 number) and catalogues or data sheets (the team sends them).
 
+Added 2026-12-23 from the company's own "Chat Formats for Chat Channels" document (TEPL/MKTW/F/01, rev 0, 2023): the
+chat e-mail (response@tritorc.com), the WhatsApp number, the HR e-mail for CVs (hr@tritorc.com), what to ask for each
+kind of requirement (torque, tensioning, pipe cutting and bevelling, flange facing, hot tapping, tube tools), the
+customisation answer, the specifications-by-e-mail answer, and the standard polite phrases.
+
 Still missing, only the team can supply:
 1. The names and contact details of the agents and distributors (the catalogue lists countries only). The assistant
    offers to connect the visitor through the team.
-2. Whether the assistant may give a WhatsApp number (agents did; it is not in any catalogue, so it is left out).
-3. The HR e-mail for CVs, if applicants should e-mail rather than use the careers page. The agents' reply used one.
-4. Minimum order policy.
-5. What data sheets, catalogues and CAD (STEP) files can be shared, and how.
+2. Which e-mail to give for general enquiries: the catalogues print enquiry@tritorc.com, the chat formats say
+   response@tritorc.com. The assistant currently gives response@tritorc.com (head office entry still lists both).
+3. Minimum order policy.
+4. What data sheets, catalogues and CAD (STEP) files can be shared, and how.
+5. Whether the chat formats (written in 2023) are still current.
 6. The Product Leaflet and Testimonial Book (image-only PDFs, not loaded).
 
 ## Things the agents said that the assistant must NOT repeat unless the team confirms them

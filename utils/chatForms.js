@@ -395,7 +395,7 @@ async function submit({ db, session, draft, sendMail, log = console, notifyTo = 
   }
   return {
     submitted: { ref },
-    replies: [{ body: `Thank you, ${v.fullName.split(' ')[0]}. Your enquiry has been sent to our team. Your reference is ${ref}${mailed ? `, and a confirmation is on its way to ${v.email}` : ''}. Is there anything else I can help you with?`, meta: { form: { type: form.id, step: 'done', ref } } }],
+    replies: [{ body: `Thank you, ${v.fullName.split(' ')[0]}. Your enquiry has been sent to our team. Your reference is ${ref}${mailed ? `, and a confirmation is on its way to ${v.email}` : ''}. We hope to welcome you to our Tritorc family soon. Is there anything else I can help you with?`, meta: { form: { type: form.id, step: 'done', ref } } }],
   };
 }
 

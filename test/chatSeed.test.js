@@ -10,7 +10,7 @@ const { articleFields, syncArticles } = require('../utils/chatKnowledge');
 const { createKnowledgeBase } = require('../utils/chatSearch');
 const seed = require('../scripts/data/chat-knowledge-seed');
 
-const PUBLISHED = ['enquiry@tritorc.com', '022 - 4126 6025', '+1 (832) 831-4342', '+971 65529407'];
+const PUBLISHED = ['enquiry@tritorc.com', 'response@tritorc.com', 'hr@tritorc.com', '+91 8433708957', '022 - 4126 6025', '+1 (832) 831-4342', '+971 65529407'];
 
 test('every seed entry is valid, titles are unique, and each says where it comes from', () => {
   const keys = new Set();
@@ -41,13 +41,17 @@ test('loaded into the knowledge base, the real visitor questions find their answ
     await syncArticles(knex);
     const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
     const top = async (q) => (await kb.search(q, { limit: 1 }))[0];
-    assert.match((await kb.matchFaq('How to apply for a job in Tritorc?')).answer, /careers page/);
+    assert.match((await kb.matchFaq('How to apply for a job in Tritorc?')).answer, /hr@tritorc\.com/);
     assert.equal((await top('I want to work in your company')).url, '/careers/jobs');
     assert.match((await top('Do you have an agent in the Philippines?')).text, /Philippines/);
     assert.match((await top('Where is your factory?')).text, /Pune/);
     assert.match((await top('Where is your office located?')).text, /Thane/);
-    assert.match((await top('Give me your contact number')).text, /4126 6025/);
-    assert.match((await top('office in Texas')).text, /Pasadena/);
-    assert.match(await kb.guidance('en'), /job seekers/i);
+    assert.match((await top('Give me your contact number')).text, /8433708957/);
+    assert.match((await top('Do you have an office in Texas in the USA?')).text, /Pasadena/);
+    const g = await kb.guidance('en');
+    assert.match(g, /job seekers/i);
+    assert.match(g, /nut across flat/i);
+    assert.match(g, /pipe flange facing/i);
+    assert.ok(g.length <= 6000);
   } finally { await knex.destroy(); }
 });

@@ -173,7 +173,7 @@ test('"Yes, resolved" is recorded and thanked; the buttons work once and only on
     assert.ok(row.resolved_at);
     const all = (await v.messages()).messages;
     assert.ok(all.some((m) => m.sender === 'visitor' && m.body === 'Yes, resolved'));
-    assert.match((await lastBot(t, v)).body, /glad that is sorted/);
+    assert.match((await lastBot(t, v)).body, /resolved your query/);
     assert.equal((await v.as('POST', '/choice', { id: 'resolved_yes' })).status, 409, 'pressing it again');
     assert.equal((await v.as('POST', '/choice', { id: 'human' })).status, 409, 'a button that was never offered');
   } finally { await t.close(); }

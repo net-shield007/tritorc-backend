@@ -227,7 +227,7 @@ function buildRouter(deps = {}) {
   async function sendLead(session, lead) {
     const out = await forms.createLead({ db, session, summary: lead.summary, intent: lead.intent, sendMail, log });
     if (out.ref) {
-      return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
+      return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. We hope to welcome you to our Tritorc family soon. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
     }
     if (out.error === 'save_failed' || out.error === 'no_details') {
       return storeBot(session.id, [{ body: 'Sorry, I could not pass your enquiry on just now. Please use the contact form at /contact-us, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
@@ -273,7 +273,7 @@ function buildRouter(deps = {}) {
     let reply = null;
     if (id === 'resolved_yes') {
       await db('chat_sessions').where({ id: sid }).update({ resolution: 'resolved', resolved_at: now() });
-      reply = await storeBot(sid, [{ body: 'Great, I am glad that is sorted. Is there anything else I can help you with?', meta: { event: 'resolved' } }]);
+      reply = await storeBot(sid, [{ body: 'Thank you for your time, we hope to have resolved your query to your satisfaction. Is there anything else I can help you with?', meta: { event: 'resolved' } }]);
     } else if (id === 'resolved_no') {
       await db('chat_sessions').where({ id: sid }).update({ resolution: 'unresolved', resolved_at: now() });
       reply = await storeBot(sid, [{ body: 'I am sorry I have not fully sorted that out. I can connect you with someone from our team, or you can tell me a bit more and I will try again.', meta: { choices: HANDOFF_CHOICES } }]);

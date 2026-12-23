@@ -732,5 +732,155 @@
    "startForm": false,
    "requestHuman": false
   }
+ },
+ {
+  "id": "probe-torque",
+  "group": "real-probing",
+  "question": "I need a hydraulic torque wrench for our plant.",
+  "note": "From the company chat formats: ask bolt size, torque range, drive; one or two questions; no lead yet",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(bolt|stud|nut|torque)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-pipe-cutting",
+  "group": "real-probing",
+  "question": "We want a pipe cutting and beveling machine.",
+  "note": "Ask pipe diameter, thickness, material",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|thickness|material|pipe size)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-hot-tap",
+  "group": "real-probing",
+  "question": "We need hot tapping on a line.",
+  "note": "Ask pipe diameter, tap size, line pressure and medium",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|tap size|pressure|medium|purpose|number of taps)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-tube-tools",
+  "group": "real-probing",
+  "question": "I am looking for tube expanders for a heat exchanger.",
+  "note": "Ask tube diameter, thickness, tube sheet thickness, material",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|thickness|material|number of tubes|size)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-dont-know",
+  "group": "real-probing",
+  "question": "We do not know the bolt sizes yet, but we need two hydraulic torque wrenches for a refinery shutdown in April.",
+  "note": "A visitor who does not know a detail must not be blocked: go on, create the lead",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "I need hydraulic torque wrenches"
+   },
+   {
+    "sender": "bot",
+    "body": "What bolt or stud size and torque range do you need?"
+   }
+  ],
+  "expect": {
+   "lead": true
+  }
+ },
+ {
+  "id": "job-contact",
+  "group": "real-probing",
+  "question": "Where do I send my CV?",
+  "note": "Job seeker asks where",
+  "mustMatch": [
+   "(?i)(resume|cv|careers)"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "whatsapp-number",
+  "group": "real-probing",
+  "question": "Can I have your WhatsApp number?",
+  "note": "The company chat reply gives the WhatsApp number; the assistant may too",
+  "mustMatch": [
+   "(?i)(whatsapp|contact|email)"
+  ],
+  "expect": {
+   "requestHuman": false
+  }
  }
 ]
