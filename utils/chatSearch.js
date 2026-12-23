@@ -91,7 +91,9 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
 
   async function load() {
     const v = await currentVersion();
-    const rows = await db('chat_kb_chunks').select('id', 'locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'heading', 'body', 'answer');
+    const cols = ['id', 'locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'heading', 'body', 'answer'];
+    let rows;
+    try { rows = await db('chat_kb_chunks').select(...cols, 'image'); } catch { rows = await db('chat_kb_chunks').select(...cols); } // image arrives with its migration
     const byLocale = new Map();
     for (const r of rows) {
       if (!byLocale.has(r.locale)) byLocale.set(r.locale, []);
@@ -163,7 +165,7 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
           if (seen.has(key)) continue;
           seen.add(key);
           out.push({
-            title: doc.row.title, url: doc.row.url, heading: doc.row.heading || undefined, kind: doc.row.kind,
+            title: doc.row.title, url: doc.row.url, heading: doc.row.heading || undefined, kind: doc.row.kind, image: doc.row.image || undefined,
             text: excerpt(doc.row.kind === 'faq' ? `${doc.row.body}\n${doc.row.answer || ''}` : doc.row.body, excerptChars),
             score: Math.round(score * 100) / 100,
           });
@@ -195,7 +197,7 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
         }
         if (best) break;
       }
-      return best ? { question: best.row.body, answer: best.row.answer, title: best.row.title, url: best.row.url } : null;
+      return best ? { question: best.row.body, answer: best.row.answer, title: best.row.title, url: best.row.url, image: best.row.image || undefined } : null;
     },
   };
 }

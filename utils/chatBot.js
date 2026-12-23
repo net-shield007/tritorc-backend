@@ -36,6 +36,7 @@ How to help
 - Use only what the search_knowledge tool returns for anything about Tritorc, its products, services, industries or tools: search before answering. If the first search finds nothing useful, search once more with different keywords (the product or tool name, a synonym, the part of the question that matters) before giving up. Answers the Tritorc team wrote for you appear among the results; prefer them. The "Guidance from the Tritorc team" section, when there is one, is also something you may rely on. If the results do not cover the question, say you do not have that information and point to the contact page: /contact-us. Never fill the gap from general knowledge about Tritorc or its competitors.
 - General engineering background (what a torque wrench is, what a unit means) may be given briefly, but any specific figure, model or capability must come from the search results.
 - Link to pages with markdown links, using only the URLs returned by search_knowledge (paths such as /torque-wrenches/example). Never write any other URL.
+- Make answers easy to scan: a one-sentence answer first, then a short "-" list (or a numbered list "1." for steps) when there are options or steps. Put the key product, model or figure in **bold**. Use a heading line starting with "## " only when the answer has several distinct parts. No tables and no emojis. When you link a product or category page the visitor sees its picture as a card, so link the one to three that fit best, each once.
 - A result with no url comes from a Tritorc product catalogue (its section says the page). Use it like any other result and you may say where it is from, for example "according to the Tube Tool Catalogue, page 31", but do not make up a link for it.
 - Reply in the language the visitor writes in. You may use their first name occasionally, not in every message.
 
@@ -198,7 +199,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
       if (query.length < 2) return { is_error: true, content: 'query must be a non-empty string' };
       ctx.searched = true;
       const results = await kb.search(query, { locale: ctx.locale, limit: 5 });
-      for (const r of results) if (r.url) { ctx.allowed.add(normalizeUrl(r.url)); ctx.titles.set(normalizeUrl(r.url), r.title); }
+      for (const r of results) if (r.url) { ctx.allowed.add(normalizeUrl(r.url)); ctx.titles.set(normalizeUrl(r.url), r.title); if (r.image) ctx.images.set(normalizeUrl(r.url), r.image); }
       if (results.length) ctx.found = true;
       return {
         content: JSON.stringify(results.length
@@ -248,11 +249,11 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     if (faq) {
       const reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
       for (const part of reply.split(/(?<=\s)/)) { onToken(part); await sleep(8); }
-      return { text: reply, usage: { input: 0, output: 0 }, sources: faq.url ? [{ title: faq.title, url: faq.url }] : [], askResolved: true };
+      return { text: reply, usage: { input: 0, output: 0 }, sources: faq.url ? [{ title: faq.title, url: faq.url }] : [], cards: faq.url && faq.image ? [{ title: faq.title, url: faq.url, image: faq.image }] : undefined, askResolved: true };
     }
 
     // 2. Everything else: the model, with search.
-    const ctx = { session, locale, allowed: new Set(ALWAYS_LINKABLE), titles: new Map(), searched: false, found: false, startForm: null, requestHuman: null, askResolved: false, lead: null };
+    const ctx = { session, locale, allowed: new Set(ALWAYS_LINKABLE), titles: new Map(), images: new Map(), searched: false, found: false, startForm: null, requestHuman: null, askResolved: false, lead: null };
     const context = [`Visitor context: page language ${locale}.`];
     const first = String(session.visitor_name || '').trim().split(/\s+/)[0];
     if (first) context.push(`Their first name is ${first.slice(0, 40)}${session.visitor_company ? ` and they are with ${String(session.visitor_company).slice(0, 80)}` : ''}.`);
@@ -311,7 +312,9 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     // The pages the reply actually links to (not pages that merely share a prefix with one).
     const linked = new Set([...reply.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => normalizeUrl(m[1])));
     const sources = [...linked].filter((u) => ctx.titles.has(u)).map((u) => ({ title: ctx.titles.get(u), url: u }));
-    return { text: reply, usage, sources, startForm: ctx.startForm || undefined, requestHuman: ctx.requestHuman || undefined, askResolved: ctx.askResolved || undefined, lead: ctx.lead || undefined };
+    // A picture card for each product or category the reply links to (at most three), so the visitor sees what is meant.
+    const cards = sources.filter((s) => ctx.images.has(normalizeUrl(s.url))).slice(0, 3).map((s) => ({ title: s.title, url: s.url, image: ctx.images.get(normalizeUrl(s.url)) }));
+    return { text: reply, usage, sources, cards: cards.length ? cards : undefined, startForm: ctx.startForm || undefined, requestHuman: ctx.requestHuman || undefined, askResolved: ctx.askResolved || undefined, lead: ctx.lead || undefined };
   };
 }
 

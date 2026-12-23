@@ -194,6 +194,7 @@ function buildRouter(deps = {}) {
       await streamer.end();
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
+      if (Array.isArray(result.cards) && result.cards.length) meta.cards = result.cards.slice(0, 3);
       replyRow = await chat.addMessage(db, sid, { sender: 'bot', body: chat.cleanText(result.text, 8000), meta });
       await chat.recordUsage(db, { messages: 1, input: result.usage?.input || 0, output: result.usage?.output || 0 }, now());
     } catch (err) {

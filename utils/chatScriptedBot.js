@@ -37,6 +37,7 @@ async function lookup(kb, session, text, out) {
   if (faq) {
     out.reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
     out.sources = faq.url ? [{ title: faq.title, url: faq.url }] : [];
+    if (faq.url && faq.image) out.cards = [{ title: faq.title, url: faq.url, image: faq.image }];
     out.askResolved = true;
     return true;
   }
@@ -44,6 +45,7 @@ async function lookup(kb, session, text, out) {
   if (!best) return false;
   out.reply = `${best.text}${best.url ? `\n\nMore on [${best.title}](${best.url}).` : ''}`;
   out.sources = best.url ? [{ title: best.title, url: best.url }] : [];
+  if (best.url && best.image) out.cards = [{ title: best.title, url: best.url, image: best.image }];
   out.askResolved = true;
   return true;
 }

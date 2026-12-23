@@ -14,7 +14,7 @@ const { createHandoff } = require('../utils/chatHandoff');
 
 (async () => {
   const knex = newDb().adapters.createKnex();
-  for (const m of ['20261222100000_create_chat', '20261222110000_create_chat_kb', '20261222130000_chat_handoff', '20261222140000_chat_visitor_details', '20261222150000_chat_kb_articles']) await require(`../migrations/${m}`).up(knex);
+  for (const m of ['20261222100000_create_chat', '20261222110000_create_chat_kb', '20261222130000_chat_handoff', '20261222140000_chat_visitor_details', '20261222150000_chat_kb_articles', '20261223100000_chat_kb_image']) await require(`../migrations/${m}`).up(knex);
   await knex.schema.createTable('contact_submissions', (t) => {
     t.increments('id').primary();
     t.string('full_name'); t.string('email'); t.string('phone'); t.string('company'); t.string('subject'); t.text('message');
