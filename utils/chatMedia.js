@@ -10,4 +10,15 @@ function imageOk(url) {
   } catch { return null; }
 }
 
-module.exports = { imageOk };
+// The pictures and names of the service pages (written by scripts/tools/serviceImages.js).
+const services = (() => { try { return require('./data/chat-service-images.json'); } catch { return {}; } })();
+const serviceImage = (url) => (services[url] ? services[url].image : undefined);
+
+// What a picture card is called: a service is named, not "Service: ..." or the question of a stored answer.
+function cardTitle(title, url) {
+  const s = services[String(url || '').split(/[?#]/)[0]];
+  if (s && (/^Service: |^What to ask for: |\?\s*$/.test(title || ''))) return s.name;
+  return String(title || '').replace(/^Service: /, '');
+}
+
+module.exports = { imageOk, serviceImage, cardTitle };

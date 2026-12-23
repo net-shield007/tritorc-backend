@@ -6,6 +6,7 @@
 // With a knowledge base (createScriptedBot({ kb })) it first looks the question up the way the real bot does: a team
 // question-and-answer that matches is given as it is, otherwise the best search result is quoted.
 // Anything else gets a short reply. It is switched on only with CHAT_SCRIPTED_BOT=yes outside production.
+const { cardTitle } = require('./chatMedia');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const createScriptedBot = ({ kb } = {}) => async function bot({ session, text, onToken = () => {} }) {
@@ -39,7 +40,7 @@ async function lookup(kb, session, text, out) {
     const label = /\?\s*$/.test(faq.title) ? 'our website' : faq.title;
     out.reply = faq.url ? `${faq.answer}\n\nMore on [${label}](${faq.url}).` : faq.answer;
     out.sources = faq.url ? [{ title: faq.title, url: faq.url }] : [];
-    if (faq.url && faq.image) out.cards = [{ title: faq.title, url: faq.url, image: faq.image }];
+    if (faq.url && faq.image) out.cards = [{ title: cardTitle(faq.title, faq.url), url: faq.url, image: faq.image }];
     out.askResolved = true;
     return true;
   }
@@ -69,7 +70,7 @@ async function lookup(kb, session, text, out) {
     related.length ? `You may also like:\n${related.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
   ].filter(Boolean).join('\n\n');
   out.sources = best.url ? [{ title: best.title, url: best.url }] : [];
-  out.cards = [best, ...related].filter((r) => r.url && r.image).slice(0, 3).map((r) => ({ title: r.title, url: r.url, image: r.image }));
+  out.cards = [best, ...related].filter((r) => r.url && r.image).slice(0, 3).map((r) => ({ title: cardTitle(r.title, r.url), url: r.url, image: r.image }));
   if (!out.cards.length) delete out.cards;
   out.askResolved = true;
   return true;

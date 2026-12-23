@@ -9,6 +9,7 @@
 //   await kb.reload()
 
 const { guidanceText } = require('./chatKnowledge');
+const { serviceImage } = require('./chatMedia');
 
 const STOPWORDS = new Set((
   'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
@@ -104,6 +105,8 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     const cols = ['id', 'locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'heading', 'body', 'answer'];
     let rows;
     try { rows = await db('chat_kb_chunks').select(...cols, 'image'); } catch { rows = await db('chat_kb_chunks').select(...cols); } // image arrives with its migration
+    // a team article about a service shows that service page's picture (the map comes from the website's own page files)
+    for (const r of rows) if (!r.image && r.source_type === 'article' && serviceImage(r.url)) r.image = serviceImage(r.url);
     const byLocale = new Map();
     for (const r of rows) {
       if (!byLocale.has(r.locale)) byLocale.set(r.locale, []);

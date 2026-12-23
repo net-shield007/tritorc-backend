@@ -12,6 +12,7 @@
 // the search did not return is removed, so the bot cannot invent a URL.
 
 const { ALWAYS_LINKABLE } = require('./chatStaticPages');
+const { cardTitle } = require('./chatMedia');
 
 const DEFAULT_MODEL = 'claude-haiku-5-5';
 const MAX_ROUNDS = 4;
@@ -249,7 +250,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     if (faq) {
       const reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
       for (const part of reply.split(/(?<=\s)/)) { onToken(part); await sleep(8); }
-      return { text: reply, usage: { input: 0, output: 0 }, sources: faq.url ? [{ title: faq.title, url: faq.url }] : [], cards: faq.url && faq.image ? [{ title: faq.title, url: faq.url, image: faq.image }] : undefined, askResolved: true };
+      return { text: reply, usage: { input: 0, output: 0 }, sources: faq.url ? [{ title: faq.title, url: faq.url }] : [], cards: faq.url && faq.image ? [{ title: cardTitle(faq.title, faq.url), url: faq.url, image: faq.image }] : undefined, askResolved: true };
     }
 
     // 2. Everything else: the model, with search.
@@ -313,7 +314,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     const linked = new Set([...reply.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => normalizeUrl(m[1])));
     const sources = [...linked].filter((u) => ctx.titles.has(u)).map((u) => ({ title: ctx.titles.get(u), url: u }));
     // A picture card for each product or category the reply links to (at most three), so the visitor sees what is meant.
-    const cards = sources.filter((s) => ctx.images.has(normalizeUrl(s.url))).slice(0, 3).map((s) => ({ title: s.title, url: s.url, image: ctx.images.get(normalizeUrl(s.url)) }));
+    const cards = sources.filter((s) => ctx.images.has(normalizeUrl(s.url))).slice(0, 3).map((s) => ({ title: cardTitle(s.title, s.url), url: s.url, image: ctx.images.get(normalizeUrl(s.url)) }));
     return { text: reply, usage, sources, cards: cards.length ? cards : undefined, startForm: ctx.startForm || undefined, requestHuman: ctx.requestHuman || undefined, askResolved: ctx.askResolved || undefined, lead: ctx.lead || undefined };
   };
 }

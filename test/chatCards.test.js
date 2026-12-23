@@ -54,3 +54,21 @@ test('search still works on a database that has no image column yet', async () =
     assert.equal(hit.image, undefined);
   } finally { await knex.destroy(); }
 });
+
+test('a team article about a service shows that service page\'s picture, and every picture in the map is the website\'s own', async () => {
+  const map = require('../utils/data/chat-service-images.json');
+  assert.ok(Object.keys(map).length >= 20);
+  for (const [route, img] of Object.entries(map)) { assert.match(route, /^\/services\//); assert.equal(imageOk(img.image), img.image, route); assert.ok(img.name.length > 3, route); }
+  const route = '/services/tool-dry-rental';
+  assert.ok(map[route]);
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    await saveChunks(knex, ['en'], [{ locale: 'en', source_type: 'article', source_key: 'article-1', kind: 'faq', title: 'Do you rent or hire out tools for a week or longer?', url: route, heading: 'FAQ', body: 'Do you rent or hire out tools for a week or longer?', answer: 'Yes. Our tool dry rental lets you hire calibrated tools and run them with your own team.' }]);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    const out = await createScriptedBot({ kb })({ session: {}, text: 'can I hire a torque wrench for a week' });
+    assert.match(out.text, /dry rental/);
+    assert.deepEqual(out.cards, [{ title: 'Tool dry rental', url: route, image: map[route].image }]);
+    assert.doesNotMatch(out.text, /You may also like/);
+  } finally { await knex.destroy(); }
+});
