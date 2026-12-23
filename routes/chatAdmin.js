@@ -146,6 +146,8 @@ function buildRouter(deps = {}) {
   const base = () => db('chat_handoffs as h').join('chat_sessions as s', 's.id', 'h.session_id').leftJoin('chat_agents as a', 'a.id', 'h.agent_id');
   const card = (r) => ({ ...r, waitingSeconds: Math.max(0, Math.round((now().getTime() - new Date(r.requested_at).getTime()) / 1000)) });
 
+  const BOT_CHAT_WINDOW_MS = 60 * 60 * 1000; // a chat with the assistant is listed for an hour after its last message
+
   router.get('/queue', wrap(async (req, res) => {
     const waiting = await base().where('h.status', 'waiting').orderBy('h.requested_at').limit(100).select(cardFields);
     const activeQuery = base().where('h.status', 'active').orderBy('h.accepted_at').limit(200).select(cardFields);
@@ -154,8 +156,19 @@ function buildRouter(deps = {}) {
     const callbacks = (await base().where('h.status', 'callback').orderBy('h.requested_at', 'desc').limit(100).select([...cardFields, 'h.callback']))
       .filter((r) => Object.keys(chat.asJson(r.callback, {})).length)
       .map((r) => ({ ...card(r), callback: chat.asJson(r.callback, {}) }));
+    // Chats the assistant is handling right now (nobody has asked for a person): the team can read them; stepping in
+    // is not possible until the visitor asks for a person, but the team sees who is on the site and what they ask.
+    const since = new Date(now().getTime() - BOT_CHAT_WINDOW_MS);
+    const botRows = await db('chat_sessions as s').where('s.mode', 'bot').where('s.last_message_at', '>=', since).orderBy('s.last_message_at', 'desc').limit(50)
+      .select('s.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.last_message_at', 's.created_at');
+    const bot = [];
+    for (const r of botRows) {
+      const last = await db('chat_messages').where({ session_id: r.sessionId, sender: 'visitor' }).orderBy('id', 'desc').first('body');
+      bot.push({ ...r, lastVisitorMessage: last ? String(last.body).slice(0, 140) : null });
+    }
     res.json({
       me: publicAgent(req.agent),
+      bot,
       waiting: waiting.map(card),
       active: active.map(card),
       callbacks,

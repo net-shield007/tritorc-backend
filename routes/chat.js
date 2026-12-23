@@ -108,6 +108,7 @@ function buildRouter(deps = {}) {
     if (body.greet === true) {
       await chat.addMessage(db, session.id, { sender: 'bot', body: GREETING, meta: { event: 'greeting' } });
     }
+    await announce({ ch: 'agents', type: 'queue', sessionId: session.id });
     const token = chat.signToken('visitor', { sid: session.id }, '24h');
     res.status(201).json({ token, session: { id: session.id, mode: session.mode } });
   }));
@@ -141,6 +142,8 @@ function buildRouter(deps = {}) {
     const history = await recentHistory(db, sid, HISTORY_TURNS);
     const visitorMsg = await chat.addMessage(db, sid, { sender: 'visitor', body: text });
     await announce({ ch: channel(sid), type: 'message', id: visitorMsg.id });
+    // The team's inbox also lists chats the assistant is handling, so it hears about this one.
+    if (session.mode === 'bot') await announce({ ch: 'agents', type: 'queue', sessionId: sid });
 
     // Nobody came within the wait limit: back to the bot, with a call-back request instead of more waiting.
     if (session.mode === 'waiting' && await handoff.expireStale(session)) {

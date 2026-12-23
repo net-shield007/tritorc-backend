@@ -146,6 +146,33 @@ test('the agent sees who the visitor is in the queue, the chat view and the summ
   } finally { await t.close(); }
 });
 
+test('a chat the assistant is handling is listed for the team with who the visitor is and what they last asked, until a person takes over or it ends', async () => {
+  const t = await setup();
+  try {
+    const agent = await t.addAgent('Sam');
+    const v = await t.visitor({ ...DETAILS });
+    await v.as('POST', '/message', { text: 'Which wrench do I need for M36 bolts?' });
+    let queue = (await agent.as('GET', '/queue')).body;
+    assert.equal(queue.bot.length, 1);
+    assert.equal(queue.bot[0].sessionId, v.id);
+    assert.equal(queue.bot[0].visitor_name, 'Priya Shah');
+    assert.equal(queue.bot[0].lastVisitorMessage, 'Which wrench do I need for M36 bolts?');
+    assert.equal(queue.waiting.length, 0);
+    // the team can open it and read it
+    assert.equal((await agent.as('GET', `/sessions/${v.id}`)).body.session.mode, 'bot');
+    // asking for a person moves it to the waiting list
+    await v.as('POST', '/handoff', {});
+    queue = (await agent.as('GET', '/queue')).body;
+    assert.equal(queue.bot.length, 0);
+    assert.equal(queue.waiting.length, 1);
+    // an ended chat is not listed
+    const w = await t.visitor({ ...DETAILS, email: 'second@windcorp.example' });
+    assert.equal((await agent.as('GET', '/queue')).body.bot.length, 1);
+    await w.as('POST', '/end', {});
+    assert.equal((await agent.as('GET', '/queue')).body.bot.length, 0);
+  } finally { await t.close(); }
+});
+
 test('after an answer the assistant asks "has that resolved your question?" with buttons, once, and "yes" closes the question', async () => {
   const t = await setup({ bot: say({ askResolved: true }) });
   try {
