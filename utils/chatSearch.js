@@ -9,7 +9,7 @@
 //   await kb.reload()
 
 const { guidanceText } = require('./chatKnowledge');
-const { serviceImage } = require('./chatMedia');
+const { serviceImage, isDeadLink, sharesWord } = require('./chatMedia');
 
 const STOPWORDS = new Set((
   'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
@@ -107,6 +107,9 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     try { rows = await db('chat_kb_chunks').select(...cols, 'image'); } catch { rows = await db('chat_kb_chunks').select(...cols); } // image arrives with its migration
     // a team article about a service shows that service page's picture (the map comes from the website's own page files)
     for (const r of rows) if (!r.image && r.source_type === 'article' && serviceImage(r.url)) r.image = serviceImage(r.url);
+    // a CMS record whose page is not on the live site, or is a different page (a wrong slug in the CMS), is left out altogether:
+    // its text is a stub or belongs to something else, and a link to it would be a 404 or the wrong page
+    rows = rows.filter((r) => r.source_type === 'article' || r.source_type === 'catalogue' || !r.url || !isDeadLink(r.url));
     const byLocale = new Map();
     for (const r of rows) {
       if (!byLocale.has(r.locale)) byLocale.set(r.locale, []);
@@ -187,6 +190,27 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
         if (out.length) return out;
       }
       return [];
+    },
+
+    // Product and category pages that go with a text (for example the title of a catalogue page, which has no page of its own):
+    // [{ title, url, image, type }], best first, one per page.
+    async pagesFor(text, { locale = 'en', limit = 2 } = {}) {
+      const found = await this.search(text, { locale, limit: 12, excerptChars: 60 });
+      const seen = new Set();
+      const pages = found.filter((r) => (r.type === 'product' || r.type === 'category') && r.url && !seen.has(r.url) && seen.add(r.url));
+      const top = pages.length ? pages[0].score : 0;
+      // only pages nearly as good as the best one: a loosely related product beside a model is worse than none
+      return pages.filter((r) => r.score >= top * 0.75 && sharesWord(text, r.title)).slice(0, limit)
+        .map((r) => ({ title: r.title, url: r.url, image: r.image, type: r.type }));
+    },
+
+    // Service pages that go with a text ("Service: Tool repair" for a power pack): [{ title, url, image }], best first.
+    async servicesFor(text, { locale = 'en', limit = 1 } = {}) {
+      const found = await this.search(text, { locale, limit: 12, excerptChars: 60 });
+      const top = found.length ? found[0].score : 0;
+      const seen = new Set();
+      return found.filter((r) => /^Service: /.test(r.title || '') && r.url && r.score >= top * 0.45 && !seen.has(r.url) && seen.add(r.url)).slice(0, limit)
+        .map((r) => ({ title: r.title.replace(/^Service: /, ''), url: r.url, image: r.image }));
     },
 
     // A stored FAQ answer when the visitor's question is nearly the same as a FAQ question: at least 70% of the

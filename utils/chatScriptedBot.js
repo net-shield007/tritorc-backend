@@ -6,7 +6,7 @@
 // With a knowledge base (createScriptedBot({ kb })) it first looks the question up the way the real bot does: a team
 // question-and-answer that matches is given as it is, otherwise the best search result is quoted.
 // Anything else gets a short reply. It is switched on only with CHAT_SCRIPTED_BOT=yes outside production.
-const { cardTitle } = require('./chatMedia');
+const { cardTitle, sharesWord } = require('./chatMedia');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const createScriptedBot = ({ kb } = {}) => async function bot({ session, text, onToken = () => {} }) {
@@ -44,8 +44,45 @@ async function lookup(kb, session, text, out) {
     out.askResolved = true;
     return true;
   }
-  const results = await kb.search(text, { locale, limit: 6, excerptChars: 900 });
+  const results = await kb.search(text, { locale, limit: 6, excerptChars: 1500 });
   if (!results.length) return false;
+  // A model number in the question (HPL-101, TBP-150) that a catalogue page lists: answer from that page, and show the
+  // website's pages that go with it. A document the assistant does not have (wiring diagram, manual) is not promised.
+  const compact = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const models = (text.match(/\b[A-Za-z]{2,5}[- ]?\d{2,4}[A-Za-z]?\b/g) || []).map(compact);
+  const spec = models.length && results.find((r) => r.type === 'catalogue' && models.some((m) => compact(r.text).includes(m)));
+  if (spec && !results.some((r) => r.type !== 'catalogue' && models.some((m) => compact(r.text).includes(m)))) {
+    const name = String(spec.heading || spec.title).replace(/^Page \d+:\s*/i, '').trim();
+    const lines = spec.text.split('\n').map((l) => l.trim()).filter(Boolean);
+    const stop = lines.findIndex((l) => /^advantages\b/i.test(l));
+    const raw = (stop > 0 ? lines.slice(0, stop) : lines).filter((l) => l !== name);
+    // "TECHNICAL DATA <column names>" is followed by "Capacity" and the row of values: put them side by side
+    const facts = [];
+    for (let i = 0; i < raw.length && facts.length < 18; i++) {
+      if (/^technical data\b/i.test(raw[i])) {
+        const cols = [raw[i].replace(/^technical data\s*/i, '')];
+        let j = i + 1;
+        while (j < raw.length - 1 && /^[A-Za-z .\/-]{3,30}$/.test(raw[j]) && !/\d/.test(raw[j])) cols.push(raw[j++]);
+        const heads = cols.join(' ').split(/\s+(?=(?:Drive Type|Power Rating|Max\. Pressure|Flow Rate|Capacity)\b)/).map((h) => h.trim().toLowerCase()).filter(Boolean);
+        facts.push(`Technical data: ${raw[j] || ''} (${heads.join(', ')})`);
+        i = j;
+      } else facts.push(raw[i]);
+    }
+    const pages = await kb.pagesFor(name, { locale, limit: 2 });
+    const services = await kb.servicesFor(name, { locale, limit: 1 });
+    const doc = /\b(wiring diagram|wiring|circuit diagram|schematic|drawing|manual|data ?sheet|cad|certificate)\b/i.exec(text);
+    out.reply = [
+      `**${name}**\nFrom our catalogue:\n${facts.map((l) => `- ${l}`).join('\n')}`,
+      doc ? `I do not have the ${doc[1].toLowerCase()} in this chat. Our team can help with it: email response@tritorc.com with the model number, or ask me to connect you with a person.` : '',
+      pages.length ? `You may also like:\n${pages.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+      services.length ? `Our service for this:\n${services.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+    ].filter(Boolean).join('\n\n');
+    out.sources = [];
+    out.cards = [...pages, ...services].filter((r) => r.image).slice(0, 3).map((r) => ({ title: cardTitle(r.title, r.url), url: r.url, image: r.image }));
+    if (!out.cards.length) delete out.cards;
+    out.askResolved = true;
+    return true;
+  }
   // Prefer a page of the website to a catalogue page; those are laid out for print and read badly as chat text.
   let best = results.find((r) => r.type !== 'catalogue') || results[0];
   // when the best hit is a chunk of a service page and a stored answer from the same page also matched, the stored answer reads better
@@ -63,7 +100,7 @@ async function lookup(kb, session, text, out) {
   // a stored answer is short and complete (it may end with the questions to ask), so it is kept whole
   const summary = stored ? best.text.replace(best.title, '').replace(/[ \t]*\n[ \t]*\n/g, '\n\n').trim().slice(0, 900) : (isProduct ? sentences.slice(0, 2) : sentences.slice(0, 3)).join(' ').slice(0, 480).replace(/\s+\S*$/, (m) => (sentences.join(' ').length > 480 ? '…' : m));
   // products are only suggested next to a product; a service question gets its own page, not things to buy
-  const related = isProduct ? results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category')).slice(0, 2) : [];
+  const related = isProduct ? results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category') && sharesWord(best.title, r.title)).slice(0, 2) : [];
   out.reply = [
     isProduct ? `**${best.title}**\n${summary}` : summary,
     best.url ? `More on [${/\?\s*$/.test(best.title || '') ? 'our website' : best.title.replace(/^Service: /, '')}](${best.url}).` : '',

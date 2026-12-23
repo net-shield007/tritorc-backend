@@ -200,6 +200,15 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
       if (query.length < 2) return { is_error: true, content: 'query must be a non-empty string' };
       ctx.searched = true;
       const results = await kb.search(query, { locale: ctx.locale, limit: 5 });
+      // A catalogue page has no page of its own on the website: add the product or category pages that go with it, so the
+      // answer can show and link them.
+      const cat = results.find((r) => r.type === 'catalogue' && !r.url);
+      if (cat) {
+        const pages = await kb.pagesFor(String(cat.heading || cat.title).replace(/^Page \d+:\s*/i, ''), { locale: ctx.locale, limit: 2 });
+        for (const p of pages) if (!results.some((r) => r.url === p.url)) results.push({ title: p.title, url: p.url, image: p.image, heading: 'Related page', text: 'A product page that goes with the catalogue entry above.' });
+        const services = await kb.servicesFor(String(cat.heading || cat.title).replace(/^Page \d+:\s*/i, ''), { locale: ctx.locale, limit: 1 });
+        for (const p of services) if (!results.some((r) => r.url === p.url)) results.push({ title: p.title, url: p.url, image: p.image, heading: 'Related service', text: 'A Tritorc service that goes with the catalogue entry above.' });
+      }
       for (const r of results) if (r.url) { ctx.allowed.add(normalizeUrl(r.url)); ctx.titles.set(normalizeUrl(r.url), r.title); if (r.image) ctx.images.set(normalizeUrl(r.url), r.image); }
       if (results.length) ctx.found = true;
       return {

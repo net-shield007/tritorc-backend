@@ -21,4 +21,15 @@ function cardTitle(title, url) {
   return String(title || '').replace(/^Service: /, '');
 }
 
-module.exports = { imageOk, serviceImage, cardTitle };
+// Pages of the website's CMS that do not exist on the live site (written by scripts/tools/checkLinks.js): never linked.
+const dead = new Set((() => { try { return require('./data/chat-dead-links.json'); } catch { return []; } })());
+const isDeadLink = (url) => dead.has(String(url || '').split(/[?#]/)[0]);
+
+// Do two titles share a meaningful word? ("Hydraulic Torqueing Electric Power Pack" and "Pneumatic Driven Torqueing Pumps" share
+// "torqueing"; "Hydraulic" alone does not count.) Used so a product suggested beside an answer is really related to it.
+const GENERIC = new Set(['hydraulic', 'series', 'tritorc', 'type', 'with', 'system', 'tools', 'model']);
+const stem = (w) => w.replace(/(ing|es|s)$/, '');
+const titleWords = (s) => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !GENERIC.has(w)).map(stem));
+const sharesWord = (a, b) => { const A = titleWords(a); for (const w of titleWords(b)) if (A.has(w)) return true; return false; };
+
+module.exports = { imageOk, serviceImage, cardTitle, isDeadLink, sharesWord };

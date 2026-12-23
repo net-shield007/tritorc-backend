@@ -72,3 +72,44 @@ test('a team article about a service shows that service page\'s picture, and eve
     assert.doesNotMatch(out.text, /You may also like/);
   } finally { await knex.destroy(); }
 });
+
+test('a model number found only in a catalogue is answered from it, with the pages and service that go with it and no promise of a document we lack', async () => {
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    const rows = [
+      { locale: 'en', source_type: 'catalogue', source_key: 'cat-15', kind: 'page', title: 'Bolting Catalogue', url: '', heading: 'Page 15: Hydraulic Torqueing Electric Power Pack', body: 'Hydraulic Torqueing Electric Power Pack\nModel: HPL-101\nPLC Controlled Power Pack Operations\nOil Cooler\nTECHNICAL DATA Drive Type Power Rating Max. Pressure Flow Rate\nCapacity\nElectric 1.5 KW 700Bar / 10,000 PSI 9.7LPM @ 70Bar 6 Ltr.\nAdvantages of Full Automatic Tritorc Power Packs\n1. Fully automatic' },
+      { locale: 'en', source_type: 'blog', source_key: 'b1', kind: 'page', title: 'A Guide to Hydraulic Torqueing and Tensioning Powerpack', url: '/blog/powerpack', heading: 'Article', body: 'A hydraulic powerpack powers hydraulic torque wrenches, while a hydraulic tensioner pump drives bolt tensioners. Wiring diagram of a pump panel is covered by the electrician.' },
+      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'Pneumatic Driven Torqueing Pumps', url: '/torque-wrenches/pneumatic-pump', heading: 'Overview', body: 'Pneumatic driven torqueing pump for hydraulic torque wrenches and electric power pack duty.', image: IMG },
+      { locale: 'en', source_type: 'product', source_key: 'p2', kind: 'page', title: 'Continuous Hydraulic Tube Pulling System', url: '/tube-removal-tools/pulling', heading: 'Overview', body: 'Hydraulic tube pulling system for heat exchanger tubes.', image: IMG },
+      { locale: 'en', source_type: 'article', source_key: 'article-9', kind: 'page', title: 'Service: Tool repair', url: '/services/tool-repair', heading: 'Services', body: 'Tool repair, a Tritorc service. Repair of hydraulic torque wrenches, bolt tensioners and hydraulic power packs, electric power pack faults diagnosed and tested.' },
+    ];
+    await saveChunks(knex, ['en'], rows);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    const out = await createScriptedBot({ kb })({ session: {}, text: 'We need hydraulic power pack, model -HPL-101, pump panel wiring diagram' });
+    assert.match(out.text, /\*\*Hydraulic Torqueing Electric Power Pack\*\*/);
+    assert.match(out.text, /Model: HPL-101/);
+    assert.match(out.text, /Technical data: Electric 1\.5 KW 700Bar/);
+    assert.match(out.text, /do not have the wiring diagram .* response@tritorc\.com/);
+    assert.doesNotMatch(out.text, /Advantages|A Guide to Hydraulic/);
+    assert.match(out.text, /\[Pneumatic Driven Torqueing Pumps\]\(\/torque-wrenches\/pneumatic-pump\)/);
+    assert.doesNotMatch(out.text, /Tube Pulling/, 'a product that shares nothing with the model is not suggested');
+    assert.match(out.text, /\[Tool repair\]\(\/services\/tool-repair\)/);
+    assert.deepEqual(out.cards.map((c) => c.url), ['/torque-wrenches/pneumatic-pump']);
+  } finally { await knex.destroy(); }
+});
+
+test('pages the live site does not have, or has under another name, are left out of the search', async () => {
+  const dead = require('../utils/data/chat-dead-links.json');
+  assert.ok(dead.includes('/non-sparking-tools/twe-3-electric-torque-pump'));
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    await saveChunks(knex, ['en'], [
+      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'TWE-3 Electric Torque Pump', url: '/non-sparking-tools/twe-3-electric-torque-pump', heading: 'Overview', body: 'Electric torque pump TWE-3.', image: IMG },
+      { locale: 'en', source_type: 'product', source_key: 'p2', kind: 'page', title: 'TWE Pump Alternative', url: '/torque-wrenches/twe', heading: 'Overview', body: 'Electric torque pump.', image: IMG },
+    ]);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    assert.deepEqual((await kb.search('electric torque pump')).map((r) => r.url), ['/torque-wrenches/twe']);
+  } finally { await knex.destroy(); }
+});
