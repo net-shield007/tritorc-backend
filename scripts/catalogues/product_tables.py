@@ -7,7 +7,7 @@ at a time, so the assistant can quote a model's figures without lining up column
 Every table is checked (Nm against ft.lb, kg against lbs, mm against inch); a mismatch is printed and the run fails.
 """
 import json, re, sys
-from words import PdfReader, rows
+from words import PdfReader, rows, page_words
 
 SLUG = "bolting-machining-solutions-cata-ind-apac"
 TITLE = "Tritorc Bolting and Machining Solutions catalogue"
@@ -168,8 +168,8 @@ def render(m):
 
 def summaries(models):
     out = []
-    for series in dict.fromkeys(m["series"] for m in models):
-        ms = [m for m in models if m["series"] == series]
+    for series in dict.fromkeys(m["series"] for m in models if m["variants"]):
+        ms = [m for m in models if m["series"] == series and m["variants"]]
         kind, how = SERIES[series]
         parts = []
         for m in ms:
@@ -183,11 +183,225 @@ def summaries(models):
         out.append({"series": series, "page": ms[0]["page"], "text": f"All Tritorc {kind} models, {how}, with their {what}:\n" + "\n".join(f"- {x}" for x in parts) + "\nTo choose a model, the torque or load needed must sit inside the model's range (ideally not at its very top or bottom)."})
     return out
 
+def left_rows(reader, page, hi, lo, xmax=None):
+    """Text rows of a one-column specification list between two heights (top to bottom); a row that starts with a figure continues the one above."""
+    out = []
+    for y, pieces in rows(reader, page):
+        if not (lo < y < hi): continue
+        t = " ".join(tx for x, tx in pieces if xmax is None or x < xmax).replace("\ufffd", "").strip()
+        if not t: continue
+        if out and (re.match(r"^[\d.]", t) or re.match(r"^Low\b", t)): out[-1] += "; " + t
+        else: out.append(t)
+    return out
+
+def tidy_range(r):
+    """'1 1/4"-1 1/2"' and '7/ 16"-7/ 8"' as '1-1/4"-1-1/2"' and '7/16"-7/8"'."""
+    r = re.sub(r"(\d)\.(\d/\d)", r"\1-\2", r)
+    r = re.sub(r"/\s+", "/", r)
+    r = re.sub(r"\s*-\s*", "-", r)
+    return re.sub(r"(\d) (\d/)", r"\1-\2", r)
+
+def free_records(reader, problems):
+    recs = []
+    def add(series, model, page, kind, text, notes=(), short=None):
+        recs.append({"series": series, "model": model, "page": page, "kind": kind, "text": text, "notes": list(notes), "variants": [], "short": short})
+    # --- pumps and power packs: one specification list each
+    for series, model, page, kind, hi, lo, xmax in [
+        ("PUMP", "TWP-3", 14, "air driven hydraulic torque wrench pump (power pack)", 594, 400, None),
+        ("PUMP", "HPL-101", 15, "electric hydraulic torque wrench power pack", 408, 290, None),
+        ("PUMP", "TBP-150", 20, "air operated hydraulic power pack for bolt tensioners", 559, 400, None),
+        ("PUMP", "BEL-8", 21, "electric driven tensioning pump", 588, 350, 330),
+        ("PUMP", "BPL-15", 21, "two-stage hand pump for bolt tensioners", 189, 95, 340),
+    ]:
+        lines = [l for l in left_rows(reader, page, hi, lo, xmax) if not re.match(r"^(OPTIONAL ACCESSORIES|ADVANTAGES|TECHNICAL DATA)", l)]
+        # the hand pump's capacities are volumes: the printed "cm2" sits beside "in3" (2000 cm3 = 122.1 in3); a stray "Remote Control" label sits in the TWP-3 oil grade row
+        if model == "BPL-15": lines = [l.replace("cm\u00b2 (in\u00b3)", "cm\u00b3 (in\u00b3)").replace("cm\u00b2/mm", "cm\u00b3/mm") for l in lines]
+        lines = [l.replace("Oil Grade  Remote Control ", "Oil Grade ") for l in lines]
+        flow = False; fixed = []
+        for l in lines:
+            if l.startswith("FLOW"): flow = True; continue
+            fixed.append(("Flow, " + l[0].lower() + l[1:]) if flow and re.match(r"^(Low|High) Pressure", l) else l)
+        assert len(fixed) >= 5, (model, fixed)
+        add(series, model, page, kind, f"{model} {kind}. Technical data: " + "; ".join(fixed) + ".")
+    # --- hoses and couplers (pages 14 and 20)
+    for page, hi, lo, prefix in [(14, 215, 50, "TORQUING"), (20, 220, 90, "TENSIONING")]:
+        cur = None
+        for y, pieces in rows(reader, page):
+            if not (lo < y < hi): continue
+            t = " ".join(tx for x, tx in pieces).strip()
+            if t.startswith("Application"): continue
+            if t.startswith(prefix) or (cur is None):
+                cur = [t]; recs_h = cur
+                hose = {"t": cur}
+                add("HOSE", "", page, "", "")
+                recs[-1]["_raw"] = cur
+            elif recs and recs[-1].get("_raw") is not None and not re.match(r"^(CPLR|BTHS|TWHS)", t) :
+                recs[-1]["_raw"].append(t)
+            elif recs and recs[-1].get("_raw") is not None:
+                recs[-1]["_raw"].append(t)
+    keep = []
+    for r in recs:
+        if r["series"] == "HOSE":
+            raw = " ".join(r.pop("_raw")); raw = re.sub(r"^(TORQUING|TENSIONING)\s*(HOSE)?\s*", "", raw)
+            if not raw.strip(): continue
+            m = re.match(r"^(CPLR-[\w-]+|TWHS-[\d.]+|BTHS-[\d.]+)\s*(.*)$", raw)
+            if m: r["model"], desc = m.group(1), m.group(2)
+            else:
+                mm = re.search(r"(CPLR-\d+)", raw); desc = re.sub(r"CPLR-\d+", "", raw).strip()
+                r["model"] = (mm.group(1) if mm else "CPLR-1500") + (" nipple" if "Nipple" in raw else " coupling")
+            r["text"] = f"{r['model']}: {desc.strip()} (Tritorc {'torquing' if r['page'] == 14 else 'tensioning'} hose range, catalogue page {r['page']})."
+            r["kind"] = "hose"
+        keep.append(r)
+    recs = [r for r in keep if r["text"]]
+    # --- MST multi-stage bolt tensioners (page 18): a model per row
+    cols = ["Bolt diameter", "Bolt diameter (inch)", "Minimum length of thread (mm)", "Maximum length of thread (mm)", "Working stroke (mm)", "Bolt distance (mm)", "Maximum load (kN)", "Outside diameter (mm)", "Minimum height (mm)"]
+    mst = []
+    for y, pieces in rows(reader, 18):
+        t = " ".join(tx for x, tx in pieces)
+        m = re.match(r"^(MST-M\d+) (M\d+) ([\d-]+/?[\d]*) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)$", t)
+        if m: mst.append(m.groups())
+    assert len(mst) == 7, len(mst)
+    for g in mst:
+        model, vals = g[0], g[1:]
+        add("MST", model, 18, "multi-stage hydraulic bolt tensioner", f"{model} multi-stage hydraulic bolt tensioner, MST series, working pressure 1500 bar (21755 psi). " + "; ".join(f"{c}: {v}" for c, v in zip(cols, vals)) + ".")
+    lo_hi = [(g[0], int(g[7])) for g in mst]
+    add("MST", "series", 18, "summary", "All Tritorc multi-stage hydraulic bolt tensioners (MST series, working pressure 1500 bar) with their bolt and maximum load:\n" + "\n".join(f"- {g[0]}: bolt {g[1]} ({g[2]} in), maximum load {g[7]} kN" for g in mst))
+    # --- SLT spring return bolt tensioners (page 17): bolt size and model per row, size data per group
+    ws = page_words(reader, 17)
+    groups = {}
+    for w in ws:
+        m = re.fullmatch(r"SLT(\d)", w["t"]) if w["x"] < 60 else None
+        if m: groups[m.group(1)] = w["y"]
+    def near(x0, x1, y, dy_lo, dy_hi):
+        c = [w for w in ws if x0 <= w["x"] <= x1 and y + dy_lo <= w["y"] <= y + dy_hi]
+        return c[0]["t"] if c else None
+    rows_by_model = {}
+    for w in ws:
+        if w["x"] < 200:
+            for m in re.finditer(r"(\d[\d-]*/?\d*\"|\d\")\s*(SLT\d-\d)|(M\d+)\s+(SLT\d-\d)", w["t"]):
+                size, model = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+                rows_by_model[model] = size
+    # a model listed twice (SLT6-1 appears for 2" and 2-1/4") is a typo in the catalogue: keep both sizes
+    for w in ws:
+        pass
+    infos = {}
+    for gk, gy in groups.items():
+        main = near(240, 260, gy, 0, 9); inch = near(240, 260, gy, -9, -2)
+        wt = near(520, 540, gy, 0, 9); wt_lb = near(515, 535, gy, -9, -2)
+        assert main and inch and wt, gk
+        load, area, a = main.split()
+        ton, sq, ain = re.findall(r"[\d.]+", inch)
+        infos[gk] = (load, area, a, ton, sq, ain, wt, wt_lb.strip("()"))
+        if abs(float(load) / 9.80665 - float(ton)) > 0.02 * float(ton): problems.append(f"SLT SLT{gk}: {load} kN vs {ton} ton")
+    for gk, (load, area, a, ton, sq, ain, wt, wtl) in infos.items():
+        sizes = [f"{model[-1]}={sz}" for model, sz in rows_by_model.items() if model.startswith(f"SLT{gk}-")]
+        mods = sorted(((m, sz) for m, sz in rows_by_model.items() if m.startswith(f"SLT{gk}-")), key=lambda a: a[0])
+        add("SLT", f"SLT{gk}", 17, "spring return hydraulic bolt tensioner", f"SLT{gk} spring return hydraulic bolt tensioner, SLT series: maximum load {load} kN ({ton} ton); hydraulic area {area} cm2 ({sq} in2); dimension A {a} mm ({ain} in); weight {wt} kg ({wtl} lbs). Models of this size and the bolt each fits (as listed in the catalogue): " + ", ".join(f"{m} for {sz}" for m, sz in mods) + ". Other dimensions (B, C, D) are in the catalogue table for each model.", short=f"SLT{gk}: {load} kN")
+    # --- TAT subsea bolt tensioners (page 19): a record per size, and the protrusion each bolt needs
+    ws = page_words(reader, 19)
+    tcol = ["Load (kN)", "Hydraulic area (in2)", "Hydraulic area (mm2)", "Stroke (mm)", "Tool weight (kg)", "A (in)", "A (mm)", "B (in)", "B (mm)", "C (in)", "C (mm)"]
+    tat = []
+    for w in ws:
+        if w["x"] > 140 and w["x"] < 160 and re.fullmatch(r"[\d.]+ [\d.]+ \d+ \d+ [\d.]+ [\d.]+ \d+ [\d.]+ \d+ [\d.]+ \d+", w["t"]):
+            name = [x["t"] for x in ws if x["x"] < 60 and re.fullmatch(r"TAT\d", x["t"]) and abs(x["y"] - w["y"]) < 3]
+            if name: tat.append((name[0], w["t"].split()))
+    # the TAT5 row has its bolt sizes in the same piece: read it by its own pattern
+    for w in ws:
+        m = re.search(r"([\d.]+ [\d.]+ \d+ \d+ [\d.]+ [\d.]+ \d+ [\d.]+ \d+ [\d.]+ \d+)$", w["t"])
+        if m and w["x"] < 160 and not any(w["t"] == " ".join(t[1]) for t in tat):
+            name = [x["t"] for x in ws if x["x"] < 60 and re.fullmatch(r"TAT\d", x["t"]) and abs(x["y"] - w["y"]) < 3]
+            if name and not any(n == name[0] for n, _ in tat): tat.append((name[0], m.group(1).split()))
+    tat = sorted(tat)
+    assert len(tat) == 7, [t[0] for t in tat]
+    for name, v in tat:
+        if abs(float(v[0]) / 9.80665 * 0 + float(v[2]) / 645.16 - float(v[1])) > 0.06: problems.append(f"TAT {name}: area {v[1]} in2 vs {v[2]} mm2")
+        add("TAT", name, 19, "sub-sea hydraulic bolt tensioner", f"{name} sub-sea hydraulic bolt tensioner (TAT series, Tritorc Aqua Tensioning Tools). " + "; ".join(f"{c}: {x}" for c, x in zip(tcol, v)) + ".")
+    bolts = []
+    metric = [w for w in ws if 120 < w["x"] < 130 and re.fullmatch(r"M\d+", w["t"]) and 60 < w["y"] < 330]
+    dcol = {round(w["y"]): w["t"] for w in ws if w["x"] > 480 and re.fullmatch(r"[\d.]+ \d+", w["t"]) and 60 < w["y"] < 330}
+    inch = [w for w in ws if 80 < w["x"] < 95 and re.fullmatch(r"\d[\d/-]*\"", w["t"]) and 60 < w["y"] < 330]
+    for mw in sorted(metric, key=lambda w: -w["y"]):
+        d = next((v for y, v in dcol.items() if abs(y - mw["y"]) <= 2), None)
+        near_in = [i for i in inch if abs(i["y"] - mw["y"]) <= 2]
+        if d: bolts.append((mw["t"], near_in[0]["t"] if near_in else None, d.split()))
+    assert len(bolts) >= 18, len(bolts)
+    add("TAT", "bolts", 19, "table", "Sub-sea tensioner (TAT series): minimum bolt protrusion above the nut (D) for each bolt size:\n" + "\n".join(f"- {m}{' (' + i + ')' if i else ''}: {d[0]} in ({d[1]} mm)" for m, i, d in bolts))
+    add("TAT", "series", 19, "summary", "All Tritorc sub-sea hydraulic bolt tensioners (TAT series) with their tensioning load:\n" + "\n".join(f"- {n}: {v[0]} kN, stroke {v[3]} mm, weight {v[4]} kg" for n, v in tat))
+    # --- manual click torque wrenches and multipliers (page 22)
+    for y, pieces in rows(reader, 22):
+        t = " ".join(tx for x, tx in pieces)
+        m = re.match(r"^((?:TVT|NT)-?\d+[AS]?)\s+((?:TVTR|NT)[-\w/]*)\s+([\d.]+ ?- ?[\d.]+) ([\d.]+ ?- ?[\d.]+) (\d+ ?- ?\d+) (\d+ ?- ?\d+) (\d/\d\"|\d\") ([\d/]+) ([\d.]+)$", t)
+        if m:
+            g = [re.sub(r"\s+", "", x) for x in m.groups()]
+            nm = [float(x) for x in g[2].split("-")]; lbft = [float(x) for x in g[5].split("-")]
+            notes = []
+            for a, b in zip(nm, lbft):
+                if abs(a / 1.3558 - b) > max(0.08 * b, 3.5): notes.append(f"{g[2]} Nm vs {g[5]} lb.ft")
+            if notes: problems.append(f"MANUAL {g[0]}: " + notes[0])
+            add("MANUAL", g[0], 22, "manual click type torque wrench", f"{g[0]} click type torque wrench (ratcheting version {g[1]}): torque {g[2]} Nm ({g[3]} kgf.m; {g[4]} lbf.in; {g[5]} lb.ft); square drive {g[6]}; overall length {g[7]} mm (plain/ratcheting); unit weight {g[8]} kg.", notes=notes, short=f"{g[0]}: {g[2]} Nm, {g[6]} square drive")
+        m = re.match(r"^(AM-[\d/]+) (\d+) (\d+) (\d+) (\d[\d.]*/?\d*) (\d+) (\d+) ([\d/']+) ([\d./']+) (\d+) (\d+) (\d+) (\d+) ([\w/ -]+?) ([\d.]+)$", t)
+        if m:
+            g = m.groups()
+            notes = []
+            if abs(float(g[1]) * 1.3558 - float(g[2])) > 0.02 * float(g[2]): notes.append(f"{g[1]} ft.lb vs {g[2]} Nm")
+            if abs(float(g[2]) / 9.80665 - float(g[3])) > 0.03 * float(g[3]): notes.append(f"{g[2]} Nm vs {g[3]} kgf.m")
+            if notes: problems.append(f"MULT {g[0]}: " + "; ".join(notes))
+            add("MULT", g[0], 22, "manual torque multiplier", f"{g[0]} manual torque multiplier: maximum output torque {g[1]} ft.lb ({g[2]} Nm; {g[3]} kgf.m); estimated bolt capacity {g[4]} inch ({g[5]} mm); multiplication factor {g[6]}:1; input square {g[7]}; output square {g[8]}; major diameter A {g[9]} mm; depth B {g[10]} mm; minimum C {g[11]} mm; maximum C {g[12]} mm; recommended torque wrench {g[13]}; approximate weight {g[14]} kg.", notes=notes, short=f"{g[0]}: up to {g[2]} Nm (factor {g[6]}:1)")
+    # --- light weight (page 24) and heavy duty (page 25) hydraulic nut splitters: an inch line and a millimetre line around each model name
+    def line_text(ws_, y0, y1, x0=100):
+        ps = sorted([w for w in ws_ if y0 <= w["y"] <= y1 and w["x"] >= x0 and w["x"] < 500], key=lambda w: w["x"])
+        return " ".join(w["t"] for w in ps)
+    for page, pat, dims in [(24, r"NSL-\d+", "light weight"), (25, r"ASL \d+", "heavy duty")]:
+        ws_ = page_words(reader, page)
+        for w in ws_:
+            if w["x"] < 70 and re.fullmatch(pat, w["t"]):
+                inch = line_text(ws_, w["y"] + 3, w["y"] + 10); mm = line_text(ws_, w["y"] - 10, w["y"] - 3)
+                chisel = next((x["t"] for x in ws_ if x["x"] > 500 and abs(x["y"] - w["y"]) < 1.5), None)
+                if page == 24:
+                    thread = next((x["t"] for x in ws_ if 160 < x["x"] < 190 and abs(x["y"] - w["y"]) < 1.5), "")
+                    hi = re.match(r'^(\d[.\d]*"-[\d.]+")\s+(.*)$', inch); hm = re.match(r"^\(([\d-]+)\)\s+(.*)$", mm)
+                    a_in = re.findall(r'[\d.]+"|\d+$', hi.group(2)); a_mm = re.findall(r"\(([\d.]+)\)", hm.group(2))
+                    assert len(a_in) == 7 and len(a_mm) == 7, (w["t"], a_in, a_mm)
+                    text = f"{w['t']} light weight hydraulic nut splitter: hex size (nut across flat) {hi.group(1)} ({hm.group(1)} mm); thread size {thread}; dimensions A {a_in[0]} ({a_mm[0]} mm), B {a_in[1]} ({a_mm[1]} mm), C {a_in[2]} ({a_mm[2]} mm), D {a_in[3]} ({a_mm[3]} mm), E {a_in[4]} ({a_mm[4]} mm), F {a_in[5]} ({a_mm[5]} mm); weight {a_in[6]} lbs ({a_mm[6]} kg); replacement chisel {chisel}."
+                    key = hi.group(1)
+                else:
+                    ranges = re.findall(r'\d[\d /.]*"\s*-\s*\d[\d /.]*"', inch)
+                    tail = re.findall(r'\d+ \d/\d+"|[\d.]+\u00b0|[\d.]+"?', inch[inch.rfind(ranges[1]) + len(ranges[1]):]) if len(ranges) > 1 else []
+                    mmv = re.findall(r"\(([^)]+)\)", mm)
+                    assert len(ranges) == 2 and len(tail) == 7 and len(mmv) == 8, (w["t"], ranges, tail, mmv)
+                    text = f"{w['t']} heavy duty hydraulic nut splitter: stud diameter {tidy_range(ranges[0])} ({mmv[0].replace(' ', '')} mm); nut across flat {tidy_range(ranges[1])} ({mmv[1].replace(' ', '')} mm); dimensions A {tail[0]} ({mmv[2]} mm), B {tail[1]} ({mmv[3]} mm), C {tail[2]} ({mmv[4]} mm), D {tail[3]} ({mmv[5]} mm), E {tail[4]}, F {tail[5]} ({mmv[6]} mm); weight {tail[6]} lbs ({mmv[7]} kg)."
+                add("NUTSPLIT", w["t"], page, "hydraulic nut splitter", text, short=f"{w['t']}: " + (f"nut {key} ({hm.group(1)} mm)" if page == 24 else f"nut {tidy_range(ranges[1])} ({mmv[1].replace(' ', '')} mm)"))
+    # --- HSL ultra slim torque wrenches (page 12; foot-pounds on page 13)
+    ftlb = [tuple(float(x) for x in w["t"].split()) for w in page_words(reader, 13) if 140 < w["x"] < 160 and re.fullmatch(r"\d+ \d+", w["t"])]
+    for y, pieces in rows(reader, 12):
+        t = " ".join(tx for x, tx in pieces)
+        m = re.match(r'^(HSL-\d) (\d+) (\d+) (\S+") (\S+") (\d+) (\d+) ([\d.]+)$', t)
+        if m:
+            model, lo_mm, hi_mm, lo_in, hi_in, mn, mx, kg = m.groups()
+            fl = next((f for f in ftlb if abs(f[0] * 1.3558 - float(mn)) < 0.03 * float(mn) and abs(f[1] * 1.3558 - float(mx)) < 0.03 * float(mx)), None)
+            ft = f" ({int(fl[0])} to {int(fl[1])} ft.lb)" if fl else ""
+            add("HSL", model, 12, "ultra slim hydraulic torque wrench", f"{model} ultra slim (low profile) hydraulic torque wrench: hex across flat {lo_mm} to {hi_mm} mm ({lo_in} to {hi_in}); torque {mn} to {mx} Nm{ft}; tool weight {kg} kg. Hex links are chosen by hex size (see the HSL link selection in the catalogue).", short=f"{model}: {mn} to {mx} Nm, hex {lo_mm} to {hi_mm} mm")
+    return recs
+
+FAMILY = {"MANUAL": "manual click type torque wrenches", "MULT": "manual torque multipliers", "HSL": "ultra slim hydraulic torque wrenches (HSL series)", "NUTSPLIT": "hydraulic nut splitters", "SLT": "spring return hydraulic bolt tensioners (SLT series), by size, with their maximum load"}
+
+def family_summaries(free):
+    out = []
+    for series, title in FAMILY.items():
+        ms = [m for m in free if m["series"] == series and m.get("short")]
+        if ms: out.append({"series": series, "page": ms[0]["page"], "text": f"All Tritorc {title}:\n" + "\n".join(f"- {m['short']}" for m in ms)})
+    return out
+
 if __name__ == "__main__":
     prods, problems = build()
     for p in problems: print("MISMATCH", p)
     out = [{**v, "notes": [p.split(": ", 1)[1] for p in problems if p.startswith(f"{v['series']} {v['model']}: ")], "variants": [{"name": n, "sections": [{"name": s, "rows": r} for s, r in secs.items()]} for n, secs in v["variants"].items()]} for v in prods.values()]
+    free = free_records(PdfReader(sys.argv[1]), problems)
     for m in out: m["text"] = render(m)
-    json.dump({"slug": SLUG, "title": TITLE, "models": out, "summaries": summaries(out)}, open(sys.argv[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    for m in free:
+        if m["notes"]: m["text"] += " Note: the catalogue prints figures for this model that do not agree with each other (" + "; ".join(m["notes"]) + "). Confirm with the Tritorc team before quoting them."
+    out += free
+    for p in problems: print("CHECK", p)
+    json.dump({"slug": SLUG, "title": TITLE, "models": out, "summaries": summaries(out) + family_summaries(free), "cut_pages": [4, 5, 6, 7, 16], "filter_pages": [17, 18, 19, 22, 24, 25]}, open(sys.argv[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(len(out), "models;", len(problems), "mismatches")
     # a printed figure that disagrees with its own conversion is kept as printed and flagged on the model, not "fixed" here

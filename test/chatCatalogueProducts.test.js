@@ -15,7 +15,8 @@ const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'd
 
 test('the rebuilt catalogue tables give every model its own figures, as printed', () => {
   const by = Object.fromEntries(data.models.map((m) => [m.model, m]));
-  assert.equal(data.models.length, 25);
+  assert.equal(data.models.filter((m) => m.variants.length).length, 25);
+  assert.equal(data.models.length, 115);
   assert.match(by['TSL-3'].text, /Minimum torque: 450 Nm \(328 ft\.lb\); Maximum torque: 4500 Nm \(3280 ft\.lb\); Tool weight: 4\.9 kg \(10\.8 lbs\)/);
   assert.match(by['TSL-3'].text, /Square drive size: 1''/);
   assert.match(by['TSL-3'].text, /Body Length \(L1\): 178 mm \(7\.01 in\)/);
@@ -27,16 +28,35 @@ test('the rebuilt catalogue tables give every model its own figures, as printed'
   assert.match(by['TSL-10'].text, /Note: the catalogue prints figures for this model that do not agree/);
   assert.doesNotMatch(by['TSL-3'].text, /Note: the catalogue/);
   // every torque model has a range that runs upward and a weight that agrees with its pounds
-  for (const m of data.models.filter((x) => x.series !== 'BTL')) {
+  for (const m of data.models.filter((x) => x.variants.length && x.series !== 'BTL')) {
     for (const v of m.variants) {
       const d = Object.fromEntries(v.sections.find((s) => s.name === 'Technical data').rows);
       assert.ok(Number(d['Minimum torque (Nm)']) < Number(d['Maximum torque (Nm)']), m.model);
     }
   }
   const chunks = productChunks(data);
-  assert.equal(chunks.length, 25 + data.summaries.length);
+  assert.equal(chunks.length, data.models.length + data.summaries.length);
+  assert.equal(new Set(chunks.map((c) => c.source_key)).size, chunks.length, 'every chunk has its own key');
   assert.ok(chunks.every((c) => c.source_type === 'catalogue' && c.url === '' && /^Page \d+: /.test(c.heading)));
   assert.ok(chunks.some((c) => /series: every model and its range/.test(c.heading) && /THL-32 \(hex range 146-175 mm\): 5351 to 53512 Nm/.test(c.body)));
+});
+
+test('pumps, hoses, tensioners, wrenches and splitters are rebuilt from their own rows, with the printed figures', () => {
+  const by = Object.fromEntries(data.models.map((m) => [m.model, m]));
+  assert.match(by['TWP-3'].text, /Working Pressure 700 bar;.*Oil Tank Capacity 10\.0 ltr;.*Dry Weight 30kg/);
+  assert.match(by['HPL-101'].text, /Power Rating 1\.5 KW; Max\. Pressure 700Bar \/ 10,000 PSI/);
+  assert.match(by['TBP-150'].text, /300:1|2300/);
+  assert.match(by['BEL-8'].text, /Nominal Pressure 0-1500 bar/);
+  assert.match(by['MST-M30'].text, /Maximum load \(kN\): 464; Outside diameter \(mm\): 73; Minimum height \(mm\): 276/);
+  assert.match(by['MST-M48'].text, /Maximum load \(kN\): 1231/);
+  assert.match(by.SLT3.text, /maximum load 450 kN \(45\.88 ton\).*SLT3-7 for M30/);
+  assert.match(by.TAT1.text, /Load \(kN\): 140\.4; .*Stroke \(mm\): 20; Tool weight \(kg\): 2\.1/);
+  assert.match(by['TVT-300A'].text, /torque 5-35 Nm .*square drive 3\/8"/);
+  assert.match(by['NSL-90'].text, /hex size \(nut across flat\) 2\.36"-2\.95" \(60-75 mm\); thread size M39-M48/);
+  assert.match(by['ASL 204'].text, /nut across flat 1-7\/8"-2-3\/8" \(47-60 mm\)/);
+  assert.match(by['HSL-4'].text, /608 to 6733 Nm \(443 to 4891 ft\.lb\)/);
+  assert.match(by['AM-2/25'].text, /Note: the catalogue prints figures/, 'a figure that disagrees with its own conversion is flagged');
+  assert.ok(data.models.some((m) => m.kind === 'table' && /M30: 5\.12 in \(134 mm\)/.test(m.text)));
 });
 
 test('scrambled table rows are cut from a page whose tables are rebuilt; its prose and numbered list stay', () => {

@@ -30,7 +30,7 @@ const PRODUCTS = path.join(__dirname, 'data', 'catalogue-products.json');
     const slug = file.replace(/\.md$/, '');
     const products = fs.existsSync(PRODUCTS) ? JSON.parse(fs.readFileSync(PRODUCTS, 'utf8')) : null;
     const mine = products && products.slug === slug ? products : null;
-    const chunks = catalogueChunks(fs.readFileSync(path.join(dir, file), 'utf8'), slug, { replacedPages: mine ? [...new Set(mine.models.map((m) => m.page))] : [], vocab });
+    const chunks = catalogueChunks(fs.readFileSync(path.join(dir, file), 'utf8'), slug, { replacedPages: mine ? mine.cut_pages || [] : [], filterPages: mine ? mine.filter_pages || [] : [], vocab });
     if (mine) chunks.push(...productChunks(mine));
     console.log(`${String(chunks.length).padStart(5)} chunks  ${file}`);
     all.push(...chunks);

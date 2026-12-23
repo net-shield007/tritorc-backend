@@ -25,11 +25,11 @@ const isContents = (text) => {
 // model: lines that are mostly figures or model numbers, and the lone column labels.
 const LABEL = /^(min\.?|max\.?|torque|tool|weight|nm|ft\.? ?lbs?\.?|kg|lbs\.?|sq\. ?dr\.|note:.*|model|units?|\(inch\)|mm|inch)$/i;
 const CELL = /^(?:[\d.,()/'"\u2019-]+|[A-Z]{2,5}-?\d+[A-Z]?|M\d{2,3}|\(?\d+UNC?\)?|[A-F]|mm|in|\(in\)|inch|metric|kn|ton|kg|lbs\.?|cm|nm|ft\.?|model|bolt|size|cylinder|hyd\.?|area|dimension|weight|units?|min\.?|max\.?|torque|hex|across|flat|drive|ratchet|unit|tool)$/i;
-function stripTableLines(text) {
+function stripTableLines(text, { cut = true } = {}) {
   // the table itself: from its heading to the numbered feature list that may follow it (or the end of the page)
   const start = text.search(/^(?:### )?(?:Technical Data|Dimensional Data|Bolt Size\b)/mi);
   let kept = text;
-  if (start >= 0) {
+  if (cut && start >= 0) {
     const rest = text.slice(start);
     const next = rest.search(/^\d+\) /m);
     kept = text.slice(0, start) + (next >= 0 ? rest.slice(next) : '');
@@ -37,6 +37,8 @@ function stripTableLines(text) {
   return kept.split('\n').filter((line) => {
     const t = line.trim().replace(/^#{1,3} /, '');
     if (!t) return true;
+    // a page whose tables are all rebuilt: any line the PDF text joined with "|" is a scrambled table row, never prose
+    if (!cut && t.includes('|')) return false;
     if (LABEL.test(t)) return false;
     const tokens = t.split(/[\s|]+/).filter(Boolean);
     return !(tokens.length && tokens.every((x) => CELL.test(x)));
@@ -77,8 +79,11 @@ function productChunks(data) {
   const out = [];
   const page = (n, h) => `Page ${n}: ${h}`;
   for (const m of data.models || []) {
-    out.push({ locale: 'en', source_type: 'catalogue', source_key: `catalogue-${data.slug}-model-${m.model}`, kind: 'page', title: data.title,
-      url: '', heading: page(m.page, `${m.model} ${m.text.split(',')[0].replace(new RegExp(`^${m.model} `), '')}`), body: `${m.text}\nSource: ${data.title}, page ${m.page}.`, answer: null });
+    // a list made from a table (a series, or the sub-sea bolt table) is not a model: it must not be boosted by the word "series"
+    const listing = m.kind === 'summary' || m.kind === 'table';
+    const what = m.kind || (m.text.split(',')[0].replace(new RegExp(`^${m.model} `), ''));
+    out.push({ locale: 'en', source_type: 'catalogue', source_key: `catalogue-${data.slug}-${listing ? `list-${m.series}-${m.model}` : `model-${m.model}`}`, kind: 'page', title: data.title,
+      url: '', heading: page(m.page, listing ? `${m.series} ${m.model === 'bolts' ? 'bolt sizes' : 'series: every model'}` : `${m.model} ${what}`), body: `${m.text}\nSource: ${data.title}, page ${m.page}.`, answer: null });
   }
   for (const s of data.summaries || []) {
     out.push({ locale: 'en', source_type: 'catalogue', source_key: `catalogue-${data.slug}-series-${s.series}`, kind: 'page', title: data.title,
@@ -88,7 +93,7 @@ function productChunks(data) {
 }
 
 // Chunks for one converted catalogue file. `slug` is the file name without .md. `replacedPages` are pages whose tables are rebuilt.
-function catalogueChunks(markdown, slug, { replacedPages = [], vocab = null } = {}) {
+function catalogueChunks(markdown, slug, { replacedPages = [], filterPages = [], vocab = null } = {}) {
   const { title, body } = parseFile(markdown);
   if (!title) return [];
   const out = [];
@@ -96,6 +101,7 @@ function catalogueChunks(markdown, slug, { replacedPages = [], vocab = null } = 
     // The enquiry address printed in the catalogues is not the one the assistant gives out: response@ is.
     let text = section.text.trim().replace(/enquiry@tritorc\.com/gi, 'response@tritorc.com');
     if (replacedPages.includes(section.page)) text = stripTableLines(text);
+    else if (filterPages.includes(section.page)) text = stripTableLines(text, { cut: false });
     text = fixLigatures(text, vocab);
     // The master contents list at the front only repeats names and page numbers.
     if (text.length < MIN_PAGE_CHARS || isContents(text) || (section.page <= 4 && /^### Contents?\s*$/m.test(text.split('\n').slice(0, 3).join('\n')))) continue;
