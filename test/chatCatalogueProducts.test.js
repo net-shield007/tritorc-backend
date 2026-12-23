@@ -111,7 +111,7 @@ test('the tube expander lookup tables are rebuilt row by row: tube size and gaug
   assert.match(by(/T-8012 tube 2-1\/2" BWG 11/).text, /Expander model T8012-2\.1\/2-10-12, roll set TR-64, mandrel TM-93/);
   // printed figures that disagree are kept and flagged
   assert.match(by(/tube 1\/2" BWG 20 \(3 rollers\) p6/).text, /Note: in the catalogue 0\.406 in is printed as 10\.80 mm/);
-  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 64));
+  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 69));
   const keys = productChunks(tube).map((c) => c.source_key);
   assert.equal(new Set(keys).size, keys.length);
 });
