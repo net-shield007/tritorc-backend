@@ -95,3 +95,17 @@ test('a socket table that runs over several chunks keeps its column line in each
   assert.ok(chunks.length > 1);
   for (const c of chunks) assert.match(c.body, /Part No\. A\/F D d L t Weight mm mm mm mm mm kg/, c.source_key);
 });
+
+test('the tube expander lookup tables are rebuilt row by row: tube size and gauge to expander, roll set and mandrel', () => {
+  const tube = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data', 'catalogue-tube-tools.json'), 'utf8'));
+  const by = (re) => tube.models.find((m) => re.test(m.model));
+  assert.equal(tube.models.length, 225);
+  assert.match(by(/tube 3\/4" BWG 17 \(3 rollers\) p7/).text, /Tube inside diameter 0\.634 in \(16\.1 mm\).*T-800 series: .*expander T-829 with roll set TR-11; .*expander T-830 with roll set TR-11-A; mandrel TM-9\. T-1200 series: .*expander T-1229/);
+  assert.match(by(/tube 3\/4" BWG 17-18 \(5 rollers/).text, /gauge BWG 17 or 18.*expander T-829-5 with roll set TR-7/);
+  assert.match(by(/T-8012 tube 2-1\/2" BWG 11/).text, /Expander model T8012-2\.1\/2-10-12, roll set TR-64, mandrel TM-93/);
+  // printed figures that disagree are kept and flagged
+  assert.match(by(/tube 1\/2" BWG 20 \(3 rollers\) p6/).text, /Note: in the catalogue 0\.406 in is printed as 10\.80 mm/);
+  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 13));
+  const keys = productChunks(tube).map((c) => c.source_key);
+  assert.equal(new Set(keys).size, keys.length);
+});

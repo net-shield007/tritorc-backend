@@ -41,6 +41,13 @@ function stripTableLines(text, { cut = true } = {}) {
     if (!t) return true;
     // a page whose tables are all rebuilt: any line the PDF text joined with "|" is a scrambled table row, never prose
     if (!cut && t.includes('|')) return false;
+    if (!cut) {
+      const w = t.replace(/^#{1,3} /, '').split(/\s+/).filter(Boolean);
+      const figure = (x) => /^[\d.,()/"\u201d'-]+$/.test(x);
+      const code = (x) => /^(?:T|TR|TM|TMA)[\d./-]*[A-Z]?$/.test(x);
+      if (w.length >= 5 && w.filter((x) => figure(x) || code(x) || /^8012-/.test(x)).length >= w.length * 0.6) return false;
+      if (w.length && w.every((x) => code(x) || /^-?[A-Z]?$/.test(x)) && /\d/.test(t)) return false;
+    }
     if (LABEL.test(t)) return false;
     const tokens = t.split(/[\s|]+/).filter(Boolean);
     return !(tokens.length && tokens.every((x) => CELL.test(x)));
@@ -85,7 +92,7 @@ function productChunks(data) {
     const listing = m.kind === 'summary' || m.kind === 'table';
     const what = m.kind || (m.text.split(',')[0].replace(new RegExp(`^${m.model} `), ''));
     out.push({ locale: 'en', source_type: 'catalogue', source_key: `catalogue-${data.slug}-${listing ? `list-${m.series}-${m.model}` : `model-${m.model}`}`, kind: 'page', title: data.title,
-      url: '', heading: page(m.page, listing ? `${m.series} ${m.model === 'bolts' ? 'bolt sizes' : 'series: every model'}` : `${m.model} ${what}`), body: `${m.text}\nSource: ${data.title}, page ${m.page}.`, answer: null });
+      url: '', heading: page(m.page, m.heading || (listing ? `${m.series} ${m.model === 'bolts' ? 'bolt sizes' : 'series: every model'}` : `${m.model} ${what}`)), body: `${m.text}\nSource: ${data.title}, page ${m.page}.`, answer: null });
   }
   for (const s of data.summaries || []) {
     out.push({ locale: 'en', source_type: 'catalogue', source_key: `catalogue-${data.slug}-series-${s.series}`, kind: 'page', title: data.title,

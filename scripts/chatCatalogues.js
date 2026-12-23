@@ -9,7 +9,8 @@ const path = require('path');
 const { catalogueChunks, productChunks, saveCatalogues } = require('../utils/chatCatalogues');
 
 // Model tables rebuilt from the PDFs (scripts/catalogues/product_tables.py), by catalogue file name.
-const PRODUCTS = path.join(__dirname, 'data', 'catalogue-products.json');
+const DATA = path.join(__dirname, 'data');
+const PRODUCTS = fs.readdirSync(DATA).filter((f) => /^catalogue-.*\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')));
 
 (async () => {
   const args = process.argv.slice(2);
@@ -28,8 +29,7 @@ const PRODUCTS = path.join(__dirname, 'data', 'catalogue-products.json');
   const all = [];
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
     const slug = file.replace(/\.md$/, '');
-    const products = fs.existsSync(PRODUCTS) ? JSON.parse(fs.readFileSync(PRODUCTS, 'utf8')) : null;
-    const mine = products && products.slug === slug ? products : null;
+    const mine = PRODUCTS.find((p) => p.slug === slug) || null;
     const chunks = catalogueChunks(fs.readFileSync(path.join(dir, file), 'utf8'), slug, { replacedPages: mine ? mine.cut_pages || [] : [], filterPages: mine ? mine.filter_pages || [] : [], vocab });
     if (mine) chunks.push(...productChunks(mine));
     console.log(`${String(chunks.length).padStart(5)} chunks  ${file}`);

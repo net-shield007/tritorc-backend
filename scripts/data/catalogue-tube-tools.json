@@ -1,0 +1,2284 @@
+{
+ "slug": "tube-tool-catalogue-final",
+ "title": "Tritorc Tube Tool catalogue",
+ "models": [
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 14 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.334 in (8.4 mm); the tool enters from 0.324 in (8.23 mm) and expands up to 0.374 in (9.50 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-797 with roll set TR-797; mandrel TM-797. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1197 with roll set TR-797; mandrel TM-1197."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 15 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.356 in (9.0 mm); the tool enters from 0.349 in (8.84 mm) and expands up to 0.398 in (10.11 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-799 with roll set TR-1; mandrel TM-799. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1199 with roll set TR-1; mandrel TM-1199."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 16 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.370 in (9.4 mm); the tool enters from 0.360 in (9.14 mm) and expands up to 0.410 in (10.41 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-801 with roll set TR-1; mandrel TM-1. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1201 with roll set TR-1; mandrel TM-51."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 17 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.384 in (9.7 mm); the tool enters from 0.374 in (9.50 mm) and expands up to 0.424 in (10.77 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-803 with roll set TR-2; mandrel TM-1. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1203 with roll set TR-2; mandrel TM-51."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 18 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.402 in (10.2 mm); the tool enters from 0.392 in (9.96 mm) and expands up to 0.447 in (11.35 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-805 with roll set TR-3; mandrel TM-2. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1205 with roll set TR-3; mandrel TM-52."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1/2\" BWG 20 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1/2\" tube, BWG 20 (T-800 and T-1200, 3 rollers)",
+   "notes": [
+    "0.406 in is printed as 10.80 mm"
+   ],
+   "variants": [],
+   "text": "Tube expander for a 1/2\" tube, gauge BWG 20 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.430 in (10.9 mm); the tool enters from 0.406 in (10.80 mm) and expands up to 0.461 in (11.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-805S with roll set TR-3; mandrel TM-3. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1205S with roll set TR-3; mandrel TM-53. Note: in the catalogue 0.406 in is printed as 10.80 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 12 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.407 in (10.3 mm); the tool enters from 0.392 in (9.96 mm) and expands up to 0.447 in (11.35 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-805 with roll set TR-3; mandrel TM-2. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1205 with roll set TR-3; mandrel TM-52."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 13 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.435 in (11.0 mm); the tool enters from 0.425 in (10.79 mm) and expands up to 0.480 in (12.19 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-807 with roll set TR-4; mandrel TM-3. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1207 with roll set TR-4; mandrel TM-53."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 14 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.459 in (11.6 mm); the tool enters from 0.449 in (11.40 mm) and expands up to 0.509 in (12.90 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-809 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-810 with roll set TR-4-A; mandrel TM-4. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1209 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-1210 with roll set TR-4-A; mandrel TM-54."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 15 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.481 in (12.2 mm); the tool enters from 0.471 in (11.96 mm) and expands up to 0.536 in (13.61 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-811 with roll set TR-5; 2-1/4\" (57.1 mm) rolls: expander T-812 with roll set TR-5-A; mandrel TM-5. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1211 with roll set TR-5; 2-1/4\" (57.1 mm) rolls: expander T-1212 with roll set TR-5-A; mandrel TM-55."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 16 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.495 in (12.5 mm); the tool enters from 0.485 in (12.32 mm) and expands up to 0.550 in (13.97 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-813 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-814 with roll set TR-6-A; mandrel TM-5. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1213 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-1214 with roll set TR-6-A; mandrel TM-55."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 17 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.509 in (12.9 mm); the tool enters from 0.499 in (12.67 mm) and expands up to 0.564 in (14.32 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-815 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-816 with roll set TR-6-A; mandrel TM-6. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1215 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-1216 with roll set TR-6-A; mandrel TM-56."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 18 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.527 in (13.3 mm); the tool enters from 0.517 in (13.13 mm) and expands up to 0.572 in (14.53 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-817 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T818 with roll set TR-7-A; mandrel TM-7. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1217 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1218 with roll set TR-7-A; mandrel TM-57."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 19 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 19 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 19 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.541 in (13.7 mm); the tool enters from 0.522 in (13.26 mm) and expands up to 0.582 in (14.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-820 with roll set TR-7-A; mandrel TM-6. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1219 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1220 with roll set TR-7-A; mandrel TM-56."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 20 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 20 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 20 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.555 in (14.1 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-820S with roll set TR-7-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1219S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1220S with roll set TR-7-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 21 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 21 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 21 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.561 in (14.2 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-820S with roll set TR-7-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1219S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1220S with roll set TR-7-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 22 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 22 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 22 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.569 in (14.4 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-820S with roll set TR-7-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1219S with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1220S with roll set TR-7-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 10 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.482 in (12.2 mm); the tool enters from 0.471 in (11.96 mm) and expands up to 0.536 in (13.61 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-811 with roll set TR-5; 2-1/4\" (57.1 mm) rolls: expander T-812 with roll set TR-5-A; mandrel TM-5. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1211 with roll set TR-5; 2-1/4\" (57.1 mm) rolls: expander T-1212 with roll set TR-5-A; mandrel TM-55."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 11 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.510 in (12.9 mm); the tool enters from 0.499 in (12.67 mm) and expands up to 0.564 in (14.32 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-815 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-816 with roll set TR-6-A; mandrel TM-6. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1215 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-1216 with roll set TR-6-A; mandrel TM-56."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 12 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.532 in (13.5 mm); the tool enters from 0.522 in (13.26 mm) and expands up to 0.582 in (14.70 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-820 with roll set TR-7-A; mandrel TM-6. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1219 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-1220 with roll set TR-7-A; mandrel TM-56."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 13 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.560 in (14.2 mm); the tool enters from 0.550 in (13.97 mm) and expands up to 0.615 in (15.62 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-821 with roll set TR-8; 2-1/4\" (57.1 mm) rolls: expander T-822 with roll set TR-8-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1221 with roll set TR-8; 2-1/4\" (57.1 mm) rolls: expander T-1222 with roll set TR-8-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 14 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.584 in (14.8 mm); the tool enters from 0.574 in (14.58 mm) and expands up to 0.639 in (16.23 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-823 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-824 with roll set TR-9-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1223 with roll set TR-8; 2-1/4\" (57.1 mm) rolls: expander T-1224 with roll set TR-8-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 15 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.606 in (15.3 mm); the tool enters from 0.596 in (15.14 mm) and expands up to 0.661 in (16.79 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-825 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-826 with roll set TR-10-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1225 with roll set TR-8; 2-1/4\" (57.1 mm) rolls: expander T-1226 with roll set TR-8-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 16 (3 rollers) p6",
+   "page": 6,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.620 in (15.7 mm); the tool enters from 0.605 in (15.37 mm) and expands up to 0.685 in (17.40 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-827 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-828 with roll set TR-10-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1227 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-1228 with roll set TR-10-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 17 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.634 in (16.1 mm); the tool enters from 0.619 in (15.72 mm) and expands up to 0.699 in (17.75 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-829 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-830 with roll set TR-11-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1229 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-1230 with roll set TR-11-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 18 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.652 in (16.5 mm); the tool enters from 0.619 in (15.72 mm) and expands up to 0.699 in (17.75 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-829 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-830 with roll set TR-11-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1229 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-1230 with roll set TR-11-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 19 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 19 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 19 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.666 in (16.9 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.722 in (18.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-832 with roll set TR-12-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1231 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1232 with roll set TR-12-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 20 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 20 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 20 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.680 in (17.2 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.722 in (18.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-832 with roll set TR-12-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1231 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1232 with roll set TR-12-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 21 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 21 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 21 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.686 in (17.4 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.722 in (18.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-832 with roll set TR-12-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1231 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1232 with roll set TR-12-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 22 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 22 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 22 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.694 in (17.6 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.722 in (18.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-832 with roll set TR-12-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1231 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1232 with roll set TR-12-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 10 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.607 in (15.4 mm); the tool enters from 0.596 in (15.1 mm) and expands up to 0.661 in (16.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-825 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-826 with roll set TR-10-A; mandrel TM-8. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1225 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-1226 with roll set TR-10-A; mandrel TM-58."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 11 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.635 in (16.1 mm); the tool enters from 0.619 in (15.7 mm) and expands up to 0.699 in (17.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-829 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-830 with roll set TR-11-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1229 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-1230 with roll set TR-11-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 12 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.657 in (16.6 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.722 in (18.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-832 with roll set TR-12-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1231 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1232 with roll set TR-12-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 13 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.685 in (17.4 mm); the tool enters from 0.670 in (17.0 mm) and expands up to 0.750 in (19.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-833 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-834 with roll set TR-13-A; mandrel TM-10. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1233 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1234 with roll set TR-13-A; mandrel TM-60."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 14 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.709 in (18.0 mm); the tool enters from 0.685 in (17.5 mm) and expands up to 0.774 in (19.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-835 with roll set TR-14; 2-1/4\" (57.1 mm) rolls: expander T-836 with roll set TR-14-A; mandrel TM-11. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1235 with roll set TR-14; 2-1/4\" (57.1 mm) rolls: expander T-1236 with roll set TR-14-A; mandrel TM-61."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 15 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.731 in (18.5 mm); the tool enters from 0.712 in (18.0 mm) and expands up to 0.801 in (20.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-837 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-838 with roll set TR-15-A; mandrel TM-11. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1237 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-1238 with roll set TR-15-A; mandrel TM-61."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 16 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.745 in (18.9 mm); the tool enters from 0.726 in (18.4 mm) and expands up to 0.815 in (20.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-839 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-840 with roll set TR-15-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1239 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-1240 with roll set TR-15-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 17 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.759 in (19.2 mm); the tool enters from 0.740 in (18.8 mm) and expands up to 0.829 in (21.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-843 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-844 with roll set TR-16-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1243 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-1244 with roll set TR-16-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 18 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.777 in (19.7 mm); the tool enters from 0.740 in (18.8 mm) and expands up to 0.829 in (21.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-843 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-844 with roll set TR-16-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1243 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-1244 with roll set TR-16-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 8 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 8 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 8 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.670 in (17.0 mm); the tool enters from 0.655 in (16.6 mm) and expands up to 0.735 in (18.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-841 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-842 with roll set TR-13-A; mandrel TM-9. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1241 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1242 with roll set TR-13-A; mandrel TM-59."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 9 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 9 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 9 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.704 in (17.8 mm); the tool enters from 0.685 in (17.4 mm) and expands up to 0.774 in (19.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-835 with roll set TR-14; 2-1/4\" (57.1 mm) rolls: expander T-836 with roll set TR-14-A; mandrel TM-11. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1235 with roll set TR-14; 2-1/4\" (57.1 mm) rolls: expander T-1236 with roll set TR-14-A; mandrel TM-61."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 10 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.732 in (18.5 mm); the tool enters from 0.712 in (18.0 mm) and expands up to 0.801 in (20.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-837 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-838 with roll set TR-15-A; mandrel TM-11. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1237 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-1238 with roll set TR-15-A; mandrel TM-61."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 11 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.760 in (19.3 mm); the tool enters from 0.740 in (18.8 mm) and expands up to 0.829 in (21.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-843 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-844 with roll set TR-16-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1243 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-1244 with roll set TR-16-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 12 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.782 in (19.8 mm); the tool enters from 0.763 in (19.3 mm) and expands up to 0.852 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845 with roll set TR-17; 2-1/4\" (57.1 mm) rolls: expander T-846 with roll set TR-17-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1245 with roll set TR-17; 2-1/4\" (57.1 mm) rolls: expander T-1246 with roll set TR-17-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 13 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.810 in (20.5 mm); the tool enters from 0.791 in (20.0 mm) and expands up to 0.880 in (22.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-847 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-848 with roll set TR-18-A; mandrel TM-12. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1247 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-1248 with roll set TR-18-A; mandrel TM-62."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 14 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.834 in (21.1 mm); the tool enters from 0.810 in (20.5 mm) and expands up to 0.909 in (23.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-849 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-850 with roll set TR-18-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1249 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-1250 with roll set TR-18-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 15 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.856 in (21.7 mm); the tool enters from 0.837 in (21.2 mm) and expands up to 0.936 in (23.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-851 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-852 with roll set TR-19-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1251 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-1252 with roll set TR-19-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 16 (3 rollers) p7",
+   "page": 7,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.870 in (22.1 mm); the tool enters from 0.837 in (21.2 mm) and expands up to 0.936 in (23.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-851 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-852 with roll set TR-19-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1251 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-1252 with roll set TR-19-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 17 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.884 in (22.4 mm); the tool enters from 0.865 in (21.9 mm) and expands up to 0.964 in (24.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-856 with roll set TR-21-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1256 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 18 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.902 in (22.9 mm); the tool enters from 0.865 in (21.9 mm) and expands up to 0.964 in (24.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-856 with roll set TR-21-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1256 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 19 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 19 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 19 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.916 in (23.2 mm); the tool enters from 0.865 in (21.9 mm) and expands up to 0.964 in (24.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-856 with roll set TR-21-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1256 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 20 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 20 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 20 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.930 in (23.6 mm); the tool enters from 0.865 in (21.9 mm) and expands up to 0.964 in (24.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-856 with roll set TR-21-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1256 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 8 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 8 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 8 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.795 in (20.1 mm); the tool enters from 0.776 in (19.7 mm) and expands up to 0.875 in (22.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-853 with roll set TR-20; 2-1/4\" (57.1 mm) rolls: expander T-854 with roll set TR-20-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1253 with roll set TR-20; 2-1/4\" (57.1 mm) rolls: expander T-1254 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 9 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 9 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 9 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.829 in (21.0 mm); the tool enters from 0.810 in (20.5 mm) and expands up to 0.909 in (23.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-849 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-850 with roll set TR-18-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1249 with roll set TR-18; 2-1/4\" (57.1 mm) rolls: expander T-1250 with roll set TR-18-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 10 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.857 in (21.7 mm); the tool enters from 0.837 in (21.2 mm) and expands up to 0.936 in (23.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-851 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-852 with roll set TR-19-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1251 with roll set TR-19; 2-1/4\" (57.1 mm) rolls: expander T-1252 with roll set TR-19-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 11 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.885 in (22.4 mm); the tool enters from 0.865 in (21.9 mm) and expands up to 0.964 in (24.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-856 with roll set TR-21-A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1256 with roll set TR-21-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 12 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.907 in (23.0 mm); the tool enters from 0.883 in (22.4 mm) and expands up to 0.982 in (24.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-857 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-858 with roll set TR-21-A; mandrel TM-14. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1257 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-1258 with roll set TR-21-A; mandrel TM-64."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 13 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.935 in (23.7 mm); the tool enters from 0.916 in (23.2 mm) and expands up to 1.015 in (25.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-859 with roll set TR-22; 2-1/4\" (57.1 mm) rolls: expander T-860 with roll set TR-22-A; mandrel TM-14. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1259 with roll set TR-22; 2-1/4\" (57.1 mm) rolls: expander T-1260 with roll set TR-22-A; mandrel TM-64."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 14 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.959 in (24.3 mm); the tool enters from 0.935 in (23.7 mm) and expands up to 1.044 in (26.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-861 with roll set TR-23; 2-1/4\" (57.1 mm) rolls: expander T-862 with roll set TR-23-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1261 with roll set TR-23; 2-1/4\" (57.1 mm) rolls: expander T-1262 with roll set TR-23-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 15 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.981 in (24.9 mm); the tool enters from 0.962 in (24.4 mm) and expands up to 1.071 in (27.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-863 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-864 with roll set TR-24-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1263 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-1264 with roll set TR-24-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 16 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.995 in (25.2 mm); the tool enters from 0.962 in (24.4 mm) and expands up to 1.071 in (27.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-863 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-864 with roll set TR-24-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1263 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-1264 with roll set TR-24-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 17 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.009 in (25.6 mm); the tool enters from 0.990 in (25.1 mm) and expands up to 1.099 in (27.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-867 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-868 with roll set TR-26-A; mandrel TM-16. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1267 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-1268 with roll set TR-26-A; mandrel TM-66."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 18 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.027 in (26.0 mm); the tool enters from 0.990 in (25.1 mm) and expands up to 1.099 in (27.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-867 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-868 with roll set TR-26-A; mandrel TM-16. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1267 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-1268 with roll set TR-26-A; mandrel TM-66."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 8 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 8 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 8 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.920 in (23.3 mm); the tool enters from 0.901 in (22.8 mm) and expands up to 1.010 in (25.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-865 with roll set TR-25; 2-1/4\" (57.1 mm) rolls: expander T-866 with roll set TR-25-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1265 with roll set TR-25; 2-1/4\" (57.1 mm) rolls: expander T-1266 with roll set TR-25-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 9 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 9 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 9 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.954 in (24.2 mm); the tool enters from 0.935 in (23.7 mm) and expands up to 1.044 in (26.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-861 with roll set TR-23; 2-1/4\" (57.1 mm) rolls: expander T-862 with roll set TR-23-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1261 with roll set TR-23; 2-1/4\" (57.1 mm) rolls: expander T-1262 with roll set TR-23-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 10 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 0.982 in (24.9 mm); the tool enters from 0.962 in (24.4 mm) and expands up to 1.071 in (27.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-863 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-864 with roll set TR-24-A; mandrel TM-15. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1263 with roll set TR-24; 2-1/4\" (57.1 mm) rolls: expander T-1264 with roll set TR-24-A; mandrel TM-65."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 11 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.010 in (25.6 mm); the tool enters from 0.990 in (25.1 mm) and expands up to 1.099 in (27.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-867 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-868 with roll set TR-26-A; mandrel TM-16. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1267 with roll set TR-26; 2-1/4\" (57.1 mm) rolls: expander T-1268 with roll set TR-26-A; mandrel TM-66."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 12 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.032 in (26.2 mm); the tool enters from 1.013 in (25.7 mm) and expands up to 1.122 in (28.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-869 with roll set TR-27; 2-1/4\" (57.1 mm) rolls: expander T-870 with roll set TR-27-A; mandrel TM-16. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1269 with roll set TR-27; 2-1/4\" (57.1 mm) rolls: expander T-1270 with roll set TR-27-A; mandrel TM-66."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 13 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.060 in (26.9 mm); the tool enters from 1.041 in (26.4 mm) and expands up to 1.150 in (29.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-871 with roll set TR-28; 2-1/4\" (57.1 mm) rolls: expander T-872 with roll set TR-28-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1271 with roll set TR-28; 2-1/4\" (57.1 mm) rolls: expander T-1272 with roll set TR-28-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 14 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.084 in (27.5 mm); the tool enters from 1.060 in (26.9 mm) and expands up to 1.169 in (29.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-873 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-874 with roll set TR-29-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1273 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1274 with roll set TR-29-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 15 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.106 in (28.0 mm); the tool enters from 1.087 in (27.6 mm) and expands up to 1.196 in (30.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-875 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-876 with roll set TR-30-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1275 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1276 with roll set TR-30-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 16 (3 rollers) p8",
+   "page": 8,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.120 in (28.4 mm); the tool enters from 1.087 in (27.6 mm) and expands up to 1.196 in (30.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-875 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-876 with roll set TR-30-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1275 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1276 with roll set TR-30-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 17 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.134 in (28.8 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.224 in (31.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-880 with roll set TR-30-A; mandrel TM-18. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1279 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1280 with roll set TR-30-A; mandrel TM-68."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 18 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.152 in (29.2 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.224 in (31.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-880 with roll set TR-30-A; mandrel TM-18. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1279 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1280 with roll set TR-30-A; mandrel TM-68."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 8 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 8 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 8 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.045 in (26.5 mm); the tool enters from 1.026 in (26.0 mm) and expands up to 1.135 in (28.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-877 with roll set TR-31; 2-1/4\" (57.1 mm) rolls: expander T-878 with roll set TR-31-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1277 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1278 with roll set TR-31-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 9 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 9 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 9 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.079 in (27.4 mm); the tool enters from 1.060 in (26.9 mm) and expands up to 1.169 in (29.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-873 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-874 with roll set TR-29-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1273 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1274 with roll set TR-29-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 10 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.107 in (28.1 mm); the tool enters from 1.087 in (27.6 mm) and expands up to 1.196 in (30.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-875 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-876 with roll set TR-30-A; mandrel TM-17. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1275 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1276 with roll set TR-30-A; mandrel TM-67."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 11 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.135 in (28.8 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.224 in (31.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-880 with roll set TR-30-A; mandrel TM-18. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1279 with roll set TR-30; 2-1/4\" (57.1 mm) rolls: expander T-1280 with roll set TR-30-A; mandrel TM-68."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 12 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.157 in (29.3 mm); the tool enters from 1.133 in (28.7 mm) and expands up to 1.242 in (31.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-881 with roll set TR-32; 2-1/4\" (57.1 mm) rolls: expander T-882 with roll set TR-32-A; mandrel TM-18. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1281 with roll set TR-32; 2-1/4\" (57.1 mm) rolls: expander T-1282 with roll set TR-32-A; mandrel TM-68."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 13 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.185 in (30.1 mm); the tool enters from 1.160 in (29.4 mm) and expands up to 1.275 in (32.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-883 with roll set TR-33; 2-1/4\" (57.1 mm) rolls: expander T-884 with roll set TR-33-A; mandrel TM-19. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1283 with roll set TR-33; 2-1/4\" (57.1 mm) rolls: expander T-1284 with roll set TR-33-A; mandrel TM-69."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 14 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.209 in (30.7 mm); the tool enters from 1.179 in (29.9 mm) and expands up to 1.294 in (32.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-885 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-886 with roll set TR-34-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1285 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-1286 with roll set TR-34-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 15 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.231 in (31.2 mm); the tool enters from 1.206 in (30.6 mm) and expands up to 1.321 in (33.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-887 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-888 with roll set TR-35-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1287 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-1288 with roll set TR-35-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 16 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.245 in (31.6 mm); the tool enters from 1.206 in (30.6 mm) and expands up to 1.321 in (33.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-887 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-888 with roll set TR-35-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1287 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-1288 with roll set TR-35-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 8 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 8 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 8 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.170 in (29.7 mm); the tool enters from 1.145 in (29.0 mm) and expands up to 1.260 in (32.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-889 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-890 with roll set TR-34-A; mandrel TM-19. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1289 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-1290 with roll set TR-34-A; mandrel TM-69."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 9 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 9 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 9 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.204 in (30.5 mm); the tool enters from 1.177 in (29.9 mm) and expands up to 1.294 in (32.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-885 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-886 with roll set TR-34-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1285 with roll set TR-34; 2-1/4\" (57.1 mm) rolls: expander T-1286 with roll set TR-34-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 10 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 10 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 10 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.232 in (31.2 mm); the tool enters from 1.206 in (30.6 mm) and expands up to 1.321 in (33.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-887 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-888 with roll set TR-35-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1287 with roll set TR-35; 2-1/4\" (57.1 mm) rolls: expander T-1288 with roll set TR-35-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 11 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 11 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 11 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.260 in (32.0 mm); the tool enters from 1.235 in (31.3 mm) and expands up to 1.350 in (34.2 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-891 with roll set TR-36; 2-1/4\" (57.1 mm) rolls: expander T-892 with roll set TR-36-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1291 with roll set TR-36; 2-1/4\" (57.1 mm) rolls: expander T-1292 with roll set TR-36-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 12 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 12 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 12 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.282 in (32.5 mm); the tool enters from 1.257 in (31.9 mm) and expands up to 1.372 in (34.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-893 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-894 with roll set TR-37-A; mandrel TM-20. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1293 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-1294 with roll set TR-37-A; mandrel TM-70."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 13 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 13 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 13 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.310 in (33.2 mm); the tool enters from 1.285 in (32.6 mm) and expands up to 1.400 in (35.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-895 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-896 with roll set TR-37-A; mandrel TM-21. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1295 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-1296 with roll set TR-37-A; mandrel TM-71."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 14 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 14 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 14 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.334 in (33.8 mm); the tool enters from 1.285 in (32.6 mm) and expands up to 1.400 in (35.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-895 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-896 with roll set TR-37-A; mandrel TM-21. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1295 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-1296 with roll set TR-37-A; mandrel TM-71."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 15 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 15 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 15 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.356 in (34.4 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.446 in (36.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-897 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-898 with roll set TR-38-A; mandrel TM-21. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1297 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-1298 with roll set TR-37-A; mandrel TM-71."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 16 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 16 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 16 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.370 in (34.8 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.446 in (36.7 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-897 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-898 with roll set TR-38-A; mandrel TM-21. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1297 with roll set TR-37; 2-1/4\" (57.1 mm) rolls: expander T-1298 with roll set TR-37-A; mandrel TM-71."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 17 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 17 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 17 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.384 in (35.1 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.472 in (37.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-900 with roll set TR-38-A; mandrel TM-22. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-1300 with roll set TR-38-A; mandrel TM-72."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 18 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 18 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 18 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.402 in (35.6 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.472 in (37.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-900 with roll set TR-38-A; mandrel TM-22. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-1300 with roll set TR-38-A; mandrel TM-72."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 19 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 19 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 19 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.416 in (35.9 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.472 in (37.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-900 with roll set TR-38-A; mandrel TM-22. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-1300 with roll set TR-38-A; mandrel TM-72."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 20 (3 rollers) p9",
+   "page": 9,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 20 (T-800 and T-1200, 3 rollers)",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 20 (T-800 and T-1200 series, 3 rollers). Tube inside diameter 1.430 in (36.3 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.472 in (37.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-900 with roll set TR-38-A; mandrel TM-22. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299 with roll set TR-38; 2-1/4\" (57.1 mm) rolls: expander T-1300 with roll set TR-38-A; mandrel TM-72."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 17 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 17 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 17 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.509 in (12.9 mm); the tool enters from 0.499 in (12.7 mm) and expands up to 0.564 in (14.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-815-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-816-5 with roll set TR-4A; mandrel TM-816. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 18 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.527 in (13.4 mm); the tool enters from 0.517 in (13.1 mm) and expands up to 0.576 in (14.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-817-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-818-5 with roll set TR-4A; mandrel TM-9. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 19 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 19 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 19 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.541 in (13.7 mm); the tool enters from 0.522 in (13.3 mm) and expands up to 0.582 in (14.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-820-5 with roll set TR-4A; mandrel TM-820. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 20 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.555 in (14.1 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-820S-5 with roll set TR-4A; mandrel TM-820S. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 21 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 21 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 21 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.561 in (14.2 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-820S-5 with roll set TR-4A; mandrel TM-820S. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 5/8\" BWG 22 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 5/8\" tube, BWG 22 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 5/8\" tube, gauge BWG 22 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.569 in (14.5 mm); the tool enters from 0.536 in (13.6 mm) and expands up to 0.596 in (15.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-819S-5 with roll set TR-4; 2-1/4\" (57.1 mm) rolls: expander T-820S-5 with roll set TR-4A; mandrel TM-820S. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 13 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 13 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 13 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.56 in (14.2 mm); the tool enters from 0.55 in (14.0 mm) and expands up to 0.615 in (15.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-821-5 with roll set TR-5; 2-1/4\" (57.1 mm) rolls: expander T-822-5 with roll set TR-5A; mandrel TM-822. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 14 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 14 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 14 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.584 in (14.8 mm); the tool enters from 0.574 in (14.6 mm) and expands up to 0.629 in (16.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-823-5 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-824-5 with roll set TR-6A; mandrel TM-824. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1223-5 with roll set TR-6; 2-1/4\" (57.1 mm) rolls: expander T-1224-5 with roll set TR-6-A; mandrel TM-1224."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 15 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 15 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 15 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.606 in (15.4 mm); the tool enters from 0.59 in (15.0 mm) and expands up to 0.661 in (16.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-825-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-826-5 with roll set TR-7A; mandrel TM-826. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 16 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 16 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 16 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.620 in (15.7 mm); the tool enters from 0.605 in (15.4 mm) and expands up to 0.68 in (17.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-827-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-828-5 with roll set TR-7A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1227-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1228-5 with roll set TR-7-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 17-18 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 17 or 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 17 or 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.634 in (16.1 mm); the tool enters from 0.619 in (15.7 mm) and expands up to 0.699 in (17.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-829-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T-830-5 with roll set TR-7A; mandrel TM-830. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1229-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1230-5 with roll set TR-7-A; mandrel TM-1230."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 19 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 19 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 19 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.666 in (16.9 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.729 in (18.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831-5 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-832-5 with roll set TR-9A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T1231-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1232-5 with roll set TR-7-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 20 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.680 in (17.3 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.729 in (18.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831-5 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-832-5 with roll set TR-9A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T1231-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1232-5 with roll set TR-7-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 21 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 21 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 21 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.686 in (17.4 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.729 in (18.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831-5 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-832-5 with roll set TR-9A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T1231-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1232-5 with roll set TR-7-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 3/4\" BWG 22 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 3/4\" tube, BWG 22 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 3/4\" tube, gauge BWG 22 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.694 in (17.6 mm); the tool enters from 0.642 in (16.3 mm) and expands up to 0.729 in (18.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-831-5 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-832-5 with roll set TR-9A; mandrel TM-13. T-1200 series: 1-1/2\" (38 mm) rolls: expander T1231-5 with roll set TR-7; 2-1/4\" (57.1 mm) rolls: expander T1232-5 with roll set TR-7-A; mandrel TM-63."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 13 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 13 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.685 in (17.4 mm); the tool enters from 0.670 in (17.0 mm) and expands up to 0.747 in (19.0 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-833-5 with roll set TR-9; 2-1/4\" (57.1 mm) rolls: expander T-834-5 with roll set TR-9A; mandrel TM-14. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 14 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 14 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.709 in (18.0 mm); the tool enters from 0.685 in (17.4 mm) and expands up to 0.750 in (19.1 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-835-5 with roll set TR-10; 2-1/4\" (57.1 mm) rolls: expander T-836-5 with roll set TR-10A; mandrel TM-15. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 16 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 16 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 16 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.745 in (18.9 mm); the tool enters from 0.726 in (18.4 mm) and expands up to 0.800 in (20.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-839-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-840-5 with roll set TR-11A; mandrel TM-840. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 17-18 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 17 or 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 17 or 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.759 in (19.3 mm); the tool enters from 0.740 in (18.8 mm) and expands up to 0.824 in (20.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-843-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-844-5 with roll set TR-11A; mandrel TM-17. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 19 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 19 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 19 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.791 in (20.1 mm); the tool enters from 0.763 in (19.4 mm) and expands up to 0.851 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-846-5 with roll set TR-11A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 20 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.805 in (20.4 mm); the tool enters from 0.763 in (19.4 mm) and expands up to 0.851 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-846-5 with roll set TR-11A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 21 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 21 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 21 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.811 in (20.6 mm); the tool enters from 0.763 in (19.4 mm) and expands up to 0.851 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-846-5 with roll set TR-11A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 7/8\" BWG 22 (5 rollers (thin wall tubes)) p10",
+   "page": 10,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 7/8\" tube, BWG 22 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 7/8\" tube, gauge BWG 22 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.819 in (20.8 mm); the tool enters from 0.763 in (19.4 mm) and expands up to 0.851 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-846-5 with roll set TR-11A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 12 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 12 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 12 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.782 in (19.9 mm); the tool enters from 0.763 in (19.4 mm) and expands up to 0.852 in (21.6 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-845-5 with roll set TR-11; 2-1/4\" (57.1 mm) rolls: expander T-846-5 with roll set TR-11A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 13 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 13 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 13 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.810 in (20.6 mm); the tool enters from 0.791 in (20.1 mm) and expands up to 0.880 in (22.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-847-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-848-5 with roll set TR-13A; mandrel TM-18. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 14 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 14 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 14 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.834 in (21.2 mm); the tool enters from 0.810 in (20.6 mm) and expands up to 0.879 in (22.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-849-5 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-850-5 with roll set TR-12A; mandrel TM-850. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1249-5 with roll set TR-12; 2-1/4\" (57.1 mm) rolls: expander T-1250-5 with roll set TR-12A; mandrel TM-1250."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 15-16 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 15 or 16 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 15 or 16 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.856 in (21.7 mm); the tool enters from 0.837 in (21.3 mm) and expands up to 0.936 in (23.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-851-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-852-5 with roll set TR-13A; mandrel TM-852. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1251-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1252-5 with roll set TR-13A; mandrel TM-1252."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 17 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 17 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 17 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.884 in (22.5 mm); the tool enters from 0.865 in (22.0 mm) and expands up to 0.965 in (24.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-856-5 with roll set TR-13A; mandrel TM-856. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1256-5 with roll set TR-13A; mandrel TM-1256."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 18 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.902 in (22.9 mm); the tool enters from 0.865 in (22.0 mm) and expands up to 0.965 in (24.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-856-5 with roll set TR-13A; mandrel TM-856. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1256-5 with roll set TR-13A; mandrel TM-1256."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 19 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 19 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 19 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.916 in (23.3 mm); the tool enters from 0.865 in (22.0 mm) and expands up to 0.965 in (24.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-856-5 with roll set TR-13A; mandrel TM-856. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1256-5 with roll set TR-13A; mandrel TM-1256."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1\" BWG 20 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1\" tube, BWG 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1\" tube, gauge BWG 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.930 in (23.6 mm); the tool enters from 0.865 in (22.0 mm) and expands up to 0.965 in (24.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-855-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-856-5 with roll set TR-13A; mandrel TM-856. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1255-5 with roll set TR-13; 2-1/4\" (57.1 mm) rolls: expander T-1256-5 with roll set TR-13A; mandrel TM-1256."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 12 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 12 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.907 in (23.0 mm); the tool enters from 0.883 in (22.4 mm) and expands up to 0.997 in (25.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-857-5 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-858-5 with roll set TR-15A; mandrel TM-21. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1257-5 with roll set TR-15; 2-1/4\" (57.1 mm) rolls: expander T-1258-5 with roll set TR-15A; mandrel TM-71."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 13 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 13 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 13 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.935 in (23.7 mm); the tool enters from 0.916 in (23.3 mm) and expands up to 1.000 in (25.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-859-5 with roll set TR-16; 2-1/4\" (57.1 mm) rolls: expander T-860-5 with roll set TR-16A; mandrel TM-860. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/8\" BWG 14 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/8\" tube, BWG 14 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [
+    "0.959 in is printed as 24.1 mm"
+   ],
+   "variants": [],
+   "text": "Tube expander for a 1-1/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 0.959 in (24.1 mm); the tool enters from 0.935 in (23.7 mm) and expands up to 1.043 in (26.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-861-5 with roll set TR-17; 2-1/4\" (57.1 mm) rolls: expander T-862-5 with roll set TR-17A; mandrel TM-862. T-1200 series: no model listed. Note: in the catalogue 0.959 in is printed as 24.1 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 15 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 15 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 15 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.106 in (28.1 mm); the tool enters from 1.087 in (27.6 mm) and expands up to 1.196 in (30.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-875-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-876-5 with roll set TR-21A; mandrel TM-876. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 16 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 16 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 16 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.106 in (28.1 mm); the tool enters from 1.087 in (27.6 mm) and expands up to 1.196 in (30.4 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-875-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-876-5 with roll set TR-21A; mandrel TM-876. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 17 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 17 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 17 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.134 in (28.8 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.231 in (31.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-880-5 with roll set TR-21A; mandrel TM-880. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 18 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.152 in (29.3 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.231 in (31.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-880-5 with roll set TR-21A; mandrel TM-880. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 20 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [
+    "1.18 in is printed as 29.6 mm"
+   ],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.18 in (29.6 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.231 in (31.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-880-5 with roll set TR-21A; mandrel TM-880. T-1200 series: no model listed. Note: in the catalogue 1.18 in is printed as 29.6 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 21 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 21 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 21 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.186 in (30.1 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.231 in (31.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-880-5 with roll set TR-21A; mandrel TM-880. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/4\" BWG 22 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/4\" tube, BWG 22 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/4\" tube, gauge BWG 22 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.194 in (30.3 mm); the tool enters from 1.115 in (28.3 mm) and expands up to 1.231 in (31.3 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-879-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-880-5 with roll set TR-21A; mandrel TM-880. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 12 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 12 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 12 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.154 in (29.3 mm); the tool enters from 1.133 in (28.8 mm) and expands up to 1.242 in (31.5 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-881-5 with roll set TR-21; 2-1/4\" (57.1 mm) rolls: expander T-882-5 with roll set TR-21A; mandrel TM-882. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-3/8\" BWG 14 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-3/8\" tube, BWG 14 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-3/8\" tube, gauge BWG 14 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.209 in (30.7 mm); the tool enters from 1.179 in (29.9 mm) and expands up to 1.296 in (32.9 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-885-5 with roll set TR-23; 2-1/4\" (57.1 mm) rolls: expander T-886-5 with roll set TR-23A; mandrel TM-882. T-1200 series: no model listed."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 17 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 17 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 17 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.384 in (35.2 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.489 in (37.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-900-5 with roll set TR-29A; mandrel TM-900. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1300-5 with roll set TR-29A; mandrel TM-1299."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 18 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 18 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 18 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.384 in (35.2 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.489 in (37.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-900-5 with roll set TR-29A; mandrel TM-900. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1300-5 with roll set TR-29A; mandrel TM-1299."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 19-20 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 19 or 20 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 19 or 20 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.416 in (36.0 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.489 in (37.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-900-5 with roll set TR-29A; mandrel TM-900. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1300-5 with roll set TR-29A; mandrel TM-1299."
+  },
+  {
+   "series": "T-800/1200",
+   "model": "tube 1-1/2\" BWG 21-22 (5 rollers (thin wall tubes)) p11",
+   "page": 11,
+   "kind": "tube expander lookup",
+   "heading": "Expander for a 1-1/2\" tube, BWG 21 or 22 (T-800 and T-1200, 5 rollers (thin wall tubes))",
+   "notes": [],
+   "variants": [],
+   "text": "Tube expander for a 1-1/2\" tube, gauge BWG 21 or 22 (T-800 and T-1200 series, 5 rollers (thin wall tubes)). Tube inside diameter 1.436 in (36.5 mm); the tool enters from 1.331 in (33.8 mm) and expands up to 1.489 in (37.8 mm). T-800 series: 1-1/2\" (38 mm) rolls: expander T-899-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-900-5 with roll set TR-29A; mandrel TM-900. T-1200 series: 1-1/2\" (38 mm) rolls: expander T-1299-5 with roll set TR-29; 2-1/4\" (57.1 mm) rolls: expander T-1300-5 with roll set TR-29A; mandrel TM-1299."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 8 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 8",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 8. Tube inside diameter 1.420 in (36.1 mm); the tool enters from 1.368 in (34.7 mm) and expands up to 1.550 in (39.3 mm). Expander model T8012-1.3/4-8, roll set TR-33-A."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 10 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 10. Tube inside diameter 1.482 in (37.6 mm); the tool enters from 1.420 in (36.0 mm) and expands up to 1.607 in (40.8 mm). Expander model T8012-1.3/4-8, roll set TR-37-A."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 11 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 11. Tube inside diameter 1.510 in (38.3 mm); the tool enters from 1.454 in (36.9 mm) and expands up to 1.635 in (41.5 mm). Expander model T8012-1.3/4-11, roll set TR-42, mandrel TM-90."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 12 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 12. Tube inside diameter 1.532 in (38.9 mm); the tool enters from 1.482 in (37.6 mm) and expands up to 1.657 in (42.0 mm). Expander model T8012-1.3/4-12, roll set TR-44."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 13 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 13. Tube inside diameter 1.560 in (39.6 mm); the tool enters from 1.510 in (38.3 mm) and expands up to 1.685 in (42.7 mm). Expander model T8012-1.3/4-13, roll set TR-46."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 1-3/4\" BWG 14 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 1-3/4\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 1-3/4\" tube, gauge BWG 14. Tube inside diameter 1.584 in (40.2 mm); the tool enters from 1.532 in (38.9 mm) and expands up to 1.709 in (43.4 mm). Expander model T8012-1.3/4-14, roll set TR-48."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 8 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 8",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 8. Tube inside diameter 1.670 in (42.4 mm); the tool enters from 1.595 in (40.5 mm) and expands up to 1.795 in (45.6 mm). Expander model T8012-2-8, roll set TR-48."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 10 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 10. Tube inside diameter 1.732 in (43.9 mm); the tool enters from 1.640 in (41.6 mm) and expands up to 1.857 in (47.1 mm). Expander model T8012-2-10, roll set TR-50."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 11 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 11. Tube inside diameter 1.760 in (44.7 mm); the tool enters from 1.670 in (42.4 mm) and expands up to 1.885 in (47.8 mm). Expander model T8012-2-11, roll set TR-52."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 12 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 12",
+   "notes": [
+    "1.970 in is printed as 48.4 mm"
+   ],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 12. Tube inside diameter 1.782 in (45.2 mm); the tool enters from 1.704 in (43.4 mm) and expands up to 1.970 in (48.4 mm). Expander model T8012-2-12, roll set TR-54. Note: in the catalogue 1.970 in is printed as 48.4 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 13 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 13. Tube inside diameter 1.810 in (45.9 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 14 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 14. Tube inside diameter 1.834 in (46.5 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 15 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 15. Tube inside diameter 1.856 in (47.1 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 16 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 16. Tube inside diameter 1.870 in (47.4 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 17 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 17",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 17. Tube inside diameter 1.884 in (47.9 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2\" BWG 18 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2\" tube, gauge BWG 18. Tube inside diameter 1.902 in (48.3 mm); the tool enters from 1.732 in (43.9 mm) and expands up to 1.956 in (49.6 mm). Expander model T8012-2-13-18, roll set TR-56, mandrel TM-91."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 10 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 10. Tube inside diameter 1.982 in (50.3 mm); the tool enters from 1.890 in (48.0 mm) and expands up to 2.107 in (53.5 mm). Expander model T8012-2.1/4-10, roll set TR-56."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 11 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 11. Tube inside diameter 2.010 in (51.0 mm); the tool enters from 1.920 in (48.7 mm) and expands up to 2.137 in (54.2 mm). Expander model T8012-2.1/4-11, roll set TR-58."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 12 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 12. Tube inside diameter 2.032 in (51.6 mm); the tool enters from 1.954 in (49.6 mm) and expands up to 2.157 in (54.7 mm). Expander model T8012-2.1/4-12, roll set TR-60."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 13 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 13. Tube inside diameter 2.060 in (52.3 mm); the tool enters from 1.982 in (50.3 mm) and expands up to 2.185 in (55.4 mm). Expander model T8012-2.1/4-13-16, roll set TR-62, mandrel TM-92."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 14 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 14. Tube inside diameter 2.084 in (52.9 mm); the tool enters from 1.982 in (50.3 mm) and expands up to 2.185 in (55.4 mm). Expander model T8012-2.1/4-13-16, roll set TR-62, mandrel TM-92."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 15 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 15. Tube inside diameter 2.106 in (53.4 mm); the tool enters from 1.982 in (50.3 mm) and expands up to 2.185 in (55.4 mm). Expander model T8012-2.1/4-13-16, roll set TR-62, mandrel TM-92."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/4\" BWG 16 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/4\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/4\" tube, gauge BWG 16. Tube inside diameter 2.120 in (53.8 mm); the tool enters from 1.982 in (50.3 mm) and expands up to 2.185 in (55.4 mm). Expander model T8012-2.1/4-13-16, roll set TR-62, mandrel TM-92."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 10 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 10. Tube inside diameter 2.232 in (56.6 mm); the tool enters from 2.140 in (54.3 mm) and expands up to 2.407 in (61.1 mm). Expander model T8012-2.1/2-10-12, roll set TR-64, mandrel TM-93."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 11 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 11. Tube inside diameter 2.260 in (57.4 mm); the tool enters from 2.140 in (54.3 mm) and expands up to 2.407 in (61.1 mm). Expander model T8012-2.1/2-10-12, roll set TR-64, mandrel TM-93."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 12 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 12. Tube inside diameter 2.282 in (57.9 mm); the tool enters from 2.140 in (54.3 mm) and expands up to 2.407 in (61.1 mm). Expander model T8012-2.1/2-10-12, roll set TR-64, mandrel TM-93."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 13 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 13. Tube inside diameter 2.310 in (58.6 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 14 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 14. Tube inside diameter 2.334 in (59.2 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 15 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 15. Tube inside diameter 2.356 in (59.8 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 16 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 16. Tube inside diameter 2.370 in (60.1 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 17 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 17",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 17. Tube inside diameter 2.384 in (60.6 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-1/2\" BWG 18 p12",
+   "page": 12,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-1/2\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-1/2\" tube, gauge BWG 18. Tube inside diameter 2.402 in (61.0 mm); the tool enters from 2.232 in (56.6 mm) and expands up to 2.450 in (62.2 mm). Expander model T8012-2.1/2-13-18, roll set TR-64, mandrel TM-94."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 10 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 10. Tube inside diameter 2.482 in (63.0 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 11 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 11. Tube inside diameter 2.510 in (63.7 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 12 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 12. Tube inside diameter 2.532 in (64.3 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 13 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 13. Tube inside diameter 2.560 in (65.0 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 14 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 14. Tube inside diameter 2.584 in (65.6 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 15 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 15. Tube inside diameter 2.606 in (66.1 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 2-3/4\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 2-3/4\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 2-3/4\" tube, gauge BWG 16. Tube inside diameter 2.620 in (66.6 mm); the tool enters from 2.390 in (60.7 mm) and expands up to 2.702 in (68.6 mm). Expander model T8012-2.3/4-10-16, roll set TR-66, mandrel TM-95."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 8 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 8",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 8. Tube inside diameter 2.670 in (67.8 mm); the tool enters from 2.560 in (65.0 mm) and expands up to 2.829 in (71.8 mm). Expander model T8012-3-8-9, roll set TR-67, mandrel TM-96."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 9 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 9",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 9. Tube inside diameter 2.701 in (68.6 mm); the tool enters from 2.560 in (65.0 mm) and expands up to 2.829 in (71.8 mm). Expander model T8012-3-8-9, roll set TR-67, mandrel TM-96."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 10 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 10. Tube inside diameter 2.732 in (69.3 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 11 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 11. Tube inside diameter 2.760 in (70.1 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 12 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 12. Tube inside diameter 2.782 in (70.6 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 13 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 13. Tube inside diameter 2.810 in (71.3 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 14 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 14. Tube inside diameter 2.834 in (71.9 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 15 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 15. Tube inside diameter 2.856 in (72.5 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 16. Tube inside diameter 2.870 in (72.8 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 17 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 17",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 17. Tube inside diameter 2.884 in (73.3 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3\" BWG 18 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3\" tube, gauge BWG 18. Tube inside diameter 2.902 in (73.7 mm); the tool enters from 2.640 in (67.0 mm) and expands up to 2.952 in (74.9 mm). Expander model T8012-3-10-18, roll set TR-67, mandrel TM-97."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 13 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 13. Tube inside diameter 3.311 in (84.1 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 14 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 14. Tube inside diameter 3.334 in (84.7 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 15 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 15. Tube inside diameter 3.354 in (85.2 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 16. Tube inside diameter 3.370 in (85.6 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 17 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 17",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 17. Tube inside diameter 3.385 in (86.0 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 3-1/2\" BWG 18 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 3-1/2\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 3-1/2\" tube, gauge BWG 18. Tube inside diameter 3.401 in (86.4 mm); the tool enters from 3.190 in (81.0 mm) and expands up to 3.464 in (88.0 mm). Expander model T8012-3.1/2-13-18, roll set TR-70, mandrel TM-98."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 3 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 3",
+   "notes": [
+    "expander T8012-3.1/2-3-4 is listed on a row whose figures fit a 4\" tube"
+   ],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 3. Tube inside diameter 3.480 in (88.4 mm); the tool enters from 3.425 in (87.0 mm) and expands up to 3.780 in (96.0 mm). Expander model T8012-3.1/2-3-4, roll set TR-71. Note: in the catalogue expander T8012-3.1/2-3-4 is listed on a row whose figures fit a 4\" tube. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 4 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 4",
+   "notes": [
+    "expander T8012-3.1/2-3-4 is listed on a row whose figures fit a 4\" tube"
+   ],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 4. Tube inside diameter 3.527 in (89.6 mm); the tool enters from 3.425 in (87.0 mm) and expands up to 3.780 in (96.0 mm). Expander model T8012-3.1/2-3-4, roll set TR-71. Note: in the catalogue expander T8012-3.1/2-3-4 is listed on a row whose figures fit a 4\" tube. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 8 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 8",
+   "notes": [
+    "expander T8012-3.1/2-8-9 is listed on a row whose figures fit a 4\" tube"
+   ],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 8. Tube inside diameter 3.670 in (93.2 mm); the tool enters from 3.582 in (91.0 mm) and expands up to 3.940 in (100.0 mm). Expander model T8012-3.1/2-8-9, roll set TR-71. Note: in the catalogue expander T8012-3.1/2-8-9 is listed on a row whose figures fit a 4\" tube. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 9 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 9",
+   "notes": [
+    "expander T8012-3.1/2-8-9 is listed on a row whose figures fit a 4\" tube"
+   ],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 9. Tube inside diameter 3.704 in (94.1 mm); the tool enters from 3.582 in (91.0 mm) and expands up to 3.940 in (100.0 mm). Expander model T8012-3.1/2-8-9, roll set TR-71. Note: in the catalogue expander T8012-3.1/2-8-9 is listed on a row whose figures fit a 4\" tube. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 10 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 10. Tube inside diameter 3.732 in (94.8 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 11 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 11. Tube inside diameter 3.760 in (95.5 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 12 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 12. Tube inside diameter 3.783 in (96.1 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 13 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 13",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 13. Tube inside diameter 3.811 in (96.8 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 14 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 14. Tube inside diameter 3.834 in (97.4 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4\" tube, gauge BWG 16. Tube inside diameter 3.870 in (98.3 mm); the tool enters from 3.661 in (93.0 mm) and expands up to 3.960 in (100.6 mm). Expander model T8012-4-10-16, roll set TR-72, mandrel TM-99."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 3 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 3",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 3. Tube inside diameter 3.980 in (101.1 mm); the tool enters from 3.940 in (100.0 mm) and expands up to 4.291 in (109.0 mm). Expander model T8012-4.1/2-3-4, roll set TR-73."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 4 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 4",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 4. Tube inside diameter 4.030 in (102.3 mm); the tool enters from 3.940 in (100.0 mm) and expands up to 4.291 in (109.0 mm). Expander model T8012-4.1/2-3-4, roll set TR-73."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 8 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 8",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 8. Tube inside diameter 4.170 in (105.9 mm); the tool enters from 4.020 in (102.0 mm) and expands up to 4.370 in (111.0 mm). Expander model T8012-4.1/2-8-9, roll set TR-74, mandrel TM-100."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 9 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 9",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 9. Tube inside diameter 4.204 in (106.8 mm); the tool enters from 4.020 in (102.0 mm) and expands up to 4.370 in (111.0 mm). Expander model T8012-4.1/2-8-9, roll set TR-74, mandrel TM-100."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 10 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 10. Tube inside diameter 4.232 in (107.5 mm); the tool enters from 4.100 in (104.0 mm) and expands up to 4.450 in (113.0 mm). Expander model T8012-4.1/2-10-16, roll set TR-74."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 12 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 12. Tube inside diameter 4.283 in (108.8 mm); the tool enters from 4.100 in (104.0 mm) and expands up to 4.450 in (113.0 mm). Expander model T8012-4.1/2-10-16, roll set TR-74."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 4-1/2\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 4-1/2\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 4-1/2\" tube, gauge BWG 16. Tube inside diameter 4.370 in (111.0 mm); the tool enters from 4.100 in (104.0 mm) and expands up to 4.450 in (113.0 mm). Expander model T8012-4.1/2-10-16, roll set TR-74."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 3 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 3",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 3. Tube inside diameter 4.480 in (113.8 mm); the tool enters from 4.410 in (112.0 mm) and expands up to 4.763 in (121.0 mm). Expander model T8012-5-3-4, roll set TR-76."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 4 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 4",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 4. Tube inside diameter 4.527 in (115.0 mm); the tool enters from 4.410 in (112.0 mm) and expands up to 4.763 in (121.0 mm). Expander model T8012-5-3-4, roll set TR-76."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 8 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 8",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 8. Tube inside diameter 4.670 in (118.6 mm); the tool enters from 4.566 in (116.0 mm) and expands up to 4.921 in (125.0 mm). Expander model T8012-5-8-9, roll set TR-77."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 9 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 9",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 9. Tube inside diameter 4.704 in (119.5 mm); the tool enters from 4.566 in (116.0 mm) and expands up to 4.921 in (125.0 mm). Expander model T8012-5-8-9, roll set TR-77."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 10 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 10",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 10. Tube inside diameter 4.732 in (120.2 mm); the tool enters from 4.606 in (117.0 mm) and expands up to 4.960 in (126.0 mm). Expander model T8012-5-10-16, roll set TR-78, mandrel TM-101."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 11 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 11",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 11. Tube inside diameter 4.763 in (121.0 mm); the tool enters from 4.606 in (117.0 mm) and expands up to 4.960 in (126.0 mm). Expander model T8012-5-10-16, roll set TR-78, mandrel TM-101."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 12 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 12. Tube inside diameter 4.783 in (121.5 mm); the tool enters from 4.606 in (117.0 mm) and expands up to 4.960 in (126.0 mm). Expander model T8012-5-10-16, roll set TR-78, mandrel TM-101."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 14 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 14. Tube inside diameter 4.834 in (122.8 mm); the tool enters from 4.606 in (117.0 mm) and expands up to 4.960 in (126.0 mm). Expander model T8012-5-10-16, roll set TR-78, mandrel TM-101."
+  },
+  {
+   "series": "T-8012",
+   "model": "T-8012 tube 5\" BWG 16 p13",
+   "page": 13,
+   "kind": "tube expander lookup",
+   "heading": "T-8012 expander for a 5\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "T-8012 tube expander for a 5\" tube, gauge BWG 16. Tube inside diameter 4.870 in (123.7 mm); the tool enters from 4.606 in (117.0 mm) and expands up to 4.960 in (126.0 mm). Expander model T8012-5-10-16, roll set TR-78, mandrel TM-101."
+  }
+ ],
+ "summaries": [],
+ "cut_pages": [],
+ "filter_pages": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ]
+}
