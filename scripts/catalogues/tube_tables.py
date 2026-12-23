@@ -672,6 +672,35 @@ def guide_records(reader, problems):
     else: problems.append(f"p48 flaring tools: {len(tft)} rows for {len(lab2)} sizes, left out")
     return recs
 
+def mandrel_records(reader, problems):
+    """Pages 57 and 58, left table: tube gauge to mandrel. A row reads 'BWG  mm low - high  inch low - high  mandrel number'. The tube size printed beside
+    the table is not tied to a row, so it is given only where the figures settle it: tube size less twice the wall of the thickest gauge must equal the
+    mandrel's smaller diameter."""
+    recs = []
+    sizes = ["1/4", "3/8", "1/2", "5/8", "3/4", "7/8", "1", "1-1/8", "1-1/4", "1-3/8", "1-1/2", "1-3/4", "2", "2-1/4", "2-1/2", "3"]
+    pat = re.compile(r"^(?:\S+\u201d(?:Gas)?\s+)?(\d+)(?:\s*[-.]\s*(\d+))?\s+([\d.]+)\s*-?\s*([\d.]+)\s+(\d\.\d+)\s*-\s*(\d\.\d+)\s+(\d+(?:[A-Z]|/\d+)?)(?:\s|$)")
+    for page in (57, 58):
+        for y, pieces in rows(reader, page):
+            first = next((tx.strip() for x, tx in sorted(pieces) if 85 <= x < 100), "")
+            m = pat.match(first)
+            if not m: continue
+            g1, g2, mm1, mm2, in1, in2, code = m.groups(); bwg = g1 if not g2 else f"{g1}-{g2}"
+            notes = []
+            if abs(float(mm1) / 25.4 - float(in1)) > 0.012 or abs(float(mm2) / 25.4 - float(in2)) > 0.012: notes.append(f"the inch figures {in1} - {in2} do not match {mm1} - {mm2} mm")
+            if not (0.5 < float(mm2) - float(mm1) < 1.5): notes.append("the diameter range is not about 1 mm wide")
+            cands = []
+            if int(g1) in BWG_IN:
+                for sz in sizes:
+                    e = abs(od_value(sz) - 2 * BWG_IN[int(g1)] - float(mm1) / 25.4)
+                    if e <= 0.02: cands.append(sz)
+            tube = f"for a {cands[0]}\" tube, " if len(cands) == 1 else ""
+            for n_ in notes: problems.append(f"p{page} mandrel {code}: {n_}")
+            if len(cands) != 1: problems.append(f"p{page} mandrel {code} BWG {bwg}: tube size {'ambiguous (' + ', '.join(cands) + ')' if cands else 'not settled'}, left out of the text")
+            text = f"Mandrel {code} (TPM series) {tube}tube gauge BWG {bwg}, mandrel diameter {mm1} - {mm2} mm ({in1} - {in2} in)."
+            if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+            recs.append({"series": "TPM", "model": f"TPM {code} BWG {bwg}", "page": page, "kind": "tube tool lookup", "heading": f"TPM mandrel {code}" + (f" for a {cands[0]}\" tube" if len(cands) == 1 else ""), "notes": notes, "variants": [], "text": text})
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -702,6 +731,7 @@ if __name__ == "__main__":
     models += tool_records(reader, problems)
     models += seal_pump_records(reader, problems)
     models += guide_records(reader, problems)
+    models += mandrel_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 51, 59, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 51, 57, 58, 59, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

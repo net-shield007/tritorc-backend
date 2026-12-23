@@ -7948,6 +7948,794 @@
    "notes": [],
    "variants": [],
    "text": "TFT - 17 flaring tool for a 1-1/2\" (38.10 mm) tube, tube gauge BWG 15-22."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 7 BWG 17-19",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 7 for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 7 (TPM series) for a 3/8\" tube, tube gauge BWG 17-19, mandrel diameter 6.5 - 7.5 mm (0.260 - 0.295 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 8 BWG 20-24",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 8 for a 3/8\" tube",
+   "notes": [
+    "the inch figures 0.295 - 0.0335 do not match 7.5 - 8.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 8 (TPM series) for a 3/8\" tube, tube gauge BWG 20-24, mandrel diameter 7.5 - 8.5 mm (0.295 - 0.0335 in). Note: in the catalogue the inch figures 0.295 - 0.0335 do not match 7.5 - 8.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 9 BWG 14-16",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 9 for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 9 (TPM series) for a 1/2\" tube, tube gauge BWG 14-16, mandrel diameter 8.5 - 9.5 mm (0.335 - 0.375 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 10 BWG 17-18",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 10 for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 10 (TPM series) for a 1/2\" tube, tube gauge BWG 17-18, mandrel diameter 9.5 - 10.5 mm (0.375 - 0.415 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 11 BWG 19-21",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 11 for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 11 (TPM series) for a 1/2\" tube, tube gauge BWG 19-21, mandrel diameter 10.5 - 11.5 mm (0.415 - 0.455 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 12 BWG 24",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 12 for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 12 (TPM series) for a 1/2\" tube, tube gauge BWG 24, mandrel diameter 11.5 - 12.5 mm (0.455 - 0.495 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 13A BWG 16-17",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 13A for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 13A (TPM series) for a 5/8\" tube, tube gauge BWG 16-17, mandrel diameter 12.5 - 13.5 mm (0.495 - 0.535 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 14A BWG 19-21",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 14A for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 14A (TPM series) for a 5/8\" tube, tube gauge BWG 19-21, mandrel diameter 13.5 - 14.5 mm (0.535 - 0.570 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 15A BWG 23-24",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 15A for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 15A (TPM series) for a 5/8\" tube, tube gauge BWG 23-24, mandrel diameter 14.5 - 15.5 mm (0.570 - 0.610 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 13 BWG 11",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 13 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 13 (TPM series) for a 3/4\" tube, tube gauge BWG 11, mandrel diameter 12.5 - 13.5 mm (0.495 - 0.535 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 14 BWG 12-13",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 14 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 14 (TPM series) for a 3/4\" tube, tube gauge BWG 12-13, mandrel diameter 13.5 - 14.5 mm (0.535 - 0.570 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 15 BWG 14-15",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 15 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 15 (TPM series) for a 3/4\" tube, tube gauge BWG 14-15, mandrel diameter 14.5 - 15.5 mm (0.570 - 0.610 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 16 BWG 16-17",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 16 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 16 (TPM series) for a 3/4\" tube, tube gauge BWG 16-17, mandrel diameter 15.5 - 16.5 mm (0.610 - 0.650 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 17 BWG 18-20",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 17 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 17 (TPM series) for a 3/4\" tube, tube gauge BWG 18-20, mandrel diameter 16.5 - 17.5 mm (0.650 - 0.690 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 18 BWG 21-24",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 18 for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 18 (TPM series) for a 3/4\" tube, tube gauge BWG 21-24, mandrel diameter 17.5 - 18.5 mm (0.690 - 0.730 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 18S BWG 14",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 18S",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 18S (TPM series) tube gauge BWG 14, mandrel diameter 17.5 - 18.5 mm (0.690 - 0.730 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 19S BWG 16-17",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 19S for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 19S (TPM series) for a 7/8\" tube, tube gauge BWG 16-17, mandrel diameter 18.5 - 19.5 mm (0.730 - 0.770 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 20S BWG 18-19",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 20S for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 20S (TPM series) for a 7/8\" tube, tube gauge BWG 18-19, mandrel diameter 19.5 - 20.5 mm (0.770 - 0.810 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 19 BWG 10-11",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 19 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 19 (TPM series) for a 1\" tube, tube gauge BWG 10-11, mandrel diameter 18.5 - 19.5 mm (0.730 - 0.770 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 20 BWG 12",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 20 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 20 (TPM series) for a 1\" tube, tube gauge BWG 12, mandrel diameter 19.5 - 20.5 mm (0.770 - 0.810 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 21 BWG 13-14",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 21 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 21 (TPM series) for a 1\" tube, tube gauge BWG 13-14, mandrel diameter 20.5 - 21.5 mm (0.810 - 0.845 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 22 BWG 15-16",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 22 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 22 (TPM series) for a 1\" tube, tube gauge BWG 15-16, mandrel diameter 21.5 - 22.5 mm (0.845 - 0.885 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 23 BWG 18",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 23 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 23 (TPM series) for a 1\" tube, tube gauge BWG 18, mandrel diameter 22.5 - 23.5 mm (0.885 - 0.925 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 24 BWG 19-20",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 24 for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 24 (TPM series) for a 1\" tube, tube gauge BWG 19-20, mandrel diameter 23.5 - 24.5 mm (0.925 - 0.965 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 22G BWG 13",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 22G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 22G (TPM series) tube gauge BWG 13, mandrel diameter 21.5 - 22.5 mm (0.845 - 0.885 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 23G BWG 14-15",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 23G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 23G (TPM series) tube gauge BWG 14-15, mandrel diameter 22.5 - 23.5 mm (0.885 - 0.925 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 24G BWG 16-17",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 24G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 24G (TPM series) tube gauge BWG 16-17, mandrel diameter 23.5 - 24.5 mm (0.925 - 0.965 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 25G BWG 19-21",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 25G",
+   "notes": [
+    "the inch figures 0.996 - 1.005 do not match 24.5 - 25.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 25G (TPM series) tube gauge BWG 19-21, mandrel diameter 24.5 - 25.5 mm (0.996 - 1.005 in). Note: in the catalogue the inch figures 0.996 - 1.005 do not match 24.5 - 25.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 25 BWG 10",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 25 for a 1-1/4\" tube",
+   "notes": [
+    "the inch figures 0.996 - 1.005 do not match 24.5 - 25.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 25 (TPM series) for a 1-1/4\" tube, tube gauge BWG 10, mandrel diameter 24.5 - 25.5 mm (0.996 - 1.005 in). Note: in the catalogue the inch figures 0.996 - 1.005 do not match 24.5 - 25.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 26 BWG 11-12",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 26 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 26 (TPM series) for a 1-1/4\" tube, tube gauge BWG 11-12, mandrel diameter 25.5 - 26.5 mm (1.005 - 1.045 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 27 BWG 13",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 27 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 27 (TPM series) for a 1-1/4\" tube, tube gauge BWG 13, mandrel diameter 26.5 - 27.5 mm (1.045 - 1.085 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 28 BWG 14-15",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 28 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 28 (TPM series) for a 1-1/4\" tube, tube gauge BWG 14-15, mandrel diameter 27.5 - 28.5 mm (1.085 - 1.125 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 29 BWG 16-18",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 29 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 29 (TPM series) for a 1-1/4\" tube, tube gauge BWG 16-18, mandrel diameter 28.5 - 29.5 mm (1.125 - 1.165 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 30 BWG 19-22",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 30 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 30 (TPM series) for a 1-1/4\" tube, tube gauge BWG 19-22, mandrel diameter 29.5 - 30.5 mm (1.165 - 1.200 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 31 BWG 23-24",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 31 for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 31 (TPM series) for a 1-1/4\" tube, tube gauge BWG 23-24, mandrel diameter 30.5 - 31.5 mm (1.200 - 1.240 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 32 BWG 10-11",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 32 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 32 (TPM series) for a 1-1/2\" tube, tube gauge BWG 10-11, mandrel diameter 31.5 - 32.5 mm (1.240 - 1.280 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 33 BWG 12-13",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 33 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 33 (TPM series) for a 1-1/2\" tube, tube gauge BWG 12-13, mandrel diameter 32.5 - 33.5 mm (1.280 - 1.320 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 34 BWG 14",
+   "page": 57,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 34 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 34 (TPM series) for a 1-1/2\" tube, tube gauge BWG 14, mandrel diameter 33.5 - 34.5 mm (1.320 - 1.360 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 35 BWG 15-17",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 35 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 35 (TPM series) for a 1-1/2\" tube, tube gauge BWG 15-17, mandrel diameter 34.5 - 35.5 mm (1.360 - 1.400 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 36 BWG 18-20",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 36 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 36 (TPM series) for a 1-1/2\" tube, tube gauge BWG 18-20, mandrel diameter 35.5 - 36.5 mm (1.400 - 1.440 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 37 BWG 21-24",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 37 for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 37 (TPM series) for a 1-1/2\" tube, tube gauge BWG 21-24, mandrel diameter 36.5 - 37.5 mm (1.440 - 1.475 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 37G BWG 12",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 37G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 37G (TPM series) tube gauge BWG 12, mandrel diameter 36.5 - 37.5 mm (1.440 - 1.475 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 38G BWG 13-14",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 38G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 38G (TPM series) tube gauge BWG 13-14, mandrel diameter 37.5 - 38.5 mm (1.475 - 1.515 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 39G BWG 15-16",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 39G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 39G (TPM series) tube gauge BWG 15-16, mandrel diameter 38.5 - 39.5 mm (1.515 - 1.555 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 40G BWG 17-19",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 40G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 40G (TPM series) tube gauge BWG 17-19, mandrel diameter 39.5 - 40.5 mm (1.555 - 1.595 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 41G BWG 20-24",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 41G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 41G (TPM series) tube gauge BWG 20-24, mandrel diameter 40.5 - 41.5 mm (1.595 - 1.635 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 38/44 BWG 10-11",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 38/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 38/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 10-11, mandrel diameter 37.5 - 38.5 mm (1.475 - 1.515 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 39/44 BWG 12",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 39/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 39/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 12, mandrel diameter 38.5 - 39.5 mm (1.515 - 1.555 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 40/44 BWG 13-14",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 40/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 40/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 13-14, mandrel diameter 39.5 - 40.5 mm (1.555 - 1.595 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 41/44 BWG 15-16",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 41/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 41/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 15-16, mandrel diameter 40.5 - 41.5 mm (1.595 - 1.635 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 42/44 BWG 18-19",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 42/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 42/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 18-19, mandrel diameter 41.5 - 42.5 mm (1.635 - 1.675 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 43/44 BWG 20-24",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 43/44 for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 43/44 (TPM series) for a 1-3/4\" tube, tube gauge BWG 20-24, mandrel diameter 42.5 - 43.5 mm (1.675 - 1.715 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 43G BWG 11-12",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 43G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 43G (TPM series) tube gauge BWG 11-12, mandrel diameter 42.5 - 43.5 mm (1.675 - 1.715 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 44G BWG 13-14",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 44G",
+   "notes": [
+    "the inch figures 1.830 - 1.870 do not match 43.5 - 44.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 44G (TPM series) tube gauge BWG 13-14, mandrel diameter 43.5 - 44.5 mm (1.830 - 1.870 in). Note: in the catalogue the inch figures 1.830 - 1.870 do not match 43.5 - 44.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 45G BWG 15-17",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 45G",
+   "notes": [
+    "the inch figures 1.870 - 1.910 do not match 44.5 - 45.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 45G (TPM series) tube gauge BWG 15-17, mandrel diameter 44.5 - 45.5 mm (1.870 - 1.910 in). Note: in the catalogue the inch figures 1.870 - 1.910 do not match 44.5 - 45.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 46G BWG 18-19",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 46G",
+   "notes": [
+    "the inch figures 1.910 - 1.950 do not match 45.5 - 46.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 46G (TPM series) tube gauge BWG 18-19, mandrel diameter 45.5 - 46.5 mm (1.910 - 1.950 in). Note: in the catalogue the inch figures 1.910 - 1.950 do not match 45.5 - 46.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 44/51 BWG 10",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 44/51 for a 2\" tube",
+   "notes": [
+    "the inch figures 1.830 - 1.870 do not match 43.5 - 44.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 44/51 (TPM series) for a 2\" tube, tube gauge BWG 10, mandrel diameter 43.5 - 44.5 mm (1.830 - 1.870 in). Note: in the catalogue the inch figures 1.830 - 1.870 do not match 43.5 - 44.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 45/51 BWG 10-12",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 45/51 for a 2\" tube",
+   "notes": [
+    "the inch figures 1.870 - 1.910 do not match 44.5 - 45.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 45/51 (TPM series) for a 2\" tube, tube gauge BWG 10-12, mandrel diameter 44.5 - 45.5 mm (1.870 - 1.910 in). Note: in the catalogue the inch figures 1.870 - 1.910 do not match 44.5 - 45.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 46/51 BWG 13",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 46/51 for a 2\" tube",
+   "notes": [
+    "the inch figures 1.910 - 1.950 do not match 45.5 - 46.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 46/51 (TPM series) for a 2\" tube, tube gauge BWG 13, mandrel diameter 45.5 - 46.5 mm (1.910 - 1.950 in). Note: in the catalogue the inch figures 1.910 - 1.950 do not match 45.5 - 46.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 47/51 BWG 14-15",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 47/51 for a 2\" tube",
+   "notes": [
+    "the inch figures 1.950 - 1.990 do not match 46.5 - 47.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 47/51 (TPM series) for a 2\" tube, tube gauge BWG 14-15, mandrel diameter 46.5 - 47.5 mm (1.950 - 1.990 in). Note: in the catalogue the inch figures 1.950 - 1.990 do not match 46.5 - 47.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 48/51 BWG 16-18",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 48/51 for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 48/51 (TPM series) for a 2\" tube, tube gauge BWG 16-18, mandrel diameter 47.5 - 48.5 mm (1.870 - 1.910 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 49/51 BWG 19-22",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 49/51 for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 49/51 (TPM series) for a 2\" tube, tube gauge BWG 19-22, mandrel diameter 48.5 - 49.5 mm (1.910 - 1.950 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 50/57 BWG 9-10",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 50/57 for a 2-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 50/57 (TPM series) for a 2-1/4\" tube, tube gauge BWG 9-10, mandrel diameter 49.5 - 50.5 mm (1.950 - 1.990 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 51/57 BWG 11",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 51/57",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 51/57 (TPM series) tube gauge BWG 11, mandrel diameter 50.5 - 51.5 mm (1.990 - 2.030 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 52/57 BWG 12-13",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 52/57 for a 2-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 52/57 (TPM series) for a 2-1/4\" tube, tube gauge BWG 12-13, mandrel diameter 51.5 - 52.5 mm (2.030 - 2.070 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 51G BWG 7",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 51G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 51G (TPM series) tube gauge BWG 7, mandrel diameter 50.5 - 51.5 mm (1.990 - 2.030 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 52G BWG 8",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 52G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 52G (TPM series) tube gauge BWG 8, mandrel diameter 51.5 - 52.5 mm (2.030 - 2.070 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 53G BWG 9",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 53G",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 53G (TPM series) tube gauge BWG 9, mandrel diameter 52.5 - 53.5 mm (2.070 - 2.106 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 54/63 BWG 7",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 54/63",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 54/63 (TPM series) tube gauge BWG 7, mandrel diameter 53.5 - 54.5 mm (2.106 - 2.145 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 55/63 BWG 8",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 55/63",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 55/63 (TPM series) tube gauge BWG 8, mandrel diameter 54.5 - 55.5 mm (2.145 - 2.185 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 56/63 BWG 9",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 56/63 for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 56/63 (TPM series) for a 2-1/2\" tube, tube gauge BWG 9, mandrel diameter 55.5 - 56.5 mm (2.185 - 2.225 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 57/63 BWG 10",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 57/63 for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Mandrel 57/63 (TPM series) for a 2-1/2\" tube, tube gauge BWG 10, mandrel diameter 56.5 - 57.5 mm (2.225 - 2.265 in)."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 67/76 BWG 7",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 67/76",
+   "notes": [
+    "the inch figures 2.580 - 2.620 do not match 66.5 - 67.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 67/76 (TPM series) tube gauge BWG 7, mandrel diameter 66.5 - 67.5 mm (2.580 - 2.620 in). Note: in the catalogue the inch figures 2.580 - 2.620 do not match 66.5 - 67.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 68/76 BWG 8",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 68/76 for a 3\" tube",
+   "notes": [
+    "the inch figures 2.620 - 2.660 do not match 67.5 - 68.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 68/76 (TPM series) for a 3\" tube, tube gauge BWG 8, mandrel diameter 67.5 - 68.5 mm (2.620 - 2.660 in). Note: in the catalogue the inch figures 2.620 - 2.660 do not match 67.5 - 68.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 69/76 BWG 9-10",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 69/76 for a 3\" tube",
+   "notes": [
+    "the inch figures 2.660 - 2.695 do not match 68.5 - 69.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 69/76 (TPM series) for a 3\" tube, tube gauge BWG 9-10, mandrel diameter 68.5 - 69.5 mm (2.660 - 2.695 in). Note: in the catalogue the inch figures 2.660 - 2.695 do not match 68.5 - 69.5 mm. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TPM",
+   "model": "TPM 70/76 BWG 11",
+   "page": 58,
+   "kind": "tube tool lookup",
+   "heading": "TPM mandrel 70/76",
+   "notes": [
+    "the inch figures 2.695 - 2.735 do not match 69.5 - 70.5 mm"
+   ],
+   "variants": [],
+   "text": "Mandrel 70/76 (TPM series) tube gauge BWG 11, mandrel diameter 69.5 - 70.5 mm (2.695 - 2.735 in). Note: in the catalogue the inch figures 2.695 - 2.735 do not match 69.5 - 70.5 mm. Confirm with the Tritorc team before quoting these figures."
   }
  ],
  "summaries": [],
@@ -7985,6 +8773,8 @@
   45,
   48,
   51,
+  57,
+  58,
   59,
   70,
   82,
