@@ -227,6 +227,40 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     },
     async questionsFor(name, opts) { const e = await this.askEntryFor(name, opts); return e ? e.questions : []; },
 
+    // The bolt tensioner series and their tensioning load ranges, read from the "Specifications" of their product pages:
+    // [{ title, url, image, minKn, maxKn, maxBar, boltMin, boltMax }]. Used to say which series cover a load.
+    async tensionerSeries({ locale = 'en' } = {}) {
+      await ensure();
+      const num = (s) => Number(String(s).replace(/,/g, ''));
+      const out = [];
+      for (const index of indexFor(locale)) {
+        for (const d of index.docs) {
+          const r = d.row;
+          if (r.source_type !== 'product' || r.heading !== 'Specifications' || !String(r.url || '').startsWith('/bolt-tensioners/')) continue;
+          const min = /Minimum Tensioning Load(?: Range)?:\s*([\d.,]+)\s*kN/i.exec(r.body);
+          const max = /Maximum Tensioning Load(?: Range)?:\s*([\d.,]+)\s*kN/i.exec(r.body);
+          if (!min || !max) continue;
+          const bar = /Maximum Rated Pressure:\s*([\d.,]+)\s*Bar/i.exec(r.body);
+          const b1 = /Minimum Bolt Size Serviced:\s*(M\s*\d+)/i.exec(r.body);
+          const b2 = /Maximum Bolt Size Serviced:\s*(M\s*\d+)/i.exec(r.body);
+          const img = (index.docs.find((x) => x.row.url === r.url && x.row.image) || {}).row;
+          out.push({ title: r.title, url: r.url, image: (img && img.image) || r.image || undefined, minKn: num(min[1]), maxKn: num(max[1]), maxBar: bar ? num(bar[1]) : undefined, boltMin: b1 ? b1[1].replace(/\s+/g, '') : undefined, boltMax: b2 ? b2[1].replace(/\s+/g, '') : undefined });
+        }
+        if (out.length) break;
+      }
+      return out;
+    },
+
+    // The first few key figures of a product page's specifications ("Maximum Rated Pressure: 1500 Bar"), as short lines.
+    async specsFor(url, { locale = 'en', lines = 4 } = {}) {
+      await ensure();
+      for (const index of indexFor(locale)) {
+        const doc = index.docs.find((d) => d.row.url === url && d.row.heading === 'Specifications' && d.row.source_type === 'product');
+        if (doc) return String(doc.row.body).split('\n').map((l) => l.trim()).filter((l) => /^[A-Za-z][^:|]{2,50}:\s*\S/.test(l) && l.length <= 90).slice(0, lines);
+      }
+      return [];
+    },
+
     // The overview text of a product or category page, by its address (a chunk other than the overview can be the best hit).
     async overviewFor(url, { locale = 'en', excerptChars = 700 } = {}) {
       await ensure();
@@ -272,4 +306,10 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
   };
 }
 
-module.exports = { createKnowledgeBase, tokenize, buildIndex, scoreAll, baseLocale };
+// Which of the tensioner series cover a load in kN (a range lookup only): best fit first (the load nearest the middle of the range).
+function tensionersCovering(series, kn) {
+  const mid = (s) => Math.abs(kn - (s.minKn + s.maxKn) / 2) / (s.maxKn - s.minKn || 1);
+  return series.filter((s) => kn >= s.minKn && kn <= s.maxKn).sort((a, b) => mid(a) - mid(b));
+}
+
+module.exports = { tensionersCovering, createKnowledgeBase, tokenize, buildIndex, scoreAll, baseLocale };

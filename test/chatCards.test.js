@@ -154,3 +154,33 @@ test('every product answer links its page and ends with follow-up questions take
     assert.match(out.text, /To recommend the right one, please tell me:\n- Which tool the pump will drive\n- What pressure range you need\n- Power: electric or air-driven$/);
   } finally { await knex.destroy(); }
 });
+
+test('a tensioning load in kN is matched to the series whose range covers it, asking only for what is still missing', async () => {
+  const { tensionersCovering } = require('../utils/chatSearch');
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    const spec = (key, title, url, body) => ({ locale: 'en', source_type: 'product', source_key: key, kind: 'page', title, url, heading: 'Specifications', body, image: IMG });
+    await saveChunks(knex, ['en'], [
+      spec('t1', 'Top Side Hydraulic Bolt Tensioners', '/bolt-tensioners/btl', 'Minimum Tensioning Load: 234.4 KN\nMaximum Tensioning Load: 5406 KN\nMaximum Rated Pressure: 1500 Bar | 21555 PSI'),
+      spec('t2', 'Multi Stage Hydraulic Bolt Tensioners', '/bolt-tensioners/mst', 'Minimum Tensioning Load Range: 464 KN\nMaximum Tensioning Load Range: 1231 KN\nMaximum Rated Pressure: 1350 Bar (19575 PSI)\nMinimum Bolt Size Serviced: M 27 | 1.⅛ Inches\nMaximum Bolt Size Serviced: M 64 | 2.5 Inches'),
+      spec('t3', 'Spring Return Hydraulic Bolt Tensioner', '/bolt-tensioners/slt', 'Minimum Tensioning Load Range: 160 KN\nMaximum Tensioning Load Range: 3200 KN'),
+      { locale: 'en', source_type: 'blog', source_key: 'b1', kind: 'page', title: 'Difference Between Regular Sockets and Impact Sockets', url: '/blog/sockets', heading: 'Article', body: 'Nut across flat size and torque applied decide the socket.' },
+      { locale: 'en', source_type: 'article', source_key: 'article-1', kind: 'page', title: 'What to ask for: Bolt tensioners', url: '/bolt-tensioners', heading: 'Questions to ask', body: 'What the team needs:\n1. Nut across flat size\n2. Bolt or stud size\n3. Tensioning force required\n4. Number of bolts' },
+    ]);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    const series = await kb.tensionerSeries();
+    assert.equal(series.length, 3);
+    assert.deepEqual(tensionersCovering(series, 514).map((s) => s.url), ['/bolt-tensioners/slt', '/bolt-tensioners/mst', '/bolt-tensioners/btl']);
+    assert.deepEqual(tensionersCovering(series, 5000).map((s) => s.url), ['/bolt-tensioners/btl']);
+    assert.deepEqual(tensionersCovering(series, 50), []);
+    const out = await createScriptedBot({ kb })({ session: {}, text: 'Nut across flat is 46 mm and I need 514 Kn pulling force' });
+    assert.match(out.text, /514 kN is within the load range/);
+    assert.match(out.text, /\[Multi Stage Hydraulic Bolt Tensioners\]\(\/bolt-tensioners\/mst\): 464 to 1,231 kN, up to 1,350 bar, bolts M27 to M64/);
+    assert.match(out.text, /I have noted your nut size/);
+    assert.match(out.text, /- Bolt or stud size\n- Number of bolts$/);
+    assert.doesNotMatch(out.text, /across flat size\n|Tensioning force required|Sockets/);
+    assert.equal(out.cards.length, 3);
+    assert.equal(out.askResolved, false);
+  } finally { await knex.destroy(); }
+});

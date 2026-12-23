@@ -7,6 +7,7 @@
 // question-and-answer that matches is given as it is, otherwise the best search result is quoted.
 // Anything else gets a short reply. It is switched on only with CHAT_SCRIPTED_BOT=yes outside production.
 const { cardTitle, sharesWord } = require('./chatMedia');
+const { tensionersCovering } = require('./chatSearch');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Every product answer ends with what the team needs to recommend the right one (pressure range, size, power ...).
@@ -47,6 +48,28 @@ async function lookup(kb, session, text, out) {
     if (faq.url && faq.image) out.cards = [{ title: cardTitle(faq.title, faq.url), url: faq.url, image: faq.image }];
     out.askResolved = true;
     return true;
+  }
+  // A tensioning load in the message ("I need 514 kN pulling force"): say which tensioner series cover it and ask only for what is missing.
+  const load = /(\d+(?:[.,]\d+)?)\s*(?:kn|kilo ?newtons?)\b/i.exec(text);
+  if (load) {
+    const kn = Number(load[1].replace(',', '.'));
+    const series = tensionersCovering(await kb.tensionerSeries({ locale }), kn);
+    if (series.length) {
+      const flatGiven = /\b(\d{2,3})\s*mm\b/i.test(text) && /\b(a\/f|af|across flat|nut)\b/i.test(text);
+      const entry = await kb.askEntryFor('Bolt tensioners', { locale, limit: 6 });
+      const left = ((entry && entry.questions) || ['Bolt or stud size', 'Number of bolts']).filter((q) => !/tensioning force/i.test(q) && !(flatGiven && /across flat/i.test(q))).slice(0, 2);
+      const fmt = (n) => Number(n).toLocaleString('en-US');
+      out.reply = [
+        `${fmt(kn)} kN is within the load range of these Tritorc bolt tensioners:\n${series.slice(0, 3).map((s) => `- [${s.title}](${s.url}): ${fmt(s.minKn)} to ${fmt(s.maxKn)} kN${s.maxBar ? `, up to ${fmt(s.maxBar)} bar` : ''}${s.boltMin ? `, bolts ${s.boltMin} to ${s.boltMax}` : ''}`).join('\n')}`,
+        `${flatGiven ? 'I have noted your nut size. ' : ''}The exact model also depends on the nut and bolt size and the space around the joint, so our engineers confirm the final choice.`,
+        left.length ? `To narrow it down, please tell me:\n${left.map((q) => `- ${q}`).join('\n')}` : '',
+      ].filter(Boolean).join('\n\n');
+      out.sources = [];
+      out.cards = series.slice(0, 3).filter((s) => s.image).map((s) => ({ title: s.title, url: s.url, image: s.image }));
+      if (!out.cards.length) delete out.cards;
+      out.askResolved = false;
+      return true;
+    }
   }
   const results = await kb.search(text, { locale, limit: 6, excerptChars: 1500 });
   if (!results.length) return false;
@@ -112,9 +135,11 @@ async function lookup(kb, session, text, out) {
   const summary = stored ? best.text.replace(best.title, '').replace(/[ \t]*\n[ \t]*\n/g, '\n\n').trim().slice(0, 900) : (isProduct ? sentences.slice(0, 2) : sentences.slice(0, 3)).join(' ').slice(0, 480).replace(/\s+\S*$/, (m) => (sentences.join(' ').length > 480 ? '…' : m));
   // products are only suggested next to a product; a service question gets its own page, not things to buy
   const questions = isProduct ? await kb.questionsFor(best.title, { locale }) : [];
+  const figures = isProduct && best.url ? await kb.specsFor(best.url, { locale }) : [];
   const related = isProduct ? results.filter((r) => r.url !== best.url && r.url && (r.type === 'product' || r.type === 'category') && sharesWord(best.title, r.title)).slice(0, 2) : [];
   out.reply = [
     isProduct ? `**${best.title}**\n${summary}` : summary,
+    figures.length ? `Key figures:\n${figures.map((l) => `- ${l}`).join('\n')}` : '',
     best.url ? `More on [${/\?\s*$/.test(best.title || '') ? 'our website' : best.title.replace(/^Service: /, '')}](${best.url}).` : '',
     related.length ? `You may also like:\n${related.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
     isProduct ? askBlock(questions) : '',
