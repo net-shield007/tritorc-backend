@@ -332,6 +332,81 @@ def boiler_text_rows(reader, page, problems, series, stats):
                     "gauge1": chosen["rd"]["b1"].replace(" ", ""), "second": (chosen["o2"], chosen["rd"]["b2"].replace(" ", "")) if chosen["o2"] else None, "by_code": by_code, "header": header, "notes": notes})
     return out
 
+def frac_od(text):
+    # '5/8", '1.1/4"', a half sign or a whole number all become inches such as 5/8" and 1-1/4"
+    t = text.replace("\u201d", "").replace('"', "").replace("\u00bd", "1/2").strip()
+    t = re.sub(r"^(\d+)\.(\d+/\d+)$", r"\1-\2", t)
+    return t + '"'
+
+def od_from_code(code):
+    # the tool name carries the tube size in thousandths of an inch: 625 is 5/8", 1125 is 1-1/8"
+    v = int(code) / 1000.0; whole = int(v); frac = round((v - whole) * 8)
+    if frac == 8: whole, frac = whole + 1, 0
+    f = {0: "", 1: "1/8", 2: "1/4", 3: "3/8", 4: "1/2", 5: "5/8", 6: "3/4", 7: "7/8"}[frac]
+    return (f"{whole}-{f}" if whole and f else (f or str(whole))) + '"'
+
+def misc_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text})
+    # page 62: internal tube cutter, one row per tube size
+    for y, pieces in rows(reader, 62):
+        t = [(x, tx.strip()) for x, tx in pieces]
+        tool = next((tx for x, tx in t if tx.startswith("TATP-") and not tx.endswith("-SB")), None); spare = next((tx for x, tx in t if tx.endswith("-SB")), None)
+        od = next((tx for x, tx in t if x < 80 and re.match(r"^[\d./]+\u201d$", tx)), None); gauge = next((tx for x, tx in t if 95 <= x < 140 and re.match(r"^\d+ - \d+$", tx)), None)
+        if tool and od and gauge and spare:
+            if od_from_code(tool.split("-")[1]) != frac_od(od): problems.append(f"p62 {tool}: name says {od_from_code(tool.split('-')[1])}, row says {frac_od(od)}")
+            add("TATP", tool, 62, f"TATP push type internal tube cutter for a {frac_od(od)} tube", f"{tool} push type internal tube cutter (TATP series) for a {frac_od(od)} tube, tube gauge BWG {gauge.replace(' ', '')}. Spare cutting bit {spare}.")
+    # page 63: one turn cutter. The tube size is in the model name; the bit size is printed once per tube size and the spare bit (-TB) in the same group.
+    ws = rows(reader, 63); bit_mm = {}; spare = {}
+    for y, pieces in ws:
+        t = [(x, tx.strip()) for x, tx in pieces]
+        od = next((tx for x, tx in t if x < 80 and re.match(r"^[\d./]+\u201d$", tx)), None); mm = next((tx for x, tx in t if 110 <= x < 140 and re.match(r"^[\d.]+$", tx)), None)
+        if od and mm: bit_mm[frac_od(od)] = mm
+        for x, tx in t:
+            m = re.match(r"^TOTC - (\d+) - TB$", tx)
+            if m: spare[od_from_code(m.group(1))] = tx
+    for y, pieces in ws:
+        t = [(x, tx.strip()) for x, tx in pieces]
+        tool = next((tx for x, tx in t if re.match(r"^TOTC - \d+ - \d+$", tx)), None)
+        if not tool: continue
+        code, g = re.match(r"^TOTC - (\d+) - (\d+)$", tool).groups(); od = od_from_code(code)
+        gauge = next((tx for x, tx in t if 165 <= x < 200 and re.match(r"^\d+(?: - \d+)?$", tx)), None); idr = next((tx for x, tx in t if 240 <= x < 262), None)
+        if not gauge or not idr: problems.append(f"p63 {tool}: gauge or ID range missing"); continue
+        add("TOTC", f"{tool} (BWG {gauge.replace(chr(32), chr(0))})".replace(chr(0), ""), 63, f"TOTC one turn cutter for a {od} tube, BWG {gauge.replace(' ', '')}", f"{tool} one turn tube cutter for a {od} tube, tube gauge BWG {gauge.replace(' ', '')}, tube inside diameter range {re.sub(r'\\s+', ' ', idr)} mm" + (f", tool bit {bit_mm[od]} mm" if od in bit_mm else "") + (f". Spare tool bit {spare[od]}" if od in spare else "") + ".")
+    # page 64: manual tube puller
+    for y, pieces in rows(reader, 64):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        if len(t) < 9 or not t[-2][1].startswith("TMTP-"): continue
+        odmm, odin, bwg, wmm, win, idmm, idin = [tx for x, tx in t[:7]]; puller, spear = t[-2][1], t[-1][1]
+        notes = []
+        try:
+            if abs(float(wmm) - float(win) * 25.4) > 0.08: notes.append(f"wall {wmm} mm is printed as {win} in")
+            if abs(float(odmm) - 2 * float(wmm) - float(idmm)) > 0.3: notes.append(f"inside diameter {idmm} mm does not match outside diameter {odmm} mm less two walls")
+            if abs(float(idmm) - float(idin) * 25.4) > 0.3: notes.append(f"inside diameter {idmm} mm is printed as {idin} in")
+        except ValueError: problems.append(f"p64 {puller}: unreadable figure")
+        for n in notes: problems.append(f"p64 {puller}: {n}")
+        add("TMTP", puller, 64, f"Manual tube puller for a {frac_od(odin)} tube, BWG {bwg}", f"{puller} manual tube puller for a {frac_od(odin)} ({odmm} mm) tube, tube gauge BWG {bwg}, wall thickness {wmm} mm ({win} in), tube inside diameter {idmm} mm ({idin} in). Spare spear {spear}.", notes)
+    # page 61: tube removal tools, one row per tube size with three tool families
+    for y, pieces in rows(reader, 61):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        twr = next((tx for x, tx in t if tx.startswith("TWR-")), None); tkt = next((tx for x, tx in t if tx.startswith("TKT-")), None); tct = next((tx for x, tx in t if tx.startswith("TCT-")), None)
+        if not (twr and tkt and tct): continue
+        od = od_from_code(twr.split("-")[1]); shank = next((tx for x, tx in t if 160 <= x < 180), None)
+        if not (od_from_code(tkt.split("-")[1]) == od == od_from_code(tct.split("-")[1])): problems.append(f"p61 {twr}: families disagree on the tube size")
+        add("TWR", f"{twr} {tkt} {tct}", 61, f"Tube removal tools for a {od} tube", f"Tube removal tools for a {od} tube: {twr}" + (f" (MT shank {shank})" if shank else "") + f"; {tkt}; {tct}.")
+    # page 47: tube end facers, one row per tube size
+    for y, pieces in rows(reader, 47):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        row = " ".join(tx for x, tx in t if x < 200); m = re.match(r'^(\S+")\s+([\d.]+)\s+(\d+-\d+)$', row)
+        models = [tx for x, tx in t if x >= 250 and tx.startswith("TTF")]
+        if not (m and len(models) == 3): continue
+        od = frac_od(m.group(1))
+        if abs(float(m.group(2)) - od_value(od) * 25.4) > 0.1: problems.append(f"p47 {od}: {m.group(2)} mm does not match")
+        add("TTF", models[0], 47, f"Tube end facer for a {od} tube", f"Tube end facer for a {od} ({m.group(2)} mm) tube, gauge BWG {m.group(3)}: {models[0]}; {models[1]}; {models[2]} (stainless steel version).")
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -356,6 +431,7 @@ if __name__ == "__main__":
             r2 = {**r, "od1": od_txt}
             models.append({"series": series, "model": f'{series} boiler tube {od_txt} BWG {r["gauge1"]} p{page} y{round(r["y"])}', "page": page, "kind": "boiler tube expander lookup", "heading": f'{series} boiler expander for a {od_txt} tube, BWG {r["gauge1"]}', "notes": r["notes"], "variants": [], "text": boiler_text(r2, series)})
         print("page", page, st)
+    models += misc_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 47, 61, 62, 63, 64]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

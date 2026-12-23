@@ -4697,6 +4697,899 @@
    "notes": [],
    "variants": [],
    "text": "TAF3 boiler tube expander for a 4-1/2\" tube, gauge BWG 10-12. The tool enters from 4.110 in (104.4 mm) and expands to 4.456 in (113.2 mm). Expander models by tube sheet thickness code: code 2: TAF3-102/2 (tube sheet thickness 1/2\" to 7/8\"); code 3: TAF3-102/3 (tube sheet thickness 3/4\" to 1-1/8\"); code 4: TAF3-102/4 (tube sheet thickness 1-1/8\" to 1-5/8\"); code 5: TAF3-102/5 (tube sheet thickness 1-5/8\" to 2-1/8\"); code 6: TAF3-102/6 (tube sheet thickness 2-1/8\" to 2-5/8\")."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-625",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-625 push type internal tube cutter (TATP series) for a 5/8\" tube, tube gauge BWG 14-22. Spare cutting bit TATP-625-SB."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-750",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-750 push type internal tube cutter (TATP series) for a 3/4\" tube, tube gauge BWG 14-22. Spare cutting bit TATP-750-SB."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-875",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-875 push type internal tube cutter (TATP series) for a 7/8\" tube, tube gauge BWG 14-22. Spare cutting bit TATP-875-SB."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-1000",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-1000 push type internal tube cutter (TATP series) for a 1\" tube, tube gauge BWG 12-22. Spare cutting bit TATP-1000-SB."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-1250",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-1250 push type internal tube cutter (TATP series) for a 1-1/4\" tube, tube gauge BWG 12-22. Spare cutting bit TATP-1250-SB."
+  },
+  {
+   "series": "TATP",
+   "model": "TATP-1500",
+   "page": 62,
+   "kind": "tube tool lookup",
+   "heading": "TATP push type internal tube cutter for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TATP-1500 push type internal tube cutter (TATP series) for a 1-1/2\" tube, tube gauge BWG 12-22. Spare cutting bit TATP-1500-SB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 625 - 14 (BWG 14)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 5/8\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 625 - 14 one turn tube cutter for a 5/8\" tube, tube gauge BWG 14, tube inside diameter range 11. 40 - 11.90 mm, tool bit 15.87 mm. Spare tool bit TOTC - 625 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 625 - 16 (BWG 15-16)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 5/8\" tube, BWG 15-16",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 625 - 16 one turn tube cutter for a 5/8\" tube, tube gauge BWG 15-16, tube inside diameter range 12.00 - 12.90 mm, tool bit 15.87 mm. Spare tool bit TOTC - 625 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 625 - 18 (BWG 17-18)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 5/8\" tube, BWG 17-18",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 625 - 18 one turn tube cutter for a 5/8\" tube, tube gauge BWG 17-18, tube inside diameter range 12.70 - 13.50 mm, tool bit 15.87 mm. Spare tool bit TOTC - 625 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 625 - 20 (BWG 19-20)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 5/8\" tube, BWG 19-20",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 625 - 20 one turn tube cutter for a 5/8\" tube, tube gauge BWG 19-20, tube inside diameter range 13.50 - 14.21 mm, tool bit 15.87 mm. Spare tool bit TOTC - 625 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 625 - 22 (BWG 22)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 5/8\" tube, BWG 22",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 625 - 22 one turn tube cutter for a 5/8\" tube, tube gauge BWG 22, tube inside diameter range 14.00 - 14.70 mm, tool bit 15.87 mm. Spare tool bit TOTC - 625 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 750 - 14 (BWG 14-15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 3/4\" tube, BWG 14-15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 750 - 14 one turn tube cutter for a 3/4\" tube, tube gauge BWG 14-15, tube inside diameter range 14.70 - 15.50 mm, tool bit 19.05 mm. Spare tool bit TOTC - 750 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 750 - 16 (BWG 16)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 3/4\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 750 - 16 one turn tube cutter for a 3/4\" tube, tube gauge BWG 16, tube inside diameter range 15.20 - 16.00 mm, tool bit 19.05 mm. Spare tool bit TOTC - 750 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 750 - 18 (BWG 17-18)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 3/4\" tube, BWG 17-18",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 750 - 18 one turn tube cutter for a 3/4\" tube, tube gauge BWG 17-18, tube inside diameter range 15.90 - 16.50 mm, tool bit 19.05 mm. Spare tool bit TOTC - 750 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 750 - 20 (BWG 19-20)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 3/4\" tube, BWG 19-20",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 750 - 20 one turn tube cutter for a 3/4\" tube, tube gauge BWG 19-20, tube inside diameter range 16.70 - 17.50 mm, tool bit 19.05 mm. Spare tool bit TOTC - 750 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 875 - 14 (BWG 14-15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 7/8\" tube, BWG 14-15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 875 - 14 one turn tube cutter for a 7/8\" tube, tube gauge BWG 14-15, tube inside diameter range 17.80 - 18.50 mm, tool bit 22.22 mm. Spare tool bit TOTC - 875 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 875 - 16 (BWG 16-17)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 7/8\" tube, BWG 16-17",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 875 - 16 one turn tube cutter for a 7/8\" tube, tube gauge BWG 16-17, tube inside diameter range 18.80 - 19.50 mm, tool bit 22.22 mm. Spare tool bit TOTC - 875 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 875 - 18 (BWG 18)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 7/8\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 875 - 18 one turn tube cutter for a 7/8\" tube, tube gauge BWG 18, tube inside diameter range 19.30 - 20.00 mm, tool bit 22.22 mm. Spare tool bit TOTC - 875 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 875 - 20 (BWG 19-20)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 7/8\" tube, BWG 19-20",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 875 - 20 one turn tube cutter for a 7/8\" tube, tube gauge BWG 19-20, tube inside diameter range 19.80 - 20.60 mm, tool bit 22.22 mm. Spare tool bit TOTC - 875 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1000 - 14 (BWG 14)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1000 - 14 one turn tube cutter for a 1\" tube, tube gauge BWG 14, tube inside diameter range 20.80 - 21.60 mm, tool bit 25.4 mm. Spare tool bit TOTC - 1000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1000 - 15 (BWG 15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1\" tube, BWG 15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1000 - 15 one turn tube cutter for a 1\" tube, tube gauge BWG 15, tube inside diameter range 21.30 - 22.10 mm, tool bit 25.4 mm. Spare tool bit TOTC - 1000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1000 - 16 (BWG 16-17)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1\" tube, BWG 16-17",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1000 - 16 one turn tube cutter for a 1\" tube, tube gauge BWG 16-17, tube inside diameter range 22.10 - 22.60 mm, tool bit 25.4 mm. Spare tool bit TOTC - 1000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1000 - 18 (BWG 18-20)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1\" tube, BWG 18-20",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1000 - 18 one turn tube cutter for a 1\" tube, tube gauge BWG 18-20, tube inside diameter range 22.60 - 23.90 mm, tool bit 25.4 mm. Spare tool bit TOTC - 1000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1000 - 20 (BWG 22)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1\" tube, BWG 22",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1000 - 20 one turn tube cutter for a 1\" tube, tube gauge BWG 22, tube inside diameter range 23.90 - 24.60 mm, tool bit 25.4 mm. Spare tool bit TOTC - 1000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 12 (BWG 12)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 12",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 12 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 12, tube inside diameter range 25.90 - 26.70 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 14 (BWG 13-14)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 13-14",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 14 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 13-14, tube inside diameter range 26.70 - 27.40 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 16 (BWG 15-16)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 15-16",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 16 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 15-16, tube inside diameter range 27.90 - 28.70 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 18 (BWG 17-19)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 17-19",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 18 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 17-19, tube inside diameter range 28.70 - 29.60 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1500 - 12 (BWG 12-13)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/2\" tube, BWG 12-13",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1500 - 12 one turn tube cutter for a 1-1/2\" tube, tube gauge BWG 12-13, tube inside diameter range 32.5 - 33.30 mm, tool bit 38.10 mm. Spare tool bit TOTC - 1500 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 14 (BWG 14-15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 14-15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 14 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 14-15, tube inside diameter range 33.80 - 34.50 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 1250 - 16 (BWG 16-17)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 1-1/4\" tube, BWG 16-17",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 1250 - 16 one turn tube cutter for a 1-1/4\" tube, tube gauge BWG 16-17, tube inside diameter range 34.50 - 35.30 mm, tool bit 31.75 mm. Spare tool bit TOTC - 1250 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2000 - 12 (BWG 12-13)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2\" tube, BWG 12-13",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2000 - 12 one turn tube cutter for a 2\" tube, tube gauge BWG 12-13, tube inside diameter range 45.00 - 46.00 mm, tool bit 50.80 mm. Spare tool bit TOTC - 2000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2000 - 14 (BWG 14-15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2\" tube, BWG 14-15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2000 - 14 one turn tube cutter for a 2\" tube, tube gauge BWG 14-15, tube inside diameter range 46.20 - 47.20 mm, tool bit 50.80 mm. Spare tool bit TOTC - 2000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2000 - 16 (BWG 16-17)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2\" tube, BWG 16-17",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2000 - 16 one turn tube cutter for a 2\" tube, tube gauge BWG 16-17, tube inside diameter range 47.20 - 48.20 mm, tool bit 50.80 mm. Spare tool bit TOTC - 2000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2000 - 18 (BWG 18-19)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2\" tube, BWG 18-19",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2000 - 18 one turn tube cutter for a 2\" tube, tube gauge BWG 18-19, tube inside diameter range 48.00 - 49.00 mm, tool bit 50.80 mm. Spare tool bit TOTC - 2000 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2500 - 12 (BWG 12-13)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2-1/2\" tube, BWG 12-13",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2500 - 12 one turn tube cutter for a 2-1/2\" tube, tube gauge BWG 12-13, tube inside diameter range 57.60 - 58.60 mm, tool bit 63.50 mm. Spare tool bit TOTC - 2500 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2500 - 14 (BWG 14-15)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2-1/2\" tube, BWG 14-15",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2500 - 14 one turn tube cutter for a 2-1/2\" tube, tube gauge BWG 14-15, tube inside diameter range 58.90 - 60.00 mm, tool bit 63.50 mm. Spare tool bit TOTC - 2500 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2500 - 16 (BWG 16-17)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2-1/2\" tube, BWG 16-17",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2500 - 16 one turn tube cutter for a 2-1/2\" tube, tube gauge BWG 16-17, tube inside diameter range 60.00 - 61.00 mm, tool bit 63.50 mm. Spare tool bit TOTC - 2500 - TB."
+  },
+  {
+   "series": "TOTC",
+   "model": "TOTC - 2500 - 18 (BWG 18-19)",
+   "page": 63,
+   "kind": "tube tool lookup",
+   "heading": "TOTC one turn cutter for a 2-1/2\" tube, BWG 18-19",
+   "notes": [],
+   "variants": [],
+   "text": "TOTC - 2500 - 18 one turn tube cutter for a 2-1/2\" tube, tube gauge BWG 18-19, tube inside diameter range 60.70 - 61.70 mm, tool bit 63.50 mm. Spare tool bit TOTC - 2500 - TB."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-25-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1/4\" tube, BWG 18",
+   "notes": [
+    "inside diameter 0.38 mm does not match outside diameter 6.35 mm less two walls",
+    "inside diameter 0.38 mm is printed as .152 in"
+   ],
+   "variants": [],
+   "text": "TMTP-25-18 manual tube puller for a 1/4\" (6.35 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 0.38 mm (.152 in). Spare spear TMPS-25-18. Note: in the catalogue inside diameter 0.38 mm does not match outside diameter 6.35 mm less two walls; inside diameter 0.38 mm is printed as .152 in. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-38-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/8\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-38-16 manual tube puller for a 3/8\" (9.52 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 6.22 mm (.245 in). Spare spear TMPS-38-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-38-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/8\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-38-18 manual tube puller for a 3/8\" (9.52 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 7.04 mm (.277 in). Spare spear TMPS-38-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-38-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/8\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-38-20 manual tube puller for a 3/8\" (9.52 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 7.75 mm (.305 in). Spare spear TMPS-38-20."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-50-14",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1/2\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-50-14 manual tube puller for a 1/2\" (12.70 mm) tube, tube gauge BWG 14, wall thickness 2.11 mm (.083 in), tube inside diameter 8.48 mm (.334 in). Spare spear TMPS-50-14."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-50-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1/2\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-50-16 manual tube puller for a 1/2\" (12.70 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 9.40 mm (.370 in). Spare spear TMPS-50-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-50-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1/2\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-50-18 manual tube puller for a 1/2\" (12.70 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 10.21 mm (.402 in). Spare spear TMPS-50-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-50-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1/2\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-50-20 manual tube puller for a 1/2\" (12.70 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 10.92 mm (.430 in). Spare spear TMPS-50-20."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-63-14",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 5/8\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-63-14 manual tube puller for a 5/8\" (15.88 mm) tube, tube gauge BWG 14, wall thickness 2.10 mm (.083 in), tube inside diameter 11.66 mm (.459 in). Spare spear TMPS-63-14."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-63-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 5/8\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-63-16 manual tube puller for a 5/8\" (15.88 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 12.57 mm (.495 in). Spare spear TMPS-63-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-63-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 5/8\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-63-18 manual tube puller for a 5/8\" (15.88 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 13.39 mm (.527 in). Spare spear TMPS-63-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-63-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 5/8\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-63-20 manual tube puller for a 5/8\" (15.88 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 14.10 mm (.555 in). Spare spear TMPS-63-20."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-75-14",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/4\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-75-14 manual tube puller for a 3/4\" (19.05 mm) tube, tube gauge BWG 14, wall thickness 2.10 mm (.083 in), tube inside diameter 14.86 mm (.585 in). Spare spear TMPS-75-14."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-75-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/4\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-75-16 manual tube puller for a 3/4\" (19.05 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 15.75 mm (.620 in). Spare spear TMPS-75-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-75-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/4\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-75-18 manual tube puller for a 3/4\" (19.05 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 16.56 mm (.652 in). Spare spear TMPS-75-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-75-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 3/4\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-75-20 manual tube puller for a 3/4\" (19.05 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 17.27 mm (.680 in). Spare spear TMPS-75-20."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-87-14",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 7/8\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-87-14 manual tube puller for a 7/8\" (22.22 mm) tube, tube gauge BWG 14, wall thickness 2.10 mm (.083 in), tube inside diameter 18.01 mm (.709 in). Spare spear TMPS-87-14."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-87-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 7/8\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-87-16 manual tube puller for a 7/8\" (22.22 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 18.92 mm (.745 in). Spare spear TMPS-87-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-87-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 7/8\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-87-18 manual tube puller for a 7/8\" (22.22 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 19.74 mm (.777 in). Spare spear TMPS-87-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-87-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 7/8\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-87-20 manual tube puller for a 7/8\" (22.22 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 20.45 mm (.805 in). Spare spear TMPS-87-20."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-100-14",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1\" tube, BWG 14",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-100-14 manual tube puller for a 1\" (25.40 mm) tube, tube gauge BWG 14, wall thickness 2.10 mm (.083 in), tube inside diameter 21.18 mm (.834 in). Spare spear TMPS-100-14."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-100-16",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1\" tube, BWG 16",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-100-16 manual tube puller for a 1\" (25.40 mm) tube, tube gauge BWG 16, wall thickness 1.65 mm (.065 in), tube inside diameter 22.10 mm (.870 in). Spare spear TMPS-100-16."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-100-18",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1\" tube, BWG 18",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-100-18 manual tube puller for a 1\" (25.40 mm) tube, tube gauge BWG 18, wall thickness 1.24 mm (.049 in), tube inside diameter 22.91 mm (.902 in). Spare spear TMPS-100-18."
+  },
+  {
+   "series": "TMTP",
+   "model": "TMTP-100-20",
+   "page": 64,
+   "kind": "tube tool lookup",
+   "heading": "Manual tube puller for a 1\" tube, BWG 20",
+   "notes": [],
+   "variants": [],
+   "text": "TMTP-100-20 manual tube puller for a 1\" (25.40 mm) tube, tube gauge BWG 20, wall thickness 0.88 mm (.035 in), tube inside diameter 23.62 mm (.930 in). Spare spear TMPS-100-20."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-375 TKT-375 TCT-375",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 3/8\" tube: TWR-375 (MT shank 1); TKT-375; TCT-375."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-500 TKT-500 TCT-500",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 1/2\" tube: TWR-500 (MT shank 2); TKT-500; TCT-500."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-625 TKT-625 TCT-625",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 5/8\" tube: TWR-625 (MT shank 2); TKT-625; TCT-625."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-750 TKT-750 TCT-750",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 3/4\" tube: TWR-750 (MT shank 2); TKT-750; TCT-750."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-875 TKT-875 TCT-875",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 7/8\" tube: TWR-875 (MT shank 2); TKT-875; TCT-875."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-1000 TKT-1000 TCT-1000",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 1\" tube: TWR-1000 (MT shank 3); TKT-1000; TCT-1000."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-1250 TKT-1250 TCT-1250",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 1-1/4\" tube: TWR-1250 (MT shank 3); TKT-1250; TCT-1250."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-1500 TKT-1500 TCT-1500",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 1-1/2\" tube: TWR-1500 (MT shank 3); TKT-1500; TCT-1500."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-1750 TKT-1750 TCT-1750",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 1-3/4\" tube: TWR-1750 (MT shank 3); TKT-1750; TCT-1750."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-2000 TKT-2000 TCT-2000",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 2\" tube: TWR-2000 (MT shank 3); TKT-2000; TCT-2000."
+  },
+  {
+   "series": "TWR",
+   "model": "TWR-2500 TKT-2500 TCT-2500",
+   "page": 61,
+   "kind": "tube tool lookup",
+   "heading": "Tube removal tools for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube removal tools for a 2-1/2\" tube: TWR-2500 (MT shank 4); TKT-2500; TCT-2500."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 375",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 3/8\" (9.52 mm) tube, gauge BWG 16-22: TTF - 375; TTFB - 375; TTFB - 375 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 500",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1/2\" (12.70 mm) tube, gauge BWG 15-20: TTF - 500; TTFB - 500; TTFB - 500 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 625",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 5/8\" (15.87 mm) tube, gauge BWG 14-18: TTF - 625; TTFB - 625; TTFB - 625 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 750",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 3/4\" (19.05 mm) tube, gauge BWG 10-18: TTF - 750; TTFB - 750; TTFB - 750 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 875",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 7/8\" (22.22 mm) tube, gauge BWG 13-18: TTF - 875; TTFB - 875; TTFB - 875 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1000",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1\" (25.40 mm) tube, gauge BWG 11-18: TTF - 1000; TTFB - 1000; TTFB - 1000 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1125",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-1/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-1/8\" (28.57 mm) tube, gauge BWG 11-18: TTF - 1125; TTFB - 1125; TTFB - 1125 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1250",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-1/4\" (31.75 mm) tube, gauge BWG 11-18: TTF - 1250; TTFB - 1250; TTFB - 1250 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1375",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-3/8\" (34.92 mm) tube, gauge BWG 11-18: TTF - 1375; TTFB - 1375; TTFB - 1375 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1500",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-1/2\" (38.10 mm) tube, gauge BWG 11-18: TTF - 1500; TTFB - 1500; TTFB - 1500 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1625",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-5/8\" (41.27 mm) tube, gauge BWG 11-18: TTF - 1625; TTFB - 1625; TTFB - 1625 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1750",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-3/4\" (44.45 mm) tube, gauge BWG 11-18: TTF - 1750; TTFB - 1750; TTFB - 1750 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 1875",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 1-7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 1-7/8\" (47.62 mm) tube, gauge BWG 11-18: TTF - 1875; TTFB - 1875; TTFB - 1875 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 2000",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 2\" (50.80 mm) tube, gauge BWG 11-18: TTF - 2000; TTFB - 2000; TTFB - 2000 - SS (stainless steel version)."
+  },
+  {
+   "series": "TTF",
+   "model": "TTF - 2500",
+   "page": 47,
+   "kind": "tube tool lookup",
+   "heading": "Tube end facer for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube end facer for a 2-1/2\" (63.50 mm) tube, gauge BWG 11-18: TTF - 2500; TTFB - 2500; TTFB - 2500 - SS (stainless steel version)."
   }
  ],
  "summaries": [],
@@ -4720,6 +5613,11 @@
   28,
   30,
   32,
-  34
+  34,
+  47,
+  61,
+  62,
+  63,
+  64
  ]
 }
