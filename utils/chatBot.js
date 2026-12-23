@@ -12,7 +12,7 @@
 // the search did not return is removed, so the bot cannot invent a URL.
 
 const { ALWAYS_LINKABLE } = require('./chatStaticPages');
-const TUBE_NOTE = 'Exact catalogue models for this tube. Name only the tool the visitor asked about (and at most the main ones), never a long list. If the gauge was not given, ask for it before naming a single model for a gauge-specific tool such as a mandrel or seal. Tritorc engineers confirm the final choice. For the visitor to check that a tool fits their equipment, send them to the tube expansion calculator and expander selector at /tools/tube-expander-selector, or the 3D equipment finder at /applications.';
+const TUBE_NOTE = 'Exact catalogue models for this tube. Name only the tool the visitor asked about (and at most the main ones), never a long list. Each group has the website page of that tool family: link it, using the page_title as the link text, next to the model you name. If the gauge was not given, ask for it before naming a single model for a gauge-specific tool such as a mandrel or seal. Tritorc engineers confirm the final choice. For the visitor to check that a tool fits their equipment, send them to the tube expansion calculator and expander selector at /tools/tube-expander-selector, or the 3D equipment finder at /applications.';
 const { cardTitle } = require('./chatMedia');
 const { tensionersCovering } = require('./chatSearch');
 const { lookupNut, SOCKET_NOTE } = require('./chatNutSizes');
@@ -314,6 +314,7 @@ function createClaudeBot({ client, kb, db, model = DEFAULT_MODEL, log = console 
     }
     if (block.name === 'find_tube_tool') {
       const r = require('./chatTubeFinder').find({ size: String(input.size || '').slice(0, 60), gauge: String(input.gauge || '').slice(0, 20) });
+      for (const g of r.groups || []) { const u = normalizeUrl(g.url); ctx.allowed.add(u); if (!ctx.titles.has(u)) ctx.titles.set(u, g.page_title); }
       return { content: JSON.stringify({ ...r, note: TUBE_NOTE }) };
     }
     if (block.name === 'find_tensioner') {

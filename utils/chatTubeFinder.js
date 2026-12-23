@@ -17,6 +17,31 @@ const FAMILIES = {
 };
 const ORDER = Object.keys(FAMILIES);
 
+// The website page for each tool family (all exist on the site; families without their own page link to the nearest category).
+const PAGES = {
+  'T-800/1200': ['/tube-expanders/heat-exchanger-tube-expanders-t-800-1200-series-3-rollers', 'T-800/1200 Series Tube Expanders'],
+  'T-8012': ['/tube-expanders/heat-exchanger-tube-expanders-t-8012-series', 'T-8012 Series Tube Expanders'],
+  'T-1000': ['/tube-expanders/boiler-tube-expanders-t-1000-series', 'T-1000 Series Boiler Tube Expanders'],
+  'T-3000': ['/tube-expanders/boiler-tube-expanders-t-3000-series', 'T-3000 Series Boiler Tube Expanders'],
+  'T-114': ['/tube-expanders/boiler-tube-expanders-t-114-series', 'T-114 Series Boiler Tube Expanders'],
+  TA: ['/tube-expanders/boiler-tube-expanders-ta-series', 'TA Series Boiler Tube Expanders'],
+  TAF3: ['/tube-expanders/boiler-tube-expanders-taf3-series', 'TAF3 Series Boiler Tube Expanders'],
+  TPM: ['/tube-installation-tools', 'Tube Installation Tools'],
+  TTK: ['/tube-installation-tools/tube-to-tubesheet-joint-testing-kit', 'Tube To Sheet Joint Testing Kits'],
+  TTG: ['/tube-installation-tools/tube-guide', 'Tube Guides'],
+  TFT: ['/tube-installation-tools/flaring-tool', 'Tube Installation Flaring Tools'],
+  TTF: ['/tube-installation-tools', 'Tube Installation Tools'],
+  TOTC: ['/tube-removal-tools/internal-tube-cutter-totc-series', 'One Turn Internal Tube Cutter'],
+  TMTP: ['/tube-removal-tools/manual-tube-puller', 'Manual Tube Puller'],
+  TATP: ['/tube-removal-tools/internal-tube-cutter-tatp-series', 'Push Type Internal Tube Cutter, TATP Series'],
+  TREAMER: ['/tube-installation-tools/tubesheet-hole-reamer', 'Tube Sheet Hole Reamers'],
+  TCUTTERHEAD: ['/tube-cleaners', 'Tube Cleaners'],
+  TBRUSH: ['/tube-cleaners', 'Tube Cleaners'],
+  TSB: ['/tube-installation-tools/tubesheet-hole-brush', 'Tube Sheet Hole Brushes'],
+  TWR: ['/tube-removal-tools', 'Tube Removal Tools'],
+  TST: ['/tube-installation-tools/tubesheet-grooving-tool', 'Tube Sheet Grooving Tools, TST Series'],
+};
+
 const FRACTION = '\\d+(?:[- ]\\d+\\/\\d+|\\/\\d+|\\.\\d+)?';
 const SIZE_RES = [new RegExp(`\\bfor an? (${FRACTION})(?:"|\\s*in\\b|\\s*inch)?\\s*(?:\\([^)]*\\)\\s*)?tube`, 'i'), new RegExp(`\\btube (${FRACTION})"`, 'i'), new RegExp(`(${FRACTION})"\\s*(?:\\([^)]*\\)\\s*)?tube`, 'i')];
 const GAUGE_RE = /\bBWG\s*(\d+)(?:\s*-\s*(\d+))?/i;
@@ -85,7 +110,7 @@ function find({ size, gauge } = {}) {
       const fit = rows.filter((r) => !r.gauge || (g >= Math.min(...r.gauge) && g <= Math.max(...r.gauge)));
       if (fit.length) rows = fit; else continue; // a tool printed only for other gauges does not fit this one
     }
-    groups.push({ family: FAMILIES[series], tools: rows.slice(0, 4).map((r) => ({ model: r.model, page: r.page, gauge: r.gauge ? `BWG ${r.gauge[0] === r.gauge[1] ? r.gauge[0] : `${r.gauge[0]}-${r.gauge[1]}`}` : null, text: r.text.slice(0, 380) })), more: Math.max(0, rows.length - 4) });
+    groups.push({ family: FAMILIES[series], url: PAGES[series][0], page_title: PAGES[series][1], tools: rows.slice(0, 4).map((r) => ({ model: r.model, page: r.page, gauge: r.gauge ? `BWG ${r.gauge[0] === r.gauge[1] ? r.gauge[0] : `${r.gauge[0]}-${r.gauge[1]}`}` : null, text: r.text.slice(0, 380) })), more: Math.max(0, rows.length - 4) });
   }
   const tube = show(parsed.inch);
   const text = groups.length
@@ -94,4 +119,4 @@ function find({ size, gauge } = {}) {
   return { tube, gauge: g != null ? `BWG ${g}` : null, gaugeGiven: g != null, groups, text };
 }
 
-module.exports = { find, records, parseSize, toInch, FAMILIES };
+module.exports = { PAGES, find, records, parseSize, toInch, FAMILIES };

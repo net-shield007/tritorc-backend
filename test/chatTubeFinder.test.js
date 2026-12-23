@@ -35,3 +35,10 @@ test('without a gauge every printed gauge is offered; an unprinted size is said 
 test('the website tools the assistant sends visitors to are linkable', () => {
   for (const p of ['/tools/tube-expander-selector', '/tools/flange-viewer', '/applications']) assert.ok(ALWAYS_LINKABLE.includes(p), p);
 });
+
+test('every tool family in the answer carries its website page', () => {
+  const r = find({ size: '1-1/4 inch', gauge: 'BWG 14' });
+  assert.ok(r.groups.length > 8);
+  for (const g of r.groups) assert.match(g.url, /^\/tube-/, g.family);
+  assert.equal(r.groups.find((g) => /Tube guides/.test(g.family)).url, '/tube-installation-tools/tube-guide');
+});
