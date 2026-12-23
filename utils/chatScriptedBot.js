@@ -12,7 +12,7 @@ const createScriptedBot = ({ kb } = {}) => async function bot({ session, text, o
   const t = String(text).toLowerCase();
   const out = {};
   let reply = 'I can help with Tritorc tools. Tell me what is going wrong or what you need, for example a torque wrench, or say "quote" to send an enquiry.';
-  if (/person|manager|human|agent/.test(t)) { reply = 'Of course, I am connecting you to our team.'; out.requestHuman = 'asked'; }
+  if (/person|manager|human|\bagent\b(?!s? (in|of|for)\b)/.test(t)) { reply = 'Of course, I am connecting you to our team.'; out.requestHuman = 'asked'; }
   else if (/quote|price|quotation|buy|purchase/.test(t)) {
     if (session.visitor_email && session.visitor_name && session.consent_at) {
       reply = 'Thank you, that is clear. I have passed your details to our sales team, who will contact you by email.';
