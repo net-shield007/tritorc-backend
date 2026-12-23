@@ -6,6 +6,7 @@ const STATIC_PAGES = [
   { type: 'tool', url: '/tools/bolt-tensioning-calculator', title: 'Bolt tensioning calculator', body: 'Tensioner, pump pressure and stud groups for every pass when tensioning flange studs.' },
   { type: 'tool', url: '/tools/tube-expander-selector', title: 'Tube expansion calculator and expander selector', body: 'Check the wall reduction of a rolled tube joint and find the right expander for your tube.' },
   { type: 'tool', url: '/tools/engineering-reference-tool', title: 'Engineering reference tool', body: 'Unit conversions, nut and bolt sizes, formulas, checklists and flange tables in one combined report.' },
+  { type: 'page', url: '/applications', title: '3D equipment finder (applications)', body: 'Pick your equipment in 3D, see where Tritorc tools fit and which tools suit the job: wells and rigs, aerospace and defence, heat exchangers, flanges and more. Use it to check that a tool fits before you ask for a quotation.' },
   { type: 'tool', url: '/tools/flange-viewer', title: '3D flange viewer and data sheet', body: 'Open a CAD model of your flange, measure bolts, nuts and clearances in 3D, and record them in an application data sheet.' },
   { type: 'tool', url: '/tools/hot-tap-questionnaire', title: 'Hot tap questionnaire', body: 'Tell us about your line, valve and tapping requirements so we can recommend the right hot tapping setup.' },
   { type: 'tool', url: '/tools/pipe-freezing-questionnaire', title: 'Pipe freezing questionnaire', body: 'Share your pipe, fluid and isolation details for a pipe freezing job.' },
@@ -16,6 +17,6 @@ const STATIC_PAGES = [
 ];
 
 // Paths the bot may always link to, besides what a search returned.
-const ALWAYS_LINKABLE = ['/contact-us', '/tools/bolt-torquing-calculator', '/tools/bolt-tensioning-calculator', '/tools/tube-expander-selector'];
+const ALWAYS_LINKABLE = ['/contact-us', '/applications', '/tools/flange-viewer', '/tools/bolt-torquing-calculator', '/tools/bolt-tensioning-calculator', '/tools/tube-expander-selector'];
 
 module.exports = { STATIC_PAGES, ALWAYS_LINKABLE };
