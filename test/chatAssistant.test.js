@@ -440,3 +440,35 @@ test('the lead form fills in missing details, and refuses an invalid email or an
     assert.equal(nobody.status, 401);
   } finally { await t.close(); }
 });
+
+test('ended chats can be filtered by lead, outcome, country, agent, date and the visitor\'s words, and the filters combine', async () => {
+  const t = await setup();
+  try {
+    const sam = await t.addAgent('Sam');
+    const boss = await t.addAgent('Boss', { role: 'supervisor' });
+    const a = await t.visitor({ ...DETAILS });
+    await a.as('POST', '/message', { text: 'Which wrench for M36 bolts?' });
+    await a.as('POST', '/end', {});
+    const b = await t.visitor({ ...DETAILS, name: 'Ravi Nair', email: 'ravi@steelco.example', company: 'Steelco' });
+    await b.as('POST', '/message', { text: 'Need a tube expander for boilers' });
+    await b.as('POST', '/handoff', {});
+    await sam.as('POST', `/sessions/${b.id}/accept`, {});
+    await sam.as('POST', `/sessions/${b.id}/close`, {});
+    await t.knex('chat_sessions').where({ id: b.id }).update({ lead_ref: 'TR-C9', resolution: 'resolved', country: 'IN' });
+    await t.knex('chat_sessions').where({ id: a.id }).update({ country: 'OM', resolution: 'unresolved' });
+    const ids = async (qs) => (await boss.as('GET', `/history?${qs}`)).body.chats.map((c) => c.sessionId).sort();
+    assert.deepEqual(await ids('lead=yes'), [b.id]);
+    assert.deepEqual(await ids('lead=no'), [a.id]);
+    assert.deepEqual(await ids('outcome=unresolved'), [a.id]);
+    assert.deepEqual(await ids('outcome=resolved'), [b.id]);
+    assert.deepEqual(await ids('country=om'), [a.id]);
+    assert.deepEqual(await ids(`agent=${sam.id}`), [b.id]);
+    assert.deepEqual(await ids('agent=none'), [a.id]);
+    assert.deepEqual(await ids('q=boilers'), [b.id], 'searches what the visitor said');
+    assert.deepEqual(await ids('lead=yes&country=om'), [], 'filters combine');
+    const today = new Date().toISOString().slice(0, 10);
+    assert.deepEqual(await ids(`from=${today}&to=${today}`), [a.id, b.id].sort());
+    assert.deepEqual(await ids('to=2000-01-01'), []);
+    assert.deepEqual(await ids("product=%25'; drop table chat_sessions; --"), [], 'odd input is harmless');
+  } finally { await t.close(); }
+});

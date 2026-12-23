@@ -183,7 +183,19 @@ function buildRouter(deps = {}) {
   // the ones nobody handled and the ones they handled themselves (like the live lists).
   router.get('/history', wrap(async (req, res) => {
     const term = chat.clean(req.query.q, 100).toLowerCase();
-    const rows = await db('chat_sessions as s').where('s.mode', 'closed').orderBy('s.closed_at', 'desc').limit(term ? 500 : 150)
+    // Optional filters (all combine): lead=yes|no, outcome=resolved|unresolved|none, country, product (part of the page slug),
+    // agent (the agent id who handled it, or "none" for chats nobody handled), from / to (YYYY-MM-DD, by the day it ended).
+    const q = req.query;
+    const day = (v, end) => { const m = /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? new Date(`${v}T${end ? '23:59:59.999' : '00:00:00'}Z`) : null; return m && !Number.isNaN(m.getTime()) ? m : null; };
+    const filtered = !!(term || q.lead || q.outcome || q.country || q.product || q.agent || q.from || q.to);
+    const query = db('chat_sessions as s').where('s.mode', 'closed');
+    if (q.lead === 'yes') query.whereNotNull('s.lead_ref'); else if (q.lead === 'no') query.whereNull('s.lead_ref');
+    if (q.outcome === 'resolved' || q.outcome === 'unresolved') query.where('s.resolution', q.outcome); else if (q.outcome === 'none') query.whereNull('s.resolution');
+    if (q.country) query.whereRaw('lower(s.country) = ?', [chat.clean(q.country, 80).toLowerCase()]);
+    if (q.product) query.whereRaw("lower(coalesce(s.product_slug, '')) like ?", [`%${chat.clean(q.product, 80).toLowerCase().replace(/[%_\\]/g, '')}%`]);
+    if (day(q.from)) query.where('s.closed_at', '>=', day(q.from));
+    if (day(q.to, true)) query.where('s.closed_at', '<=', day(q.to, true));
+    const rows = await query.orderBy('s.closed_at', 'desc').limit(filtered ? 500 : 150)
       .select('s.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.created_at', 's.closed_at');
     const ids = rows.map((r) => r.sessionId);
     const handoffs = ids.length ? await db('chat_handoffs as h').leftJoin('chat_agents as a', 'a.id', 'h.agent_id').whereIn('h.session_id', ids).whereNotNull('h.agent_id').select('h.session_id', 'h.agent_id', 'a.name as agentName') : [];
@@ -200,8 +212,10 @@ function buildRouter(deps = {}) {
     for (const r of rows) {
       const hs = handled[r.sessionId] || [];
       if (req.agent.role !== 'supervisor' && hs.some((h) => h.agent_id !== req.agent.id)) continue;
-      if (term && !`${r.visitor_name || ''} ${r.visitor_email || ''} ${r.visitor_company || ''}`.toLowerCase().includes(term)) continue;
+      if (q.agent === 'none' && hs.length) continue;
+      if (q.agent && q.agent !== 'none' && !hs.some((h) => String(h.agent_id) === String(q.agent))) continue;
       const last = await db('chat_messages').where({ session_id: r.sessionId, sender: 'visitor' }).orderBy('id', 'desc').first('body');
+      if (term && !`${r.visitor_name || ''} ${r.visitor_email || ''} ${r.visitor_company || ''} ${last ? last.body : ''}`.toLowerCase().includes(term)) continue;
       out.push({ ...r, endedBy: endedBy[r.sessionId] || null, handledBy: hs.length ? hs[hs.length - 1].agentName : null, lastVisitorMessage: last ? String(last.body).slice(0, 140) : null });
       if (out.length >= 60) break;
     }
