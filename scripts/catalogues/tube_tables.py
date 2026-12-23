@@ -5,7 +5,7 @@ A cell is read by the column its x position falls in; a "-" cell means the catal
 (tube ID in mm against inches, and the tool's entry size <= tube ID <= maximum expansion) and a row that fails is reported, not guessed.
 """
 import json, re, sys
-from words import PdfReader, rows
+from words import PdfReader, rows, page_words
 
 SLUG = "tube-tool-catalogue-final"
 TITLE = "Tritorc Tube Tool catalogue"
@@ -159,8 +159,181 @@ def t8012_text(r):
     if r["notes"]: s += " Note: in the catalogue " + "; ".join(r["notes"]) + ". Confirm with the Tritorc team before quoting these figures."
     return s
 
+def bwg_range(text):
+    t = text.replace(" ", "")
+    m = re.fullmatch(r"(\d+)(?:-(\d+))?", t)
+    return (int(m.group(1)), int(m.group(2) or m.group(1))) if m else None
+
+def id_span(od, rng):
+    """Smallest and largest tube inside diameter of a size across its gauge range."""
+    ths = [BWG_IN.get(g) for g in range(rng[0], rng[1] + 1)]
+    if not ths or any(t is None for t in ths): return None
+    return od_value(od) - 2 * max(ths), od_value(od) - 2 * min(ths)
+
+def sheet_header(reader, page):
+    """Tube sheet thickness ranges by code from the page header: the first row of quoted sizes is where each range starts, the second where it ends."""
+    ws = page_words(reader, page)
+    codes_row = next((y for y, p in rows(reader, page) if "Codes" in " ".join(t for x, t in p)), None)
+    if codes_row is None: return {}
+    codes = [int(t) for y, t in [(w["y"], w["t"]) for w in ws if abs(w["y"] - codes_row) < 6 and re.fullmatch(r"\d{1,2}", w["t"].strip())]] or \
+            [int(c) for c in re.findall(r"\d+", " ".join(w["t"] for w in ws if abs(w["y"] - codes_row) < 6 and "Codes" in w["t"]).split(">")[-1])]
+    sizes = []
+    for y, p in rows(reader, page):
+        if codes_row + 6 < y < codes_row + 75 and "Min" not in " ".join(t for x, t in p):
+            sizes.append((y, [t for x, t in sorted(p) for t in re.findall(r"\d[\d./]*\u201d", t)]))
+    flat = [(y, q) for y, qs in sizes for q in qs]
+    # keep the two rows closest above the codes row that hold exactly one size per code
+    rowsq = [qs for y, qs in sizes if len(qs) == len(codes)]
+    if len(rowsq) < 2 and len(flat) >= 2 * len(codes):
+        rowsq = [[q for y, q in flat[:len(codes)]], [q for y, q in flat[len(codes):2 * len(codes)]]]
+    if len(rowsq) < 2: return {}
+    lo, hi = rowsq[-2], rowsq[-1]  # the upper row of sizes is where each range starts, the lower row where it ends
+    clean = lambda q: re.sub(r"(\d)\.(\d/\d)", r"\1-\2", q).replace("\u201d", '"')
+    return {c: (clean(a), clean(b)) for c, a, b in zip(codes, lo, hi)}
+
+def clean_od(t):
+    t = t.strip().replace("\u201d", "")
+    return re.sub(r"(\d)\.(\d/\d)", r"\1-\2", t) + '"'
+
+def boiler_rows(reader, page, problems, series, carry):
+    header = sheet_header(reader, page)
+    raw = []; labels = []
+    for y, pieces in rows(reader, page):
+        texts = [(x, t.strip()) for x, t in pieces]
+        figs = [(x, t) for x, t in texts if 265 <= x < 395 and NUM.match(t)]
+        models = [t for x, t in sorted(texts) if re.match(r"^T\d{3,4}/\d+$", t)]
+        if len(figs) >= 4 and models:
+            c = {}
+            for k, lo, hi in (("emm", 265, 300), ("ein", 300, 328), ("xmm", 328, 358), ("xin", 358, 395)):
+                v = [t for x, t in figs if lo <= x < hi]; c[k] = v[0] if v else None
+            if None in c.values(): problems.append(f"p{page} y{round(y)}: incomplete figures"); continue
+            left = [(x, t) for x, t in texts if x < 265]
+            lab = next((t for x, t in left if x < 182 and re.fullmatch(r"\d(?:\.\d/\d)?", t)), None)
+            b1 = next((t for x, t in left if 182 <= x < 213), None); o2 = next((t for x, t in left if 213 <= x < 243), None); b2 = next((t for x, t in left if 243 <= x < 270), None)
+            raw.append({"y": y, "page": page, "label": lab, "b1": b1, "o2": o2, "b2": b2, **c, "models": models})
+        else:
+            for x, t in texts:
+                if x < 182 and re.fullmatch(r"\d(?:\.\d/\d)?", t): labels.append(t)
+    cands = sorted({clean_od(r["label"]) for r in raw if r["label"]} | {clean_od(t) for t in labels} | ({carry} if carry else set()), key=od_value)
+    out = []; prev = carry
+    for r in raw:
+        notes = []; rng = bwg_range(r["b1"] or "")
+        tag = f"p{page} y{round(r['y'])}"
+        for a_, b_ in (("ein", "emm"), ("xin", "xmm")):
+            if abs(float(r[a_]) * 25.4 - float(r[b_])) > 0.6: problems.append(f"{tag}: {r[a_]} in is not {r[b_]} mm"); notes.append(f"{r[a_]} in is printed as {r[b_]} mm")
+        if not rng: problems.append(f"{tag}: cannot read gauge {r['b1']}"); continue
+        # a printed figure that disagrees with its own millimetres is allowed for here: the check uses the wider of the two readings
+        lo_id, hi_id = min(float(r["ein"]), float(r["emm"]) / 25.4) - 0.025, max(float(r["xin"]), float(r["xmm"]) / 25.4) + 0.025
+        ok = lambda od, rg: (lambda sp: sp is not None and sp[0] >= lo_id and sp[1] <= hi_id)(id_span(od, rg))
+        pool = [clean_od(r["label"])] if r["label"] else [o for o in cands if prev is None or od_value(o) >= od_value(prev) - 1e-9]
+        fit = [o for o in pool if ok(o, rng)]
+        if not fit: problems.append(f"{tag}: no tube size fits gauge {r['b1']} between {r['ein']} and {r['xin']} in"); od1 = prev
+        else: od1 = fit[0]
+        if len(fit) > 1 and not r["label"]: notes_amb = True
+        prev = od1
+        second = None
+        if r["o2"] and r["b2"]:
+            rg2 = bwg_range(r["b2"]); od2 = clean_od(r["o2"])
+            if rg2 and ok(od2, rg2): second = (od2, r["b2"].replace(" ", ""))
+            else: problems.append(f"{tag}: second size {r['o2']} gauge {r['b2']} does not fit")
+        codes = sorted(header)
+        by_code = {}
+        for i, m in enumerate(r["models"]):
+            suffix = int(m.split("/")[1])
+            code = suffix if suffix in header or not codes or i >= len(codes) else codes[i]
+            if code != suffix: problems.append(f"{tag}: {m} sits in the code {code} column"); notes.append(f"{m} is printed in the code {code} column")
+            by_code[code] = m
+        out.append({**r, "by_code": by_code, "od1": od1, "second": second, "gauge1": r["b1"].replace(" ", ""), "notes": notes, "header": header})
+    return out, prev
+
+def boiler_text(r, series):
+    sheet = "; ".join(f'code {c}: {m}' + (f' (tube sheet thickness {r["header"][c][0]} to {r["header"][c][1]})' if c in r["header"] else "") for c, m in sorted(r["by_code"].items()))
+    size = f'{r["od1"]} tube, gauge BWG {r["gauge1"]}' + (f' (also {r["second"][0]} tube, BWG {r["second"][1]})' if r["second"] else "")
+    t = (f'{series} boiler tube expander for a {size}. The tool enters from {r["ein"]} in ({r["emm"]} mm) and expands to {r["xin"]} in ({r["xmm"]} mm). '
+         f'Expander models by tube sheet thickness code: {sheet}.')
+    if r["notes"]: t += " Note: in the catalogue " + "; ".join(r["notes"]) + ". Confirm with the Tritorc team before quoting these figures."
+    return t
+
+FIG4 = re.compile(r"(\d{2,3}\.\d)\s+(\d\.\d{3})\s+(\d{2,3}\.\d)\s+(\d\.\d{3})")
+OD_RE = r"\d{1,2}(?:\.\d/\d)?|\d/\d"
+BWG_RE = r"\d{1,2}(?:\s*-\s*\d{1,2})?"
+STD_ODS = ['1/2"', '5/8"', '3/4"', '7/8"', '1"', '1-1/4"', '1-3/8"', '1-1/2"', '1-5/8"', '1-3/4"', '1-7/8"', '2"', '2-1/4"', '2-1/2"', '2-3/4"', '3"', '3-1/4"', '3-1/2"', '3-3/4"', '4"', '4-1/4"', '4-1/2"', '5"']
+
+def header_from_text(reader, page):
+    rs = rows(reader, page)
+    codes_y = next((y for y, p in rs if "Codes" in " ".join(t for x, t in p)), None)
+    if codes_y is None: return {}
+    text_of = lambda p: " ".join(t for x, t in p)
+    codes = [int(c) for c in re.findall(r"\d+", text_of(next(p for y, p in rs if y == codes_y)).split(">")[-1])]
+    qs = [(y, re.findall(r"\d[\d./]*\u201d", text_of(p))) for y, p in rs if codes_y < y < codes_y + 80]
+    qs = [(y, q) for y, q in qs if len(q) == len(codes)]
+    if len(qs) < 2: return {}
+    fix = lambda q: re.sub(r"(\d)\.(\d/\d)", r"\1-\2", q).replace("\u201d", '"')
+    return {c: (fix(a), fix(b)) for c, a, b in zip(codes, qs[-2][1], qs[-1][1])}
+
+def parse_left(left):
+    """'15 1 10', '19 - 20 1.1/8 8', '1 15 - 16 1.1/8 10', '16 - -', '2 7 -8', '4 -5 1.3/4 11 - 13' -> candidate readings (od1, b1, od2, b2)."""
+    t = re.sub(r"(\d)\.?\s*\u00bd", r"\1.1/2", left).strip()
+    t = re.sub(r"\s+", " ", t)
+    out = []
+    pats = [rf"^(?:(?P<o1>{OD_RE}) )?(?P<b1>{BWG_RE})(?: (?P<o2>{OD_RE}) (?P<b2>{BWG_RE}))?(?: -)*$"]
+    for pat in pats:
+        for m in re.finditer(pat, t): out.append(m.groupdict())
+    # the lazy optional groups can hide a second reading, so try the forms explicitly
+    forms = [rf"^(?P<o1>{OD_RE}) (?P<b1>{BWG_RE}) (?P<o2>{OD_RE}) (?P<b2>{BWG_RE})$", rf"^(?P<b1>{BWG_RE}) (?P<o2>{OD_RE}) (?P<b2>{BWG_RE})$",
+             rf"^(?P<o1>{OD_RE}) (?P<b1>{BWG_RE})(?: -)*$", rf"^(?P<b1>{BWG_RE})(?: -)*$"]
+    out = []
+    for f in forms:
+        m = re.match(f, t)
+        if m: out.append({"o1": m.groupdict().get("o1"), "b1": m.group("b1"), "o2": m.groupdict().get("o2"), "b2": m.groupdict().get("b2")})
+    return out
+
+def boiler_text_rows(reader, page, problems, series, stats):
+    header = header_from_text(reader, page)
+    codes = sorted(header)
+    labels = []; raw = []
+    for y, pieces in rows(reader, page):
+        t = " ".join(tx.strip() for x, tx in sorted(pieces) if x >= 80)
+        t = re.sub(r"(\d)\.?\s*\u00bd", r"\1.1/2", t)
+        m = FIG4.search(t)
+        if not m:
+            if y < 480 and re.fullmatch(OD_RE, t.strip()): labels.append(t.strip())
+            continue
+        raw.append({"y": y, "left": t[:m.start()].strip(), "emm": m.group(1), "ein": m.group(2), "xmm": m.group(3), "xin": m.group(4), "right": t[m.end():].split()})
+    cands = sorted({clean_od(l) for l in labels} | set(STD_ODS), key=od_value)
+    out = []
+    for r in raw:
+        tag = f"p{page} y{round(r['y'])}"; notes = []
+        for a_, b_ in (("ein", "emm"), ("xin", "xmm")):
+            if abs(float(r[a_]) * 25.4 - float(r[b_])) > 0.6: problems.append(f"{tag}: {r[a_]} in is not {r[b_]} mm"); notes.append(f"{r[a_]} in is printed as {r[b_]} mm")
+        lo_id, hi_id = min(float(r["ein"]), float(r["emm"]) / 25.4) - 0.03, max(float(r["xin"]), float(r["xmm"]) / 25.4) + 0.03
+        fitsrng = lambda od, rg: (lambda sp: sp is not None and sp[0] >= lo_id and sp[1] <= hi_id)(id_span(od, rg))
+        chosen = None; readings = parse_left(r["left"])
+        for rd in readings:
+            rg1 = bwg_range(rd["b1"]); rg2 = bwg_range(rd["b2"]) if rd["b2"] else None
+            if not rg1: continue
+            if rd["o1"]: opts1 = [clean_od(rd["o1"])] if fitsrng(clean_od(rd["o1"]), rg1) else []
+            else: opts1 = [o for o in cands if fitsrng(o, rg1)]
+            if rd["o2"]:
+                o2 = clean_od(rd["o2"])
+                if not (rg2 and fitsrng(o2, rg2)): continue
+            else: o2 = None
+            if opts1:
+                chosen = {"rd": rd, "opts": opts1, "o2": o2}; break
+        if not chosen: stats["skipped"] += 1; problems.append(f"{tag}: could not read the tube size cells '{r['left']}' against {r['ein']}-{r['xin']} in; row left out"); continue
+        stats["ok"] += 1
+        if len(chosen["opts"]) > 1 and not chosen["rd"]["o1"]: stats["ambiguous"] += 1
+        by_code = {}; toks = r["right"]
+        if codes and len(toks) > len(codes): problems.append(f"{tag}: more model cells than codes {toks}"); notes.append("model cells could not be matched to tube sheet codes")
+        for i, m in enumerate(toks[:len(codes) or None]):
+            if m != "-" and codes: by_code[codes[i]] = m
+        if not codes: by_code = {i + 1: m for i, m in enumerate(toks) if m != "-"}
+        out.append({"y": r["y"], "ein": r["ein"], "emm": r["emm"], "xin": r["xin"], "xmm": r["xmm"], "od1": chosen["opts"] if not chosen["rd"]["o1"] else [clean_od(chosen["rd"]["o1"])],
+                    "gauge1": chosen["rd"]["b1"].replace(" ", ""), "second": (chosen["o2"], chosen["rd"]["b2"].replace(" ", "")) if chosen["o2"] else None, "by_code": by_code, "header": header, "notes": notes})
+    return out
+
 if __name__ == "__main__":
-    reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None
+    reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
         rs = tube_rows(reader, page, problems, od=carry if page not in (6, 10) else None)  # pages 6 and 10 start a new table
         if rs: carry = rs[-1]["od"]
@@ -171,6 +344,18 @@ if __name__ == "__main__":
     for page in (12, 13):
         for r in t8012_rows(reader, page, problems):
             models.append({"series": "T-8012", "model": f'T-8012 tube {r["od"]} BWG {r["gauge"]} p{page}', "page": page, "kind": "tube expander lookup", "heading": f'T-8012 expander for a {r["od"]} tube, BWG {r["gauge"]}', "notes": r["notes"], "variants": [], "text": t8012_text(r)})
+    for page, series in ((28, "T-1000"), (30, "T-1000"), (32, "T-3000"), (34, "T-3000")):
+        rs, carry_od = boiler_rows(reader, page, problems, series, carry_boiler if page not in (28, 32) else None)
+        carry_boiler = carry_od
+        for r in rs:
+            models.append({"series": series, "model": f'{series} boiler tube {r["od1"]} BWG {r["gauge1"]} p{page} y{round(r["y"])}', "page": page, "kind": "boiler tube expander lookup", "heading": f'{series} boiler expander for a {r["od1"]} tube, BWG {r["gauge1"]}', "notes": r["notes"], "variants": [], "text": boiler_text(r, series)})
+    for page, series in ((14, "T-114"), (16, "TA"), (18, "TA"), (20, "TA"), (22, "TAF3"), (24, "TAF3"), (26, "TAF3")):
+        st = {"ok": 0, "skipped": 0, "ambiguous": 0}
+        for r in boiler_text_rows(reader, page, problems, series, st):
+            ods = r["od1"]; od_txt = ods[0] if len(ods) == 1 else " or ".join(ods)
+            r2 = {**r, "od1": od_txt}
+            models.append({"series": series, "model": f'{series} boiler tube {od_txt} BWG {r["gauge1"]} p{page} y{round(r["y"])}', "page": page, "kind": "boiler tube expander lookup", "heading": f'{series} boiler expander for a {od_txt} tube, BWG {r["gauge1"]}', "notes": r["notes"], "variants": [], "text": boiler_text(r2, series)})
+        print("page", page, st)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

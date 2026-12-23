@@ -99,13 +99,14 @@ test('a socket table that runs over several chunks keeps its column line in each
 test('the tube expander lookup tables are rebuilt row by row: tube size and gauge to expander, roll set and mandrel', () => {
   const tube = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data', 'catalogue-tube-tools.json'), 'utf8'));
   const by = (re) => tube.models.find((m) => re.test(m.model));
-  assert.equal(tube.models.length, 225);
+  assert.equal(tube.models.length, 466);
+  assert.match(by(/T-1000 boiler tube 1-3\/4" BWG 10-12 p28/).text, /enters from 1\.444 in \(36\.7 mm\) and expands to 1\.673 in \(42\.5 mm\).*code 7: T1142\/7 \(tube sheet thickness 1-3\/8" to 1-3\/4"\)/);
   assert.match(by(/tube 3\/4" BWG 17 \(3 rollers\) p7/).text, /Tube inside diameter 0\.634 in \(16\.1 mm\).*T-800 series: .*expander T-829 with roll set TR-11; .*expander T-830 with roll set TR-11-A; mandrel TM-9\. T-1200 series: .*expander T-1229/);
   assert.match(by(/tube 3\/4" BWG 17-18 \(5 rollers/).text, /gauge BWG 17 or 18.*expander T-829-5 with roll set TR-7/);
   assert.match(by(/T-8012 tube 2-1\/2" BWG 11/).text, /Expander model T8012-2\.1\/2-10-12, roll set TR-64, mandrel TM-93/);
   // printed figures that disagree are kept and flagged
   assert.match(by(/tube 1\/2" BWG 20 \(3 rollers\) p6/).text, /Note: in the catalogue 0\.406 in is printed as 10\.80 mm/);
-  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 13));
+  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 34));
   const keys = productChunks(tube).map((c) => c.source_key);
   assert.equal(new Set(keys).size, keys.length);
 });
