@@ -417,7 +417,8 @@ function buildRouter(deps = {}) {
     for (const r of rows) {
       const key = String(r.question).toLowerCase().replace(/\s+/g, ' ').trim();
       const g = groups.get(key);
-      if (g) { g.count += 1; g.ids.push(r.id); } else groups.set(key, { id: r.id, ids: [r.id], question: r.question, reason: r.reason, locale: r.locale, count: 1, lastAsked: r.created_at, articleId: r.article_id });
+      if (g) { g.count += 1; g.ids.push(r.id); if (!g.suggestedAnswer && r.suggested_answer) { g.suggestedAnswer = r.suggested_answer; g.suggestionSource = r.suggestion_source; } if (!g.botAnswer && r.bot_answer) g.botAnswer = r.bot_answer; if (r.reason === 'agent_answer') g.reason = r.reason; }
+      else groups.set(key, { id: r.id, ids: [r.id], question: r.question, reason: r.reason, locale: r.locale, count: 1, lastAsked: r.created_at, articleId: r.article_id, botAnswer: r.bot_answer || null, suggestedAnswer: r.suggested_answer || null, suggestionSource: r.suggestion_source || null });
     }
     res.json({ questions: [...groups.values()].slice(0, 100) });
   }));
