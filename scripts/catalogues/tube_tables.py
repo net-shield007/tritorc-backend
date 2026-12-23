@@ -568,6 +568,60 @@ def tool_records(reader, problems):
             add("TFS", model, 70, f"{model} flexible shaft", f"{model} flexible shaft, length {feet} feet ({mt} m). The {core} group is for tube inside diameter {idmm} mm ({idin} in); shaft core outside diameter {cmm} mm ({cin} in), casing outside diameter {smm} mm ({sin_} in), tool end thread {thread}.", notes)
     return recs
 
+def seal_pump_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text.replace("\u201d", '"')})
+    # page 59: power packs and hydraulic tube pulling guns
+    for y, pieces in rows(reader, 59):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        if t and t[0][1] in ("TSTPP - 300",) and len(t) == 7:
+            model, volts, hp, oil, wt, dim, hose = [tx for x, tx in t]
+            add("TSTPP", model, 59, "TSTPP-300 hydraulic power pack", f"{model} hydraulic power pack ({volts} volts / phase), {hp} hp, oil tank {oil} litres, net weight {wt} kg, dimensions {dim} mm, hydraulic hoses {hose}. Maximum working pressure 700 bar. Supplied with 5 m long hydraulic hoses.")
+        elif t and t[0][1].startswith("TSPPP - 300") or (len(t) == 6 and t[0][1] == "-"):
+            pass
+        if t and t[0][1].startswith("TSHPG - ") and len(t) == 7:
+            model, tons, od, stub, kg, lbs, speed = [tx for x, tx in t]; notes = []
+            if abs(float(kg) * 2.2046 - float(lbs)) > 0.05 * float(lbs) + 1: notes.append(f"{kg} kg and {lbs} lbs do not match")
+            for n_ in notes: problems.append(f"p59 {model}: {n_}")
+            add("TSHPG", model, 59, f"{model} hydraulic tube pulling gun", f"{model} hydraulic tube pulling gun: pulling capacity {tons} tons, maximum tube outside diameter through the gun {od} inch, stub pulling capacity {stub} inch, weight {kg} kg ({lbs} lbs), free pulling speed {speed} metres per minute.", notes)
+    ws = rows(reader, 59)
+    pn = next(((y, t) for y, p in ws for x, t in p if t.strip().startswith("TSPPP")), None)
+    if pn:
+        y0 = pn[0]; row = next(((y, sorted((x, tx.strip()) for x, tx in p)) for y, p in ws if 340 < y < 348 and len(p) >= 6), None)
+        if row:
+            t = [tx for x, tx in row[1]]
+            add("TSPPP", "TSPPP - 300", 59, "TSPPP-300 pneumatic power pack", f"TSPPP - 300 pneumatic hydraulic power pack: oil tank {t[2]} litres, net weight {t[3]} kg, dimensions {t[4]} mm, hydraulic hoses {t[5]}. Maximum working pressure 700 bar. Supplied with 5 m long hydraulic hoses.")
+    # page 51: tube seals. The tube size sits beside a middle row of its group, so it is resolved from the figures: tube size less twice the wall of the lowest gauge in the row must equal the smallest inside diameter printed
+    sizes = ["3/8", "1/2", "5/8", "3/4", "7/8", "1", "1-1/8", "1-1/4"]; items = []; acc = {}
+    for y, pieces in rows(reader, 51):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        for x, tx in t:
+            m = re.match(r"^TTM-15-\d+-(.+?)(?:-\d)?$", tx)
+            if m and x > 360:
+                key = m.group(1).replace(".", "-"); acc.setdefault(key, []).append(tx)
+                mate = next((q for xx, q in t if xx > 430 and q.startswith("TTK-15-")), None)
+                if mate and mate not in acc[key]: acc[key].append(mate)
+            m = re.match(r"^TTK-16-(.+)$", tx)
+            if m and x > 480: acc.setdefault(m.group(1).replace(".", "-"), []).append(tx)
+        seal = next((tx for x, tx in t if 240 <= x < 270 and re.match(r"^TTK-\d+N$", tx)), None)
+        if not seal: continue
+        bwg = next((tx for x, tx in t if 80 <= x < 125 and re.match(r"^\d+\s*-\s*\d+$|^\d+$", tx)), None)
+        idmm = next((tx for x, tx in t if 125 <= x < 190), None); idin = next((tx for x, tx in t if 186 <= x < 245 and re.search(r"\d", tx)), None)
+        sd = [tx for x, tx in t if 295 <= x < 335]; sdi = [tx for x, tx in t if 336 <= x < 372]
+        if not (bwg and idmm and idin and sd and sdi): problems.append(f"p51 {seal}: a figure is missing"); continue
+        items.append((y, bwg.replace(" ", ""), idmm, idin, seal, sd[0], sdi[0]))
+    for y, bwg, idmm, idin, seal, sd, sdi in items:
+        lo = re.findall(r"\d+", bwg)[0]; idlo = float(re.findall(r"\d*\.\d+", idin.replace(" ", ""))[0]) if re.findall(r"\d*\.\d+", idin) else None
+        cands = sorted(((abs(od_value(sz) - 2 * BWG_IN[int(lo)] - idlo), sz) for sz in sizes if int(lo) in BWG_IN), key=lambda c: c[0]) if idlo is not None else []
+        if not cands or cands[0][0] > 0.02: problems.append(f"p51 {seal} BWG {bwg}: no tube size fits ({idin} in)"); continue
+        od = cands[0][1]; notes = []
+        if len(cands) > 1 and cands[1][0] <= 0.02: problems.append(f"p51 {seal} BWG {bwg}: tube size is ambiguous ({od} or {cands[1][1]})"); continue
+        extra = acc.get(od, []); ex = (" Accessories printed for this tube size: " + ", ".join(dict.fromkeys(extra)) + ".") if extra else ""
+        add("TTK", f"{seal} {od}\" BWG {bwg}", 51, f"Tube seal {seal} for a {od}\" tube, BWG {bwg}", f"Tube seal {seal} for a {od}\" tube, tube gauge BWG {bwg}, tube inside diameter range {idmm} mm ({idin} in). Seal diameter {sd} mm ({sdi} in).{ex}", notes)
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -596,6 +650,7 @@ if __name__ == "__main__":
     models += more_records(reader, problems)
     models += brush_records(reader, problems)
     models += tool_records(reader, problems)
+    models += seal_pump_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 51, 59, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")
