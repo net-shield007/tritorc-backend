@@ -6028,6 +6028,530 @@
    "notes": [],
    "variants": [],
    "text": "TM - 317/254 tube sheet hole reamer for a 1-1/4\" (31.75 mm) tube; TEMA hole size 1.262 in (32.07 mm). Flute length 10.00 in (254.00 mm); overall length 16.30 in (414.00 mm)."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-10",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-1/4 in (31.7 mm): TTH-10 Turk head brush; TDS-10 double spiral brush; TWBA-10 heavy duty wire brush; TEXP-10 expanding brush; TMB-10 multi purpose polishing brush; TCB-10 circular wheel brush (spare for TMB); TEXS-10 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-11",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-3/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-3/8 in (35.0 mm): TTH-11 Turk head brush; TDS-11 double spiral brush; TWBA-11 heavy duty wire brush; TEXP-11 expanding brush; TMB-11 multi purpose polishing brush; TCB-11 circular wheel brush (spare for TMB); TEXS-11 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-12",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-1/2 in (38.1 mm): TTH-12 Turk head brush; TDS-12 double spiral brush; TWBA-12 heavy duty wire brush; TEXP-12 expanding brush; TMB-12 multi purpose polishing brush; TCB-12 circular wheel brush (spare for TMB); TEXS-12 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-13",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-5/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-5/8 in (41.3 mm): TTH-13 Turk head brush; TDS-13 double spiral brush; TWBA-13 heavy duty wire brush; TEXP-13 expanding brush; TMB-13 multi purpose polishing brush; TCB-13 circular wheel brush (spare for TMB); TEXS-13 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-14",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-3/4 in (44.5 mm): TTH-14 Turk head brush; TDS-14 double spiral brush; TWBA-14 heavy duty wire brush; TEXP-14 expanding brush; TMB-14 multi purpose polishing brush; TCB-14 circular wheel brush (spare for TMB); TEXS-14 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-15",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 1-7/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 1-7/8 in (47.6 mm): TTH-15 Turk head brush; TDS-15 double spiral brush; TWBA-15 heavy duty wire brush; TEXP-15 expanding brush; TMB-15 multi purpose polishing brush; TCB-15 circular wheel brush (spare for TMB); TEXS-15 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-16",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2 in (50.8 mm): TTH-16 Turk head brush; TDS-16 double spiral brush; TWBA-16 heavy duty wire brush; TEXP-16 expanding brush; TMB-16 multi purpose polishing brush; TCB-16 circular wheel brush (spare for TMB); TRS-16 cup shape heavy duty brush; TEXS-16 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-17",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-1/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-1/8 in (54.0 mm): TTH-17 Turk head brush; TDS-17 double spiral brush; TWBA-17 heavy duty wire brush; TEXP-17 expanding brush; TMB-17 multi purpose polishing brush; TCB-17 circular wheel brush (spare for TMB); TRS-17 cup shape heavy duty brush; TEXS-17 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-18",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-1/4 in (57.1 mm): TTH-18 Turk head brush; TDS-18 double spiral brush; TWBA-18 heavy duty wire brush; TEXP-18 expanding brush; TMB-18 multi purpose polishing brush; TCB-18 circular wheel brush (spare for TMB); TRS-18 cup shape heavy duty brush; TEXS-18 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-19",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-3/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-3/8 in (60.3 mm): TTH-19 Turk head brush; TDS-19 double spiral brush; TWBA-19 heavy duty wire brush; TEXP-19 expanding brush; TMB-19 multi purpose polishing brush; TCB-19 circular wheel brush (spare for TMB); TRS-19 cup shape heavy duty brush; TEXS-19 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-20",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-1/2 in (63.5 mm): TTH-20 Turk head brush; TDS-20 double spiral brush; TWBA-20 heavy duty wire brush; TEXP-20 expanding brush; TMB-20 multi purpose polishing brush; TCB-20 circular wheel brush (spare for TMB); TRS-20 cup shape heavy duty brush; TEXS-20 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-21",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-5/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-5/8 in (66.7 mm): TTH-21 Turk head brush; TDS-21 double spiral brush; TWBA-21 heavy duty wire brush; TEXP-21 expanding brush; TMB-21 multi purpose polishing brush; TCB-21 circular wheel brush (spare for TMB); TRS-21 cup shape heavy duty brush; TEXS-21 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-22",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-3/4 in (70.0 mm): TTH-22 Turk head brush; TDS-22 double spiral brush; TWBA-22 heavy duty wire brush; TEXP-22 expanding brush; TMB-22 multi purpose polishing brush; TCB-22 circular wheel brush (spare for TMB); TRS-22 cup shape heavy duty brush; TEXS-22 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-23",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 2-7/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 2-7/8 in (73.0 mm): TTH-23 Turk head brush; TDS-23 double spiral brush; TWBA-23 heavy duty wire brush; TEXP-23 expanding brush; TMB-23 multi purpose polishing brush; TCB-23 circular wheel brush (spare for TMB); TRS-23 cup shape heavy duty brush; TEXS-23 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-24",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3 in (76.2 mm): TTH-24 Turk head brush; TDS-24 double spiral brush; TWBA-24 heavy duty wire brush; TEXP-24 expanding brush; TMB-24 multi purpose polishing brush; TCB-24 circular wheel brush (spare for TMB); TRS-24 cup shape heavy duty brush; TEXS-24 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-25",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-1/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-1/8 in (79.4 mm): TTH-25 Turk head brush; TDS-25 double spiral brush; TWBA-25 heavy duty wire brush; TEXP-25 expanding brush; TMB-25 multi purpose polishing brush; TCB-25 circular wheel brush (spare for TMB); TRS-25 cup shape heavy duty brush; TEXS-25 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-26",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-1/4 in (82.5 mm): TTH-26 Turk head brush; TDS-26 double spiral brush; TWBA-26 heavy duty wire brush; TEXP-26 expanding brush; TMB-26 multi purpose polishing brush; TCB-26 circular wheel brush (spare for TMB); TRS-26 cup shape heavy duty brush; TEXS-26 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-27",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-3/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-3/8 in (85.7 mm): TTH-27 Turk head brush; TDS-27 double spiral brush; TWBA-27 heavy duty wire brush; TEXP-27 expanding brush; TMB-27 multi purpose polishing brush; TCB-27 circular wheel brush (spare for TMB); TRS-27 cup shape heavy duty brush; TEXS-27 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-28",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-1/2 tube",
+   "notes": [
+    "TCB-29 is numbered differently from the other models in this row (they end in 28)"
+   ],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-1/2 in (88.9 mm): TTH-28 Turk head brush; TDS-28 double spiral brush; TWBA-28 heavy duty wire brush; TEXP-28 expanding brush; TMB-28 multi purpose polishing brush; TCB-29 circular wheel brush (spare for TMB); TRS-28 cup shape heavy duty brush; TEXS-28 expanding scraper. Note: in the catalogue TCB-29 is numbered differently from the other models in this row (they end in 28). Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-29",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-5/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-5/8 in (92.1 mm): TTH-29 Turk head brush; TDS-29 double spiral brush; TWBA-29 heavy duty wire brush; TEXP-29 expanding brush; TMB-29 multi purpose polishing brush; TCB-29 circular wheel brush (spare for TMB); TRS-29 cup shape heavy duty brush; TEXS-29 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-30",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-3/4 in (95.2 mm): TTH-30 Turk head brush; TDS-30 double spiral brush; TWBA-30 heavy duty wire brush; TEXP-30 expanding brush; TMB-30 multi purpose polishing brush; TCB-30 circular wheel brush (spare for TMB); TRS-30 cup shape heavy duty brush; TEXS-30 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-31",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 3-7/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 3-7/8 in (98.4 mm): TTH-31 Turk head brush; TDS-31 double spiral brush; TWBA-31 heavy duty wire brush; TEXP-31 expanding brush; TMB-31 multi purpose polishing brush; TCB-31 circular wheel brush (spare for TMB); TRS-31 cup shape heavy duty brush; TEXS-31 expanding scraper."
+  },
+  {
+   "series": "TBRUSH",
+   "model": "TTH-32",
+   "page": 82,
+   "kind": "tube tool lookup",
+   "heading": "Tube cleaning brushes for a 4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "Tube cleaning brushes for tube inside diameter 4 in (101.6 mm): TTH-32 Turk head brush; TDS-32 double spiral brush; TWBA-32 heavy duty wire brush; TEXP-32 expanding brush; TMB-32 multi purpose polishing brush; TCB-32 circular wheel brush (spare for TMB); TRS-32 cup shape heavy duty brush; TEXS-32 expanding scraper."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-10",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-10 cutter head for a 1-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-10 TH type cutter head for tube inside diameter 1-1/4 in (31.7 mm). Cutter wheels set THSRL-1; spare spindle/arms THA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-11",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-11 cutter head for a 1-3/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-11 TH type cutter head for tube inside diameter 1-3/8 in (35.0 mm). Cutter wheels set THSRL-1; spare spindle/arms THA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-12",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-12 cutter head for a 1-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-12 TH type cutter head for tube inside diameter 1-1/2 in (38.1 mm). Cutter wheels set THSRL-1; spare spindle/arms THA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-13",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-13 cutter head for a 1-5/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-13 TH type cutter head for tube inside diameter 1-5/8 in (41.3 mm). Cutter wheels set THSRL-2; spare spindle/arms THA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-10",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-10 cutter head for a 1-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-10 THZ type cutter head for tube inside diameter 1-1/4 in (31.7 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-14",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-14 cutter head for a 1-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-14 TH type cutter head for tube inside diameter 1-3/4 in (44.5 mm). Cutter wheels set THSRL-2; spare spindle/arms THA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-10A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-10A cutter head for a 1-5/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-10A THZ type cutter head for tube inside diameter 1-5/16 in (33.3 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-15",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-15 cutter head for a 1-7/8 tube",
+   "notes": [
+    "the inch size is printed with a misprint and read as 1-7/8"
+   ],
+   "variants": [],
+   "text": "TH-15 TH type cutter head for tube inside diameter 1-7/8 in (47.6 mm). Cutter wheels set THSRL-2; spare spindle/arms THA-2. Note: in the catalogue the inch size is printed with a misprint and read as 1-7/8. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-11",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-11 cutter head for a 1-3/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-11 THZ type cutter head for tube inside diameter 1-3/8 in (35.0 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-1."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-16",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-16 cutter head for a 2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-16 TH type cutter head for tube inside diameter 2 in (51.0 mm). Cutter wheels set THSRL-2; spare spindle/arms THA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-11A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-11A cutter head for a 1-7/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-11A THZ type cutter head for tube inside diameter 1-7/16 in (36.5 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-17",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-17 cutter head for a 2-1/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-17 TH type cutter head for tube inside diameter 2-1/8 in (54.0 mm). Cutter wheels set THSRL-2; spare spindle/arms THA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-12",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-12 cutter head for a 1-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-12 THZ type cutter head for tube inside diameter 1-1/2 in (38.1 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-18",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-18 cutter head for a 2-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-18 TH type cutter head for tube inside diameter 2-1/4 in (57.1 mm). Cutter wheels set THSRL-3; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-12A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-12A cutter head for a 1-9/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-12A THZ type cutter head for tube inside diameter 1-9/16 in (39.7 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-20",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-20 cutter head for a 2-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-20 TH type cutter head for tube inside diameter 2-1/2 in (63.5 mm). Cutter wheels set THSRL-3; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-13",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-13 cutter head for a 1-5/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-13 THZ type cutter head for tube inside diameter 1-5/8 in (41.3 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-22",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-22 cutter head for a 2-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-22 TH type cutter head for tube inside diameter 2-3/4 in (70.0 mm). Cutter wheels set THSRL-4; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-13A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-13A cutter head for a 1-11/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-13A THZ type cutter head for tube inside diameter 1-11/16 in (42.9 mm). Cutter wheels set THZSRL-1; spare spindle/arms THZA-2."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-24",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-24 cutter head for a 3 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-24 TH type cutter head for tube inside diameter 3 in (76.2 mm). Cutter wheels set THSRL-4; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-14",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-14 cutter head for a 1-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-14 THZ type cutter head for tube inside diameter 1-3/4 in (44.5 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-26",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-26 cutter head for a 3-1/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-26 TH type cutter head for tube inside diameter 3-1/4 in (82.5 mm). Cutter wheels set THSRL-5; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-14A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-14A cutter head for a 1-13/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-14A THZ type cutter head for tube inside diameter 1-13/16 in (46.0 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-28",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-28 cutter head for a 3-1/2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-28 TH type cutter head for tube inside diameter 3-1/2 in (88.9 mm). Cutter wheels set THSRL-5; spare spindle/arms THA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-15",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-15 cutter head for a 1-7/8 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-15 THZ type cutter head for tube inside diameter 1-7/8 in (47.6 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-30",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-30 cutter head for a 3-3/4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-30 TH type cutter head for tube inside diameter 3-3/4 in (95.2 mm). Cutter wheels set THSRL-6; spare spindle/arms THA-4."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-15A",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-15A cutter head for a 1-15/16 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-15A THZ type cutter head for tube inside diameter 1-15/16 in (49.2 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "TH-32",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "TH-32 cutter head for a 4 tube",
+   "notes": [],
+   "variants": [],
+   "text": "TH-32 TH type cutter head for tube inside diameter 4 in (101.6 mm). Cutter wheels set THSRL-6; spare spindle/arms THA-4."
+  },
+  {
+   "series": "TCUTTERHEAD",
+   "model": "THZ-16",
+   "page": 83,
+   "kind": "tube tool lookup",
+   "heading": "THZ-16 cutter head for a 2 tube",
+   "notes": [],
+   "variants": [],
+   "text": "THZ-16 THZ type cutter head for tube inside diameter 2 in (51.0 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
   }
  ],
  "summaries": [],
@@ -6061,6 +6585,8 @@
   65,
   66,
   68,
-  69
+  69,
+  82,
+  83
  ]
 }

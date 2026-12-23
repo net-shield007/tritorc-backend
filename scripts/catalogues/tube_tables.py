@@ -464,6 +464,53 @@ def more_records(reader, problems):
             add("TREAMER", mod, 46, f"{mod} tube sheet hole reamer for a {od_mm} mm tube" if metric else f"{mod} tube sheet hole reamer for a {frac_od(od_in)} tube", f"{mod} tube sheet hole reamer for a {size_txt} tube; TEMA hole size {hole_in} in ({hole_mm} mm). Flute length {fi} in ({fm} mm); overall length {oi} in ({om} mm)" + (f"; Morse taper {mt}" if mt else "") + ".", n2)
     return recs
 
+def brush_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text.replace("\u201d", '"')})
+    def inch(tx):
+        t = tx.strip().replace("\u00bd", "1/2")
+        m = re.match(r"^(\d+)\.(\d+)\.(\d+)$", t)          # 1.7.8 is a misprint of 1.7/8
+        if m: return f"{m.group(1)}-{m.group(2)}/{m.group(3)}", True
+        m = re.match(r"^(\d+)\.(\d+/\d+)$", t)
+        return (f"{m.group(1)}-{m.group(2)}" if m else t), False
+    def val(i):
+        m = re.match(r"^(\d+)-(\d+)/(\d+)$", i)
+        if m: return int(m.group(1)) + int(m.group(2)) / int(m.group(3))
+        m = re.match(r"^(\d+)/(\d+)$", i)
+        return int(m.group(1)) / int(m.group(2)) if m else float(i)
+    names = {"TTH": "Turk head brush", "TDS": "double spiral brush", "TWBA": "heavy duty wire brush", "TEXP": "expanding brush", "TMB": "multi purpose polishing brush", "TCB": "circular wheel brush (spare for TMB)", "TRS": "cup shape heavy duty brush", "TEXS": "expanding scraper"}
+    # page 82: one row per tube size; the model prefix names the tool family
+    for y, pieces in rows(reader, 82):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        if len(t) < 5 or not re.match(r"^[\d.]+$", t[0][1]) or not re.match(r"^(TTH|TDS|TWBA)-", t[2][1] if len(t) > 2 else ""): continue
+        mm = t[0][1]; i, typo = inch(t[1][1]); ms = [tx for x, tx in t[2:] if re.match(r"^T[A-Z]+-\d+", tx)]
+        notes = []
+        if abs(val(i) * 25.4 - float(mm)) > 0.8: notes.append(f"tube size {i} in is printed as {mm} mm")
+        if typo: notes.append(f"the inch size is printed with a misprint and read as {i}")
+        nums = {re.match(r"^T[A-Z]+-(\d+)", m_).group(1) for m_ in ms}
+        if len(nums) > 1:
+            ends = [re.match(r"^T[A-Z]+-(\d+)", m_).group(1) for m_ in ms]; common = max(set(ends), key=ends.count)
+            odd = [m_ for m_, e in zip(ms, ends) if e != common]
+            notes.append(f"{', '.join(odd)} is numbered differently from the other models in this row (they end in {common})")
+        for n_ in notes: problems.append(f"p82 {i}: {n_}")
+        add("TBRUSH", ms[0], 82, f"Tube cleaning brushes for a {i} tube", f"Tube cleaning brushes for tube inside diameter {i} in ({mm} mm): " + "; ".join(f"{m_} {names[m_.split('-')[0]]}" for m_ in ms) + ".", notes)
+    # page 83: cutter heads, two tables side by side
+    for y, pieces in rows(reader, 83):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        left = [(x, tx) for x, tx in t if x < 300]; right = [(x, tx) for x, tx in t if x >= 300]
+        for part, series, wheels, spare, label in ((left, "TH", "THSRL", "THA", "TH type"), (right, "THZ", "THZSRL", "THZA", "THZ type")):
+            txs = [tx for x, tx in part]
+            if len(txs) < 5 or not re.match(rf"^{series}-\d+A?$", txs[0]): continue
+            model, mm, inch_raw, wh, sp = txs[:5]
+            i, typo = inch(inch_raw); notes = []
+            if abs(val(i) * 25.4 - float(mm)) > 0.8: notes.append(f"tube size {i} in is printed as {mm} mm")
+            if typo: notes.append(f"the inch size is printed with a misprint and read as {i}")
+            for n_ in notes: problems.append(f"p83 {model}: {n_}")
+            add("TCUTTERHEAD", model, 83, f"{model} cutter head for a {i} tube", f"{model} {label} cutter head for tube inside diameter {i} in ({mm} mm). Cutter wheels set {wh}; spare spindle/arms {sp}.", notes)
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -490,6 +537,7 @@ if __name__ == "__main__":
         print("page", page, st)
     models += misc_records(reader, problems)
     models += more_records(reader, problems)
+    models += brush_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

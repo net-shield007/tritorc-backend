@@ -99,7 +99,9 @@ test('a socket table that runs over several chunks keeps its column line in each
 test('the tube expander lookup tables are rebuilt row by row: tube size and gauge to expander, roll set and mandrel', () => {
   const tube = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data', 'catalogue-tube-tools.json'), 'utf8'));
   const by = (re) => tube.models.find((m) => re.test(m.model));
-  assert.equal(tube.models.length, 598);
+  assert.equal(tube.models.length, 650);
+  assert.match(by(/^TTH-16$/).text, /inside diameter 2 in \(50\.8 mm\): TTH-16 Turk head brush; TDS-16/);
+  assert.match(by(/^THZ-11A$/).text, /1-7\/16 in \(36\.5 mm\)\. Cutter wheels set THZSRL-1; spare spindle\/arms THZA-2/);
   assert.match(by(/^TM - 200\/152$/).text, /20\.00 mm tube; TEMA hole size 0\.795 in \(20\.20 mm\)\. Flute length 5\.98 in \(152\.00 mm\); overall length 9\.92 in/);
   assert.match(by(/^TTC-60$/).text, /Motor power 3\/4 HP \(0\.60 kW\), speed 890 RPM\. Weight 66 lbs \(30 kg\)/);
   assert.match(by(/^TATP-750$/).text, /3\/4" tube, tube gauge BWG 14-22\. Spare cutting bit TATP-750-SB/);
@@ -111,7 +113,7 @@ test('the tube expander lookup tables are rebuilt row by row: tube size and gaug
   assert.match(by(/T-8012 tube 2-1\/2" BWG 11/).text, /Expander model T8012-2\.1\/2-10-12, roll set TR-64, mandrel TM-93/);
   // printed figures that disagree are kept and flagged
   assert.match(by(/tube 1\/2" BWG 20 \(3 rollers\) p6/).text, /Note: in the catalogue 0\.406 in is printed as 10\.80 mm/);
-  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 69));
+  assert.ok(tube.models.every((m) => m.series && m.page >= 6 && m.page <= 83));
   const keys = productChunks(tube).map((c) => c.source_key);
   assert.equal(new Set(keys).size, keys.length);
 });
