@@ -9,7 +9,7 @@
 //   await kb.reload()
 
 const { guidanceText } = require('./chatKnowledge');
-const { serviceImage, isDeadLink, isReachable, sharesWord } = require('./chatMedia');
+const { serviceImage, isDeadLink, isReachable, pageAddress, sharesWord, sharedWords } = require('./chatMedia');
 
 const STOPWORDS = new Set((
   'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
@@ -107,6 +107,7 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     try { rows = await db('chat_kb_chunks').select(...cols, 'image'); } catch { rows = await db('chat_kb_chunks').select(...cols); } // image arrives with its migration
     // a team article about a service shows that service page's picture (the map comes from the website's own page files)
     for (const r of rows) if (!r.image && r.source_type === 'article' && serviceImage(r.url)) r.image = serviceImage(r.url);
+    for (const r of rows) if (r.url) r.url = pageAddress(r.url);
     // a CMS record whose page is not on the live site, or is a different page (a wrong slug in the CMS), is left out altogether:
     // its text is a stub or belongs to something else, and a link to it would be a 404 or the wrong page
     rows = rows.filter((r) => r.source_type === 'article' || r.source_type === 'catalogue' || !r.url || !isDeadLink(r.url));
@@ -204,6 +205,36 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
       // only pages nearly as good as the best one: a loosely related product beside a model is worse than none
       return pages.filter((r) => r.score >= top * 0.75 && sharesWord(text, r.title)).slice(0, limit)
         .map((r) => ({ title: r.title, url: r.url, image: r.image, type: r.type }));
+    },
+
+    // What the team needs to know to recommend or quote a product or service: { name, url, questions: ["Maximum working pressure
+    // needed", ...] } from the "What to ask for" entry whose name shares the most words with the product's name, or null.
+    async askEntryFor(name, { locale = 'en', limit = 3 } = {}) {
+      await ensure();
+      let best = null;
+      for (const index of indexFor(locale)) {
+        for (const doc of index.docs) {
+          if (doc.row.source_type !== 'article' || !/^What to ask for: /.test(doc.row.title || '')) continue;
+          const entry = doc.row.title.replace(/^What to ask for: /, '');
+          const n = sharedWords(name, entry);
+          if (n > 0 && (!best || n > best.n)) best = { n, entry, row: doc.row };
+        }
+        if (best) break;
+      }
+      if (!best) return null;
+      const questions = String(best.row.body).split('\n').map((l) => /^\d+\.\s+(.*)$/.exec(l.trim())).filter(Boolean).map((m) => m[1].replace(/\.$/, '')).slice(0, limit);
+      return questions.length ? { name: best.entry, url: best.row.url || '', questions } : null;
+    },
+    async questionsFor(name, opts) { const e = await this.askEntryFor(name, opts); return e ? e.questions : []; },
+
+    // The overview text of a product or category page, by its address (a chunk other than the overview can be the best hit).
+    async overviewFor(url, { locale = 'en', excerptChars = 700 } = {}) {
+      await ensure();
+      for (const index of indexFor(locale)) {
+        const doc = index.docs.find((d) => d.row.url === url && d.row.heading === 'Overview' && d.row.source_type !== 'catalogue');
+        if (doc) return excerpt(doc.row.body, excerptChars);
+      }
+      return '';
     },
 
     // Service pages that go with a text ("Service: Tool repair" for a power pack): [{ title, url, image }], best first.

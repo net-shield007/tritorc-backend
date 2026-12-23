@@ -5,6 +5,7 @@
 //   node scripts/tools/checkLinks.js [https://www.tritorc.com]
 //   (reads the database in DB_*; pass overrides on the command line, never the production .env)
 require('dotenv').config();
+const { pageAddress } = require('../../utils/chatMedia');
 const fs = require('fs');
 const path = require('path');
 
@@ -14,7 +15,7 @@ const path = require('path');
   try {
     const rows = await knex('chat_kb_chunks').whereIn('source_type', ['product', 'category', 'blog', 'tool', 'page', 'industry']).whereNot('url', '').whereNotNull('url').select('url', 'title');
     const titles = {};
-    for (const r of rows) (titles[r.url] = titles[r.url] || new Set()).add(r.title);
+    for (const r of rows) (titles[pageAddress(r.url)] = titles[pageAddress(r.url)] || new Set()).add(r.title);
     const urls = Object.keys(titles);
     const words = (s) => String(s).toLowerCase().replace(/&amp;|&#x27;/g, ' ').split(/[^a-z0-9]+/).filter((w) => w.length >= 4 || /\d/.test(w));
     const dead = [];

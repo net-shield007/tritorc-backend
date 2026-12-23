@@ -101,12 +101,12 @@ test('a model number found only in a catalogue is answered from it, with the pag
 
 test('pages the live site does not have, or has under another name, are left out of the search', async () => {
   const dead = require('../utils/data/chat-dead-links.json');
-  assert.ok(dead.includes('/non-sparking-tools/twe-3-electric-torque-pump'));
+  assert.ok(dead.includes('/non-sparking-tools/non-sparking-flat-half-round-filess'));
   const knex = newDb().adapters.createKnex();
   await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
   try {
     await saveChunks(knex, ['en'], [
-      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'TWE-3 Electric Torque Pump', url: '/non-sparking-tools/twe-3-electric-torque-pump', heading: 'Overview', body: 'Electric torque pump TWE-3.', image: IMG },
+      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'TBP-150 Air-Driven Tensioning Pump', url: '/non-sparking-tools/non-sparking-flat-half-round-filess', heading: 'Overview', body: 'Electric torque pump TWE-3.', image: IMG },
       { locale: 'en', source_type: 'product', source_key: 'p2', kind: 'page', title: 'TWE Pump Alternative', url: '/torque-wrenches/twe', heading: 'Overview', body: 'Electric torque pump.', image: IMG },
     ]);
     const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
@@ -129,5 +129,28 @@ test('a team article links only to a page reachable from the main website', asyn
     const found = Object.fromEntries((await kb.search('tool hydraulic torque wrenches power packs', { limit: 5 })).map((r) => [r.title, r.url]));
     assert.equal(found['Service: Tool repair'], '', 'the text stays, the link goes');
     assert.equal(found['Service: Tool calibration'], '/services/tool-calibration');
+  } finally { await knex.destroy(); }
+});
+
+test('every product answer links its page and ends with follow-up questions taken from the team entry for that kind of product', async () => {
+  const { pageAddress } = require('../utils/chatMedia');
+  assert.equal(pageAddress('/non-sparking-tools/twe-3-electric-torque-pump'), '/Hydraulic-Torque-and-Tension-Pumps/TWE-3-Electric-Torque-Pump');
+  assert.equal(pageAddress('/torque-wrenches'), '/torque-wrenches');
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    await saveChunks(knex, ['en'], [
+      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'TBP-150 Bolt Tensioner Pump', url: '/torque-wrenches/tbp-150-bolt-tensioner-pump', heading: 'Overview', body: 'The TBP150 pneumatic bolt tensioner pump couples a compact air-driven hydraulic system with remote control.', image: IMG },
+      { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'TBP-150 Bolt Tensioner Pump', url: '/torque-wrenches/tbp-150-bolt-tensioner-pump', heading: 'FAQ', body: 'What warranty does the TBP-150 pump carry? Twelve months on the TBP-150 pump.', image: IMG },
+      { locale: 'en', source_type: 'article', source_key: 'article-5', kind: 'page', title: 'What to ask for: Hydraulic torque and tension pumps and power packs', url: '/Hydraulic-Torque-and-Tension-Pumps', heading: 'Questions to ask', body: 'What the Tritorc team needs to know to quote for pumps:\n1. Which tool the pump will drive\n2. What pressure range you need\n3. Power: electric or air-driven\n4. Where it will be used' },
+    ]);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    assert.deepEqual(await kb.questionsFor('TBP-150 Bolt Tensioner Pump'), ['Which tool the pump will drive', 'What pressure range you need', 'Power: electric or air-driven']);
+    assert.deepEqual(await kb.questionsFor('Spanner set'), []);
+    assert.equal(await kb.overviewFor('/torque-wrenches/tbp-150-bolt-tensioner-pump'), 'The TBP150 pneumatic bolt tensioner pump couples a compact air-driven hydraulic system with remote control.');
+    const out = await createScriptedBot({ kb })({ session: {}, text: 'tell me about the TBP-150 pump' });
+    assert.match(out.text, /\[TBP-150 Bolt Tensioner Pump\]\(\/torque-wrenches\/tbp-150-bolt-tensioner-pump\)/);
+    assert.match(out.text, /compact air-driven hydraulic system/, 'the overview, not the warranty FAQ');
+    assert.match(out.text, /To recommend the right one, please tell me:\n- Which tool the pump will drive\n- What pressure range you need\n- Power: electric or air-driven$/);
   } finally { await knex.destroy(); }
 });

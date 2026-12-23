@@ -9,6 +9,10 @@
 const { cardTitle, sharesWord } = require('./chatMedia');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Every product answer ends with what the team needs to recommend the right one (pressure range, size, power ...).
+const GENERIC_ASK = ['What pressure or capacity range are you looking for?', 'What size or quantity do you need?'];
+const askBlock = (questions) => `To recommend the right one, please tell me:\n${(questions && questions.length ? questions.slice(0, 3) : GENERIC_ASK).map((q) => `- ${q}`).join('\n')}`;
+
 const createScriptedBot = ({ kb } = {}) => async function bot({ session, text, onToken = () => {} }) {
   const t = String(text).toLowerCase();
   const out = {};
@@ -70,12 +74,17 @@ async function lookup(kb, session, text, out) {
     }
     const pages = await kb.pagesFor(name, { locale, limit: 2 });
     const services = await kb.servicesFor(name, { locale, limit: 1 });
+    const entry = await kb.askEntryFor(name, { locale });
+    const questions = entry ? entry.questions : [];
+    // the product pages for the model, and the category the team entry belongs to (for a power pack: all pumps and power packs)
+    if (entry && entry.url) for (const p of await kb.pagesFor(entry.name, { locale, limit: 2 })) if (!pages.some((x) => x.url === p.url)) pages.push(p);
     const doc = /\b(wiring diagram|wiring|circuit diagram|schematic|drawing|manual|data ?sheet|cad|certificate)\b/i.exec(text);
     out.reply = [
       `**${name}**\nFrom our catalogue:\n${facts.map((l) => `- ${l}`).join('\n')}`,
       doc ? `I do not have the ${doc[1].toLowerCase()} in this chat. Our team can help with it: email response@tritorc.com with the model number, or ask me to connect you with a person.` : '',
-      pages.length ? `You may also like:\n${pages.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+      pages.length ? `See it on our website:\n${pages.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
       services.length ? `Our service for this:\n${services.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+      askBlock(questions),
     ].filter(Boolean).join('\n\n');
     out.sources = [];
     out.cards = [...pages, ...services].filter((r) => r.image).slice(0, 3).map((r) => ({ title: cardTitle(r.title, r.url), url: r.url, image: r.image }));
@@ -90,6 +99,8 @@ async function lookup(kb, session, text, out) {
     const stored = results.find((r) => r !== best && r.url === best.url && /\?\s*$/.test(r.title || ''));
     if (stored) best = stored;
   }
+  // the best chunk of a product page can be an FAQ about warranty; the overview says what the product is
+  if ((best.type === 'product' || best.type === 'category') && best.heading !== 'Overview' && best.url) { const o = await kb.overviewFor(best.url, { locale }); if (o) best = { ...best, text: o }; }
   // a stored question-and-answer starts with its own question: leave the question out of the reply
   let flat = best.text.replace(/\s*\n\s*/g, ' ');
   if (/\?\s*$/.test(best.title || '') && flat.startsWith(best.title)) flat = flat.slice(best.title.length).trim();
@@ -100,11 +111,13 @@ async function lookup(kb, session, text, out) {
   // a stored answer is short and complete (it may end with the questions to ask), so it is kept whole
   const summary = stored ? best.text.replace(best.title, '').replace(/[ \t]*\n[ \t]*\n/g, '\n\n').trim().slice(0, 900) : (isProduct ? sentences.slice(0, 2) : sentences.slice(0, 3)).join(' ').slice(0, 480).replace(/\s+\S*$/, (m) => (sentences.join(' ').length > 480 ? '…' : m));
   // products are only suggested next to a product; a service question gets its own page, not things to buy
-  const related = isProduct ? results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category') && sharesWord(best.title, r.title)).slice(0, 2) : [];
+  const questions = isProduct ? await kb.questionsFor(best.title, { locale }) : [];
+  const related = isProduct ? results.filter((r) => r.url !== best.url && r.url && (r.type === 'product' || r.type === 'category') && sharesWord(best.title, r.title)).slice(0, 2) : [];
   out.reply = [
     isProduct ? `**${best.title}**\n${summary}` : summary,
     best.url ? `More on [${/\?\s*$/.test(best.title || '') ? 'our website' : best.title.replace(/^Service: /, '')}](${best.url}).` : '',
     related.length ? `You may also like:\n${related.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
+    isProduct ? askBlock(questions) : '',
   ].filter(Boolean).join('\n\n');
   out.sources = best.url ? [{ title: best.title, url: best.url }] : [];
   out.cards = [best, ...related].filter((r) => r.url && r.image).slice(0, 3).map((r) => ({ title: cardTitle(r.title, r.url), url: r.url, image: r.image }));

@@ -30,11 +30,22 @@ const isDeadLink = (url) => dead.has(String(url || '').split(/[?#]/)[0]);
 const GENERIC = new Set(['hydraulic', 'series', 'tritorc', 'type', 'with', 'system', 'tools', 'model']);
 const stem = (w) => w.replace(/(ing|es|s)$/, '');
 const titleWords = (s) => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !GENERIC.has(w)).map(stem));
-const sharesWord = (a, b) => { const A = titleWords(a); for (const w of titleWords(b)) if (A.has(w)) return true; return false; };
+const sharedWords = (a, b) => { const A = titleWords(a); let n = 0; for (const w of titleWords(b)) if (A.has(w)) n += 1; return n; };
+const sharesWord = (a, b) => sharedWords(a, b) > 0;
 
 // The pages a visitor can reach by clicking through the main website (written by scripts/tools/crawlSite.js). A team article may
 // link only to one of them; an empty or missing list means "no information", so every page is allowed.
 const reachable = new Set((() => { try { return require('./data/chat-reachable-pages.json'); } catch { return []; } })());
 const isReachable = (url) => reachable.size === 0 || reachable.has(String(url || '').split(/[?#]/)[0].replace(/\/+$/, '') || '/');
 
-module.exports = { imageOk, serviceImage, cardTitle, isDeadLink, isReachable, sharesWord };
+// The CMS still names the pumps category and three of its products with an old slug ("non-sparking-tools"); on the website they
+// live under the category's own name, in capitals. Everything read from the CMS goes through this before it is linked.
+const ALIASES = {
+  '/non-sparking-tools': '/Hydraulic-Torque-and-Tension-Pumps',
+  '/non-sparking-tools/twe-3-electric-torque-pump': '/Hydraulic-Torque-and-Tension-Pumps/TWE-3-Electric-Torque-Pump',
+  '/non-sparking-tools/twp-3-air-driven-torque-pump': '/Hydraulic-Torque-and-Tension-Pumps/TWP-3-Air-Driven-Torque-Pump',
+  '/non-sparking-tools/tbe-200-electric-tensioning-pump': '/Hydraulic-Torque-and-Tension-Pumps/TBE-200-Electric-Tensioning-Pump',
+};
+const pageAddress = (url) => ALIASES[url] || url;
+
+module.exports = { imageOk, serviceImage, cardTitle, isDeadLink, isReachable, pageAddress, sharesWord, sharedWords };

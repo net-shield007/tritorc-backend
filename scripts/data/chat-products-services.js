@@ -47,8 +47,8 @@ const SERVICES = [
 const PRODUCTS = [
   ['/torque-wrenches', 'Torque wrenches', ['Nut across flat size', 'Bolt or stud size', 'Minimum and maximum torque', 'Type of drive: hydraulic, pneumatic, electrical, battery or manual', 'Number of bolts'], DOC + ', Torqueing'],
   ['/bolt-tensioners', 'Bolt tensioners', ['Nut across flat size', 'Bolt or stud size', 'Tensioning force required', 'Number of bolts'], DOC + ', Tensioning'],
-  ['/non-sparking-tools', 'Hydraulic torque and tension pumps', ['Which tool the pump will drive (torque wrench or tensioner) and how many at the same time', 'Maximum working pressure needed', 'Power: electric (voltage and phase), pneumatic (air supply) or battery'], DRAFT],
-  ['/cylinder-powerpacks-pumps', 'Cylinder powerpacks and pumps', ['What it will power (cylinders, tools) and the pressure and flow needed', 'Single or double acting', 'Power: electric (voltage and phase), pneumatic or petrol'], DRAFT],
+  ['/Hydraulic-Torque-and-Tension-Pumps', 'Hydraulic torque and tension pumps and power packs', ['Which tool the pump or power pack will drive (torque wrench or bolt tensioner) and how many at the same time', 'What pressure range you need (for example 700 bar for torque wrenches, up to 1,500 bar for tensioners)', 'Power: electric (voltage and phase) or air-driven (air supply)', 'Where it will be used (on site, workshop, hazardous zone)'], DRAFT],
+  ['/cylinder-powerpacks-pumps', 'Cylinder powerpacks and pumps', ['What it will power (cylinders, tools)', 'What pressure range and flow you need', 'Single or double acting', 'Power: electric (voltage and phase), pneumatic or petrol'], DRAFT],
   ['/single-acting-cylinders', 'Single acting cylinders', ['Capacity (tonnes)', 'Stroke', 'Application and working space'], DRAFT],
   ['/double-acting-cylinders', 'Double acting cylinders', ['Capacity (tonnes)', 'Stroke', 'Application and working space'], DRAFT],
   ['/impact-sockets', 'Impact sockets', ['Drive size', 'Nut across flat size and whether it is metric or inch', 'Standard or deep, and the length', 'Quantity'], DRAFT],
