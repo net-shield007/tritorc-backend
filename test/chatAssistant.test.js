@@ -60,7 +60,7 @@ async function setup({ bot, waitMs, loginLimiter } = {}) {
     db: knex, bus, bot: bot || (async ({ onToken }) => { onToken('Bot answer.'); return { text: 'Bot answer.' }; }), log: quiet,
     startLimiter: open(), sessionLimiter: open(), ipLimiter: open(), sendMail, handoff,
   }));
-  app.use('/api/chat-admin', adminRouter({ db: knex, bus, handoff, log: quiet, loginLimiter: loginLimiter || open(), heartbeatMs: 40 }));
+  app.use('/api/chat-admin', adminRouter({ db: knex, bus, handoff, sendMail, log: quiet, loginLimiter: loginLimiter || open(), heartbeatMs: 40 }));
   app.use(errorHandler);
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -387,4 +387,56 @@ test('asking for a person in the same turn wins over a lead, and a lead turn doe
     await v.as('POST', '/message', { text: 'Quote please' });
     assert.equal((await v.messages()).messages.filter((m) => m.meta.choices).length, 0);
   } finally { await t2.close(); }
+});
+
+
+test('an agent can turn a chat into a lead: saved with the chat tag, a private note in the chat, receipt only when the visitor agreed', async () => {
+  process.env.CHAT_LEAD_NOTIFY_TO = 'sales@example.com';
+  const t = await setup();
+  try {
+    const a = await t.addAgent('Asha');
+    const v = await t.visitor(DETAILS);
+    await v.as('POST', '/message', { text: 'Do you rent torque wrenches for a shutdown in April?' });
+    const out = await a.as('POST', `/sessions/${v.id}/lead`, { summary: 'Wants to rent hydraulic torque wrenches for an April shutdown.', intent: 'purchase_intent' });
+    assert.equal(out.status, 201, JSON.stringify(out.body));
+    assert.match(out.body.ref, /^[A-Z]+-?\w*\d+$|\d+/);
+    const [lead] = await t.knex('contact_submissions');
+    assert.equal(lead.source, 'chatbot');
+    assert.equal(lead.chat_session_id, v.id);
+    assert.equal(lead.full_name, 'Priya Shah');
+    assert.match(lead.message, /Created by Asha from the website chat/);
+    assert.match(lead.message, /April shutdown/);
+    const session = await a.as('GET', `/sessions/${v.id}`);
+    assert.equal(session.body.session.leadRef, out.body.ref);
+    assert.ok(session.body.messages.some((m) => m.meta && m.meta.event === 'lead_created'), 'a private note records who created it');
+    assert.ok(!(await v.messages()).messages.some((m) => /created lead/.test(m.body)), 'the visitor does not see the note');
+    assert.ok(t.mail.some((m) => m.to === v.email || m.to === 'priya@windcorp.example'), 'the visitor got a receipt because they agreed');
+    const again = await a.as('POST', `/sessions/${v.id}/lead`, { summary: 'Another try at the same enquiry.' });
+    assert.equal(again.status, 409);
+    assert.equal((await t.knex('contact_submissions')).length, 1);
+  } finally { await t.close(); }
+});
+
+test('the lead form fills in missing details, and refuses an invalid email or an empty need', async () => {
+  const t = await setup();
+  try {
+    const a = await t.addAgent('Asha');
+    const v = await t.visitor();
+    const bad = await a.as('POST', `/sessions/${v.id}/lead`, { name: 'Rahul', email: 'not-an-email', summary: 'Needs a quote for tube expanders.' });
+    assert.equal(bad.status, 400);
+    const short = await a.as('POST', `/sessions/${v.id}/lead`, { name: 'Rahul', email: 'rahul@plant.example', summary: 'quote' });
+    assert.equal(short.status, 400);
+    assert.equal((await t.knex('contact_submissions')).length, 0);
+    const ok = await a.as('POST', `/sessions/${v.id}/lead`, { name: 'Rahul', email: 'rahul@plant.example', company: 'Plant Ltd', summary: 'Needs a quote for tube expanders for a boiler retube.', intent: 'quote_request' });
+    assert.equal(ok.status, 201, JSON.stringify(ok.body));
+    const [lead] = await t.knex('contact_submissions');
+    assert.equal(lead.full_name, 'Rahul');
+    assert.equal(lead.company, 'Plant Ltd');
+    assert.equal(lead.phone, 'Not provided');
+    const s = await t.knex('chat_sessions').where({ id: v.id }).first();
+    assert.equal(s.visitor_email, 'rahul@plant.example', 'the details are kept on the chat too');
+    assert.ok(!t.mail.some((m) => m.to === 'rahul@plant.example'), 'no receipt to someone who never agreed to be contacted');
+    const nobody = await t.call('POST', `/api/chat-admin/sessions/${v.id}/lead`, { summary: 'x'.repeat(20) });
+    assert.equal(nobody.status, 401);
+  } finally { await t.close(); }
 });

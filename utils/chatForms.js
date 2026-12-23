@@ -407,7 +407,9 @@ async function submit({ db, session, draft, sendMail, log = console, notifyTo = 
 const INTENTS = ['quote_request', 'purchase_intent', 'project'];
 const INTENT_LABEL = { quote_request: 'asked for a quotation', purchase_intent: 'wants to buy', project: 'has a project that needs our tools or services' };
 
-async function createLead({ db, session, summary, intent, sendMail, log = console, notifyTo = process.env.CHAT_LEAD_NOTIFY_TO }) {
+// `by` is set when a person on the team created the lead from the chat (their name); `confirmVisitor` false skips the
+// receipt to the visitor (when they never agreed to be contacted).
+async function createLead({ db, session, summary, intent, sendMail, log = console, notifyTo = process.env.CHAT_LEAD_NOTIFY_TO, by = null, confirmVisitor = true }) {
   if (!session.visitor_email || !session.visitor_name || !session.consent_at) return { error: 'no_details' };
   const text = cleanText(summary, 1500);
   if (text.length < 10) return { error: 'no_summary' };
@@ -426,9 +428,9 @@ async function createLead({ db, session, summary, intent, sendMail, log = consol
   const product = session.product_slug ? humanise(session.product_slug) : null;
   const form = session.product_slug ? FORMS.product : FORMS.contact;
   const state = fresh({ productSlug: session.product_slug || null, productName: product });
-  state.values = { fullName: session.visitor_name, email: session.visitor_email, phone: session.visitor_phone || undefined, company: session.visitor_company || undefined, message: `${text}\n\nQualified by the chat assistant: the visitor ${why}.`, preferredContactMethod: 'email' };
+  state.values = { fullName: session.visitor_name, email: session.visitor_email, phone: session.visitor_phone || undefined, company: session.visitor_company || undefined, message: `${text}\n\n${by ? `Created by ${by} from the website chat` : 'Qualified by the chat assistant'}: the visitor ${why}.`, preferredContactMethod: 'email' };
   const row = rowFor(form, state, session);
-  if (form.id === 'contact') { row.location = session.country || 'Not Specified'; row.subject = 'Qualified lead from the website chat'; }
+  if (form.id === 'contact') { row.location = session.country || 'Not Specified'; row.subject = by ? 'Lead created from the website chat' : 'Qualified lead from the website chat'; }
   let ref;
   try {
     const rows = await db(form.table).insert(row).returning('id');
@@ -440,7 +442,7 @@ async function createLead({ db, session, summary, intent, sendMail, log = consol
   }
   await db('chat_sessions').where({ id: session.id }).update({ lead_ref: ref });
   if (sendMail) {
-    await sendMail({
+    if (confirmVisitor) await sendMail({
       to: session.visitor_email, subject: `We received your enquiry (${ref})`,
       text: `Hello ${session.visitor_name},\n\nThank you for contacting Tritorc. We have received your enquiry and our team will get back to you by email.\n\nYour reference: ${ref}\n\nWhat we noted:\n${text}\n\nTritorc`,
     }).catch((err) => log.error('chat lead: confirmation email failed:', err.message));

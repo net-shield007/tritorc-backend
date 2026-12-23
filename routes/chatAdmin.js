@@ -29,6 +29,7 @@ const { createHandoff, checkHours } = require('../utils/chatHandoff');
 const { createRateLimiter } = require('../utils/rateLimit');
 const { isValidEmail } = require('../utils/mailer');
 const knowledge = require('../utils/chatKnowledge');
+const forms = require('../utils/chatForms');
 
 const PRESENCE = ['online', 'away', 'offline'];
 const ROLES = ['agent', 'supervisor'];
@@ -272,6 +273,34 @@ function buildRouter(deps = {}) {
     if (!text) return res.status(400).json({ error: 'Please type a note.' });
     const row = await handoff.note(req.agent, session, text);
     res.status(201).json({ id: row.id });
+  }));
+
+  // A person on the team turns a chat into a lead: the sales team gets it in the same place as the website's forms.
+  // Works for any chat the agent can see (with the assistant, with a person, ended). Missing visitor details can be
+  // filled in here; the receipt to the visitor is only sent when they agreed to be contacted.
+  router.post('/sessions/:id/lead', wrap(async (req, res) => {
+    const session = await load(req, res);
+    if (!session) return;
+    const b = req.body || {};
+    const name = chat.clean(b.name, 120) || session.visitor_name;
+    const email = chat.clean(b.email, 200).toLowerCase() || session.visitor_email;
+    const phone = chat.clean(b.phone, 40) || session.visitor_phone || null;
+    const company = chat.clean(b.company, 120) || session.visitor_company || null;
+    const summary = chat.cleanText(b.summary, 1500);
+    const intent = forms.INTENTS.includes(b.intent) ? b.intent : 'quote_request';
+    if (!name) return res.status(400).json({ error: 'Add the visitor\'s name.' });
+    if (!email || !isValidEmail(email)) return res.status(400).json({ error: 'Add a valid email address for the visitor.' });
+    if (summary.length < 10) return res.status(400).json({ error: 'Describe what the visitor needs, in a sentence or two.' });
+    if (session.lead_ref) return res.status(409).json({ error: `A lead was already created from this chat (${session.lead_ref}).`, ref: session.lead_ref });
+    const hadConsent = !!session.consent_at;
+    await db('chat_sessions').where({ id: session.id }).update({ visitor_name: name, visitor_email: email, visitor_phone: phone, visitor_company: company });
+    const fresh = await db('chat_sessions').where({ id: session.id }).first();
+    const out = await forms.createLead({ db, session: { ...fresh, consent_at: fresh.consent_at || now() }, summary, intent, sendMail: deps.sendMail || null, log, by: req.agent.name, confirmVisitor: hadConsent });
+    if (out.existing) return res.status(409).json({ error: 'A lead was already created from this chat.' });
+    if (!out.ref) return res.status(500).json({ error: 'The lead could not be saved. Nothing was created; try again or add it from the leads page.' });
+    await chat.addMessage(db, session.id, { sender: 'system', body: `${req.agent.name} created lead ${out.ref} from this chat.`, meta: { internal: true, event: 'lead_created' } });
+    await audit(req, 'lead_created', session.id, { ref: out.ref, intent });
+    res.status(201).json({ ref: out.ref });
   }));
 
   router.post('/sessions/:id/transfer', wrap(async (req, res) => {
