@@ -324,10 +324,11 @@ function currentPrompt(draft) {
 const SIGNATURE = (session) =>
   `\n\n— Sent through the website chat (chat #${session.id})${session.page_url ? `, from ${String(session.page_url).slice(0, 200)}` : ''}.`;
 
+const NOT_GIVEN = 'Not provided';
 function rowFor(form, state, session) {
   const v = state.values;
   const base = {
-    full_name: v.fullName, email: v.email, phone: v.phone || null, company: v.company || null,
+    full_name: v.fullName, email: v.email, phone: v.phone || NOT_GIVEN, company: v.company || NOT_GIVEN, // the website's tables require both: a visitor who did not give them still gets saved
     message: `${v.message}${SIGNATURE(session)}`, preferred_contact_method: v.preferredContactMethod || 'email',
     subscribe_newsletter: false, source: 'chatbot', chat_session_id: session.id,
   };
@@ -410,9 +411,15 @@ async function createLead({ db, session, summary, intent, sendMail, log = consol
   if (!session.visitor_email || !session.visitor_name || !session.consent_at) return { error: 'no_details' };
   const text = cleanText(summary, 1500);
   if (text.length < 10) return { error: 'no_summary' };
-  const already = session.lead_ref
-    || (await db('contact_submissions').where({ chat_session_id: session.id }).first('id'))
-    || (await db('product_contact_submissions').where({ chat_session_id: session.id }).first('id'));
+  let already;
+  try {
+    already = session.lead_ref
+      || (await db('contact_submissions').where({ chat_session_id: session.id }).first('id'))
+      || (await db('product_contact_submissions').where({ chat_session_id: session.id }).first('id'));
+  } catch (err) {
+    log.error('chat lead: could not check for an earlier lead:', err.message);
+    return { error: 'save_failed' }; // the visitor is told, not left with silence
+  }
   if (already) return { existing: session.lead_ref || true };
 
   const why = INTENT_LABEL[intent] || INTENT_LABEL.quote_request;

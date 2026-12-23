@@ -693,7 +693,7 @@ def mandrel_records(reader, problems):
                 for sz in sizes:
                     e = abs(od_value(sz) - 2 * BWG_IN[int(g1)] - float(mm1) / 25.4)
                     if e <= 0.02: cands.append(sz)
-            tube = f"for a {cands[0]}\" tube, " if len(cands) == 1 else ""
+            tube = f"for a {cands[0]}\" ({cands[0].replace('-', ' ')} inch) tube, " if len(cands) == 1 else ""
             for n_ in notes: problems.append(f"p{page} mandrel {code}: {n_}")
             if len(cands) != 1: problems.append(f"p{page} mandrel {code} BWG {bwg}: tube size {'ambiguous (' + ', '.join(cands) + ')' if cands else 'not settled'}, left out of the text")
             text = f"Mandrel {code} (TPM series) {tube}tube gauge BWG {bwg}, mandrel diameter {mm1} - {mm2} mm ({in1} - {in2} in)."

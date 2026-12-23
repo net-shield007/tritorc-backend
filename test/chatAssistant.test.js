@@ -31,7 +31,7 @@ async function setup({ bot, waitMs, loginLimiter } = {}) {
   await handoffMigration.up(knex);
   await knex.schema.createTable('contact_submissions', (t) => {
     t.increments('id').primary();
-    t.string('full_name').notNullable(); t.string('email').notNullable(); t.string('phone'); t.string('company');
+    t.string('full_name').notNullable(); t.string('email').notNullable(); t.string('phone').notNullable(); t.string('company').notNullable();
     t.string('subject').notNullable(); t.text('message').notNullable();
     t.string('preferred_contact_method').notNullable().defaultTo('email');
     t.boolean('subscribe_newsletter').notNullable().defaultTo(false);
@@ -343,6 +343,32 @@ test('a lead from a product page goes to the product enquiries; without details 
     await anon.as('POST', '/message', { text: 'Quote please' });
     assert.equal((await t.knex('contact_submissions')).length, 0);
     assert.equal((await lastBot(t, anon)).meta.event, 'lead_failed');
+  } finally { await t.close(); }
+});
+
+test('a lead is saved even when the visitor gave no phone or company, which the website tables require', async () => {
+  const t = await setup({ bot: say({ lead: LEAD }) });
+  try {
+    const v = await t.visitor({ name: 'Priya Shah', email: 'priya@windcorp.example', consent: true, greet: true });
+    await v.as('POST', '/message', { text: 'I need four 1500 Nm wrenches by March, can you quote?' });
+    const rows = await t.knex('contact_submissions');
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].phone, 'Not provided');
+    assert.equal(rows[0].company, 'Not provided');
+    assert.notEqual((await lastBot(t, v)).meta.event, 'lead_failed');
+  } finally { await t.close(); }
+});
+
+test('a lead that cannot be saved says so plainly and gives the email address', async () => {
+  const t = await setup({ bot: say({ lead: LEAD }) });
+  try {
+    await t.knex.schema.dropTable('contact_submissions');
+    const v = await t.visitor(DETAILS);
+    await v.as('POST', '/message', { text: 'Quote please' });
+    const m = await lastBot(t, v);
+    assert.equal(m.meta.event, 'lead_failed');
+    assert.match(m.body, /has not reached our sales team/);
+    assert.match(m.body, /response@tritorc\.com/);
   } finally { await t.close(); }
 });
 

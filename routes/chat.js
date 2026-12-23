@@ -235,7 +235,7 @@ function buildRouter(deps = {}) {
       return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. We hope to welcome you to our Tritorc family soon. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
     }
     if (out.error === 'save_failed' || out.error === 'no_details') {
-      return storeBot(session.id, [{ body: 'Sorry, I could not pass your enquiry on just now. Please use the contact form at /contact-us, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
+      return storeBot(session.id, [{ body: 'Sorry, something went wrong and your enquiry has not reached our sales team yet. Please email it to response@tritorc.com, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
     }
     return null; // already sent from this chat: the assistant has said so
   }
