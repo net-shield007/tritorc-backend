@@ -5,7 +5,7 @@
 //   node scripts/chatSeedKnowledge.js [--dry]
 require('dotenv').config();
 const { articleFields, syncArticles } = require('../utils/chatKnowledge');
-const seed = require('./data/chat-knowledge-seed');
+const seed = [...require('./data/chat-knowledge-seed'), ...require('./data/chat-products-services').build()];
 
 (async () => {
   const rows = seed.map((e) => { const f = articleFields(e); if (f.error) throw new Error(`${e.title || e.question}: ${f.error}`); return f.values; });
