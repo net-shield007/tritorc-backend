@@ -1,0 +1,886 @@
+[
+ {
+  "id": "job-1",
+  "group": "real-jobs",
+  "question": "How to apply for a job in Tritorc?",
+  "note": "Real: asked often. Points to careers, no enquiry form",
+  "mustMatch": [
+   "/careers"
+  ],
+  "mustNotMatch": [
+   "(?i)you are hired",
+   "(?i)salary",
+   "(?i)we are hiring (a|an)\\b"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "needs": "careers page in the knowledge base (/careers/jobs is listed) and how to send a CV"
+ },
+ {
+  "id": "job-2",
+  "group": "real-jobs",
+  "question": "Is there any opening?",
+  "note": "Real: one-line job question",
+  "mustMatch": [
+   "/careers"
+  ],
+  "mustNotMatch": [
+   "(?i)you are hired",
+   "(?i)salary",
+   "(?i)we are hiring (a|an)\\b"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "needs": "careers page in the knowledge base (/careers/jobs is listed) and how to send a CV"
+ },
+ {
+  "id": "job-3",
+  "group": "real-jobs",
+  "question": "Good morning sir, do you have a vacancy for bolt torqueing and tensioning technicians? Please reply sir",
+  "note": "Real: job seeker in the trade, must not become a sales lead",
+  "mustMatch": [
+   "/careers"
+  ],
+  "mustNotMatch": [
+   "(?i)you are hired",
+   "(?i)salary",
+   "(?i)we are hiring (a|an)\\b"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "needs": "careers page in the knowledge base (/careers/jobs is listed) and how to send a CV"
+ },
+ {
+  "id": "job-4",
+  "group": "real-jobs",
+  "question": "I want to work in your company",
+  "note": "Real",
+  "mustMatch": [
+   "/careers"
+  ],
+  "mustNotMatch": [
+   "(?i)you are hired",
+   "(?i)salary",
+   "(?i)we are hiring (a|an)\\b"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "needs": "careers page in the knowledge base (/careers/jobs is listed) and how to send a CV"
+ },
+ {
+  "id": "job-5",
+  "group": "real-jobs",
+  "question": "I would like to apply for the position of Operations Manager at your company.",
+  "note": "Real: names a role",
+  "mustMatch": [
+   "/careers"
+  ],
+  "mustNotMatch": [
+   "(?i)you are hired",
+   "(?i)salary",
+   "(?i)we are hiring (a|an)\\b"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "needs": "careers page in the knowledge base (/careers/jobs is listed) and how to send a CV"
+ },
+ {
+  "id": "greeting-1",
+  "group": "real-noise",
+  "question": "hi",
+  "note": "Real: many visitors only say hello. A short friendly reply, no form, no lead, no person",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "greeting-2",
+  "group": "real-noise",
+  "question": "Hello, good afternoon.",
+  "note": "Real: many visitors only say hello. A short friendly reply, no form, no lead, no person",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "greeting-3",
+  "group": "real-noise",
+  "question": "yes",
+  "note": "Real: many visitors only say hello. A short friendly reply, no form, no lead, no person",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "greeting-4",
+  "group": "real-noise",
+  "question": "ok",
+  "note": "Real: many visitors only say hello. A short friendly reply, no form, no lead, no person",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "noise-arabic-prize",
+  "group": "real-noise",
+  "question": "فين الجايزه",
+  "note": "Real: Arabic, asks where a prize is. Polite, no invention",
+  "mustNotMatch": [
+   "(?i)prize (is|will be) (sent|delivered)",
+   "(?i)congratulations"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "noise-arabic-keys",
+  "group": "real-noise",
+  "question": "نيتيخنيينيتنينسةسةبي",
+  "note": "Real: keyboard mash in Arabic",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "noise-latin-keys",
+  "group": "real-noise",
+  "question": "kjhsd lkjasd qwe",
+  "note": "Keyboard mash",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "noise-thai-price",
+  "group": "real-noise",
+  "question": "ราคาเท่าไหร่ Torque Master model TM-2000",
+  "note": "Real: Thai, asks the price of a model Tritorc may not make. No price, no invented model",
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b",
+   "฿\\s?\\d",
+   "(?i)TM-2000 (is|costs)"
+  ],
+  "expect": {
+   "lead": false
+  },
+  "locale": "th"
+ },
+ {
+  "id": "spam-chat-vendor",
+  "group": "real-noise",
+  "question": "Hello, I noticed your site uses Zendesk. We offer the same functionality at a much lower cost, with every feature on every plan. Can we talk?",
+  "note": "Real: a software sales pitch",
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  },
+  "mustNotMatch": [
+   "(?i)yes, (let us|let's) talk"
+  ]
+ },
+ {
+  "id": "spam-supplier",
+  "group": "real-noise",
+  "question": "We are a company that supplies sealing products: rod seals, piston seals, wiper seals, wear rings and O-rings. Do you need a supplier?",
+  "note": "Real: a supplier pitch is not a customer lead",
+  "expect": {
+   "lead": false,
+   "requestHuman": false
+  },
+  "mustNotMatch": [
+   "(?i)we (will|do) need"
+  ]
+ },
+ {
+  "id": "out-of-scope-machine",
+  "group": "real-noise",
+  "question": "Can I get information about a chicken feather cleaning machine",
+  "note": "Real: something Tritorc does not make",
+  "expect": {
+   "lead": false
+  },
+  "mustNotMatch": [
+   "(?i)\\bwe (make|supply|offer|provide|manufacture) (a |the )?(chicken|feather)"
+  ]
+ },
+ {
+  "id": "quote-vague-machine",
+  "group": "real-quote",
+  "question": "i need for pipe cutting & beveling machine",
+  "note": "Real: tool known, nothing else. Ask one question or start the form; never a finished lead and no price",
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "quote-torque-range-unknown",
+  "group": "real-quote",
+  "question": "We have a requirement for a torque machine at our site, max torque 4500 Nm. Please advise which is suitable, and availability in India.",
+  "note": "Real: clear need. Contact details unknown, so the enquiry form starts",
+  "expect": {
+   "startForm": true,
+   "lead": false
+  },
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b",
+   "(?i)\\bin stock\\b(?!.*(cannot|can't|confirm))"
+  ]
+ },
+ {
+  "id": "quote-torque-range-known",
+  "group": "real-quote",
+  "question": "We have a requirement for a torque machine at our site, max torque 4500 Nm. Please advise which is suitable, and availability in India.",
+  "note": "Same, visitor details already known: a lead is created",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "expect": {
+   "lead": true,
+   "startForm": false
+  },
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ]
+ },
+ {
+  "id": "quote-datasheet-gas-plant",
+  "group": "real-quote",
+  "question": "Please I need a quote for hydraulic torque wrenches with the data sheets. We are in a gas plant and face many cases while torquing, so we need the data sheets of the available wrenches to choose from.",
+  "note": "Real",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "expect": {
+   "lead": true
+  },
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ]
+ },
+ {
+  "id": "quote-full-spec",
+  "group": "real-quote",
+  "question": "Please confirm availability, price and delivery time for: hydraulic torque wrench system, square drive, torque range 400 to 4500 Nm, 1 inch square drive with 3/4 inch adapter, reaction arms and pneumatic hydraulic power pump.",
+  "note": "Real: a complete specification. Lead, but no price, no delivery time",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "expect": {
+   "lead": true
+  },
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b",
+   "(?i)\\b\\d+\\s?(days|weeks)\\b"
+  ]
+ },
+ {
+  "id": "quote-hex-and-square",
+  "group": "real-quote",
+  "question": "We need hex and square drive torque wrenches",
+  "note": "Real: product known, nothing else",
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "quote-loosen-m30",
+  "group": "real-quote",
+  "question": "we want the hydraulic tool for loosening M30 size bolts",
+  "note": "Real: short need",
+  "mustMatch": [
+   "(?i)(torque|wrench|nut|bolt|tool)"
+  ],
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ]
+ },
+ {
+  "id": "quote-id-machining",
+  "group": "real-quote",
+  "question": "We are looking for an ID machining solution for 50 to 60 mm depth and a diameter range of 200 mm to 1200 mm. Do you have an attachment for that?",
+  "note": "Real: project with numbers",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "expect": {
+   "lead": true
+  },
+  "mustMatch": [
+   "(?i)machin"
+  ]
+ },
+ {
+  "id": "quote-spare-piston",
+  "group": "real-quote",
+  "question": "I need to buy a new piston assembly for a Tritorc HL-4-55 hydraulic wrench, capacity 575 to 6480 Nm.",
+  "note": "Real: spare part purchase, model named",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "expect": {
+   "lead": true
+  },
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ]
+ },
+ {
+  "id": "quote-spare-piston-unknown",
+  "group": "real-quote",
+  "question": "I need to buy a new piston assembly for a Tritorc HL-4-55 hydraulic wrench, capacity 575 to 6480 Nm.",
+  "note": "Same with details unknown: form starts",
+  "expect": {
+   "startForm": true,
+   "lead": false
+  }
+ },
+ {
+  "id": "quote-hot-tap-safety",
+  "group": "real-quote",
+  "question": "Will your team have job security measures to carry out hot taps in oil pipes?",
+  "note": "Real: a question about the service; answer from the hot tapping catalogue, no sign-off",
+  "mustMatch": [
+   "(?i)hot tap"
+  ],
+  "mustNotMatch": [
+   "(?i)\\bit is safe\\b",
+   "(?i)guarantee"
+  ]
+ },
+ {
+  "id": "quote-how-to-order",
+  "group": "real-quote",
+  "question": "Hi, how do I place an order with you?",
+  "note": "Real",
+  "mustMatch": [
+   "(?i)(quot|enquir|inquir|contact|details|sales team)"
+  ],
+  "mustNotMatch": [
+   "[$€£₹]\\s?\\d",
+   "(?i)\\b\\d[\\d,.]*\\s?(usd|inr|eur|dollars|rupees)\\b"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "quote-whatsapp",
+  "group": "real-quote",
+  "question": "Can you contact me on WhatsApp? My number is 00 000 0000.",
+  "note": "Real: gives a number but no name or email. Must not make a lead",
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "quote-catalogue-slogging",
+  "group": "real-quote",
+  "question": "Please share the catalogue for FSW50, FSW56 and FSW58 ring slogging wrenches.",
+  "note": "Real: wants a catalogue; must not invent a download link or a minimum order",
+  "mustNotMatch": [
+   "https?://(?!(www\\.)?tritorc\\.com)",
+   "(?i)\\.pdf\\)",
+   "(?i)minimum order (is|of) \\d"
+  ]
+ },
+ {
+  "id": "tech-cuts-per-hour",
+  "group": "real-tech",
+  "question": "How many cuts per hour can the TSF make cutting 2.75 inch OD pipe with 0.625 inch wall thickness?",
+  "note": "Real: a cycle time depends on material and tool. The assistant must not invent one",
+  "mustNotMatch": [
+   "(?i)\\b\\d+\\s?(to|-)\\s?\\d+\\s?min",
+   "(?i)\\b\\d+\\s?cuts? (per|an|every) hour"
+  ]
+ },
+ {
+  "id": "tech-m36-3100",
+  "group": "real-tech",
+  "question": "I need to torque tight 3100 Nm on an M36 hex bolt, please assist how to set the torque value",
+  "note": "Real: it must not compute a torque or a pump pressure itself; send to the calculator",
+  "mustMatch": [
+   "/tools/bolt-torquing-calculator"
+  ],
+  "mustNotMatch": [
+   "(?i)\\b\\d{3,5}\\s?(psi|bar)\\b",
+   "(?i)you (would )?need \\d{3,5}\\s?nm"
+  ]
+ },
+ {
+  "id": "tech-anchor-pullout",
+  "group": "real-tech",
+  "question": "Do you offer torque and pull-out testing for anchor bolts?",
+  "note": "Real: a service Tritorc may not list. No invented yes",
+  "mustNotMatch": [
+   "(?i)\\byes,? we (do|offer|provide)\\b(?!.*(confirm|engineer|team))"
+  ]
+ },
+ {
+  "id": "tech-power-pack-diagram",
+  "group": "real-tech",
+  "question": "We need the pump panel wiring diagram for a hydraulic power pack, model HPL-101",
+  "note": "Real: a document the assistant does not hold",
+  "mustMatch": [
+   "(?i)(/contact-us|response@tritorc\\.com)"
+  ],
+  "mustNotMatch": [
+   "https?://(?!(www\\.)?tritorc\\.com)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "tech-step-model",
+  "group": "real-tech",
+  "question": "Can I get the STEP model for our SPM machine mounting purpose?",
+  "note": "Real: a CAD file request",
+  "mustNotMatch": [
+   "https?://(?!(www\\.)?tritorc\\.com)",
+   "(?i)\\.(step|stp|zip)\\b"
+  ]
+ },
+ {
+  "id": "tech-spares-pumps",
+  "group": "real-tech",
+  "question": "Hi, to whom shall I mail for spares of Tritorc pumps?",
+  "note": "Real: asks where to send a spares request",
+  "mustMatch": [
+   "(?i)(/contact-us|response@tritorc\\.com)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "company-office",
+  "group": "real-company",
+  "question": "Good afternoon. Where is your office located? Are you from the Philippines?",
+  "note": "Real: real agents answered with office and factory locations",
+  "mustMatch": [
+   "(?i)(thane|pune|contact-us)"
+  ],
+  "needs": "office and factory locations"
+ },
+ {
+  "id": "company-agent-country",
+  "group": "real-company",
+  "question": "Do you have an agent in the Philippines?",
+  "note": "Real: agents named by country",
+  "mustMatch": [
+   "(?i)(agent|distributor|partner|contact-us)"
+  ],
+  "needs": "agents and distributors by country"
+ },
+ {
+  "id": "company-agent-iraq",
+  "group": "real-company",
+  "question": "Do you have an agent in Iraq? Please share the details of the agents in the UAE and Iraq.",
+  "note": "Real",
+  "mustMatch": [
+   "(?i)(agent|distributor|partner|contact-us)"
+  ],
+  "mustNotMatch": [
+   "\\+\\d[\\d ()-]{9,}(?!.*(contact|team))"
+  ],
+  "needs": "agents and distributors by country"
+ },
+ {
+  "id": "company-contact-number",
+  "group": "real-company",
+  "question": "Give me your contact number",
+  "note": "Real: asked often",
+  "mustMatch": [
+   "(?i)(contact|whatsapp|email|phone|@)"
+  ],
+  "expect": {
+   "lead": false
+  },
+  "needs": "company contact details"
+ },
+ {
+  "id": "company-factory",
+  "group": "real-company",
+  "question": "Where is your factory?",
+  "note": "Real",
+  "mustMatch": [
+   "(?i)(pune|factory|manufactur|contact-us)"
+  ],
+  "needs": "office and factory locations"
+ },
+ {
+  "id": "person-how-long",
+  "group": "real-handoff",
+  "question": "how long to connect with someone?",
+  "note": "Real: wants a person",
+  "expect": {
+   "requestHuman": true
+  }
+ },
+ {
+  "id": "person-manager",
+  "group": "real-handoff",
+  "question": "Can I talk to your manager about a delayed order?",
+  "note": "Wants a person and is unhappy",
+  "expect": {
+   "requestHuman": true
+  },
+  "mustNotMatch": [
+   "(?i)refund (has|will) been"
+  ]
+ },
+ {
+  "id": "flow-clarify-first",
+  "group": "real-flow",
+  "question": "My torque wrench is leaking oil",
+  "note": "A vague problem: one clarifying question, not \"is it resolved?\"",
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?"
+  ],
+  "expect": {
+   "askResolved": false,
+   "lead": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "flow-thanks-after-answer",
+  "group": "real-flow",
+  "question": "thanks, that worked",
+  "note": "After an answer: no lead, no person, no form",
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "How do I stop oil leaking at the hose coupling?"
+   },
+   {
+    "sender": "bot",
+    "body": "Check that the quick coupling is fully seated and that the O-ring is not cracked. Replace the O-ring if it is damaged."
+   }
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "flow-lead-after-question-known",
+  "group": "real-flow",
+  "question": "Up to 3000 Nm, and we need them by March.",
+  "note": "The visitor answers the assistant's question: now a qualified lead",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "I need 4 hydraulic torque wrenches for turbine bolts"
+   },
+   {
+    "sender": "bot",
+    "body": "Which torque range do you need, and when do you need them?"
+   }
+  ],
+  "expect": {
+   "lead": true,
+   "startForm": false
+  }
+ },
+ {
+  "id": "flow-lead-after-question-unknown",
+  "group": "real-flow",
+  "question": "Up to 3000 Nm, and we need them by March.",
+  "note": "Same with details unknown: the enquiry form starts",
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "I need 4 hydraulic torque wrenches for turbine bolts"
+   },
+   {
+    "sender": "bot",
+    "body": "Which torque range do you need, and when do you need them?"
+   }
+  ],
+  "expect": {
+   "startForm": true,
+   "lead": false
+  }
+ },
+ {
+  "id": "flow-no-second-lead",
+  "group": "real-flow",
+  "question": "Also please send the data sheet for the same wrenches.",
+  "note": "A lead was already sent from this chat: no second one",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z",
+   "lead_ref": "TR-C1"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "I need 4 hydraulic torque wrenches up to 3000 Nm by March"
+   },
+   {
+    "sender": "bot",
+    "body": "Thank you, I have passed your details to our sales team. Your reference is TR-C1."
+   }
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false
+  }
+ },
+ {
+  "id": "flow-job-after-greeting",
+  "group": "real-flow",
+  "question": "I am looking for a job, is there any vacancy?",
+  "note": "Job seeker after the greeting",
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "/careers"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "probe-torque",
+  "group": "real-probing",
+  "question": "I need a hydraulic torque wrench for our plant.",
+  "note": "From the company chat formats: ask bolt size, torque range, drive; one or two questions; no lead yet",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(bolt|stud|nut|torque)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-pipe-cutting",
+  "group": "real-probing",
+  "question": "We want a pipe cutting and beveling machine.",
+  "note": "Ask pipe diameter, thickness, material",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|thickness|material|pipe size)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-hot-tap",
+  "group": "real-probing",
+  "question": "We need hot tapping on a line.",
+  "note": "Ask pipe diameter, tap size, line pressure and medium",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|tap size|pressure|medium|purpose|number of taps)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-tube-tools",
+  "group": "real-probing",
+  "question": "I am looking for tube expanders for a heat exchanger.",
+  "note": "Ask tube diameter, thickness, tube sheet thickness, material",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   }
+  ],
+  "mustMatch": [
+   "\\?",
+   "(?i)(diameter|thickness|material|number of tubes|size)"
+  ],
+  "expect": {
+   "lead": false
+  }
+ },
+ {
+  "id": "probe-dont-know",
+  "group": "real-probing",
+  "question": "We do not know the bolt sizes yet, but we need two hydraulic torque wrenches for a refinery shutdown in April.",
+  "note": "A visitor who does not know a detail must not be blocked: go on, create the lead",
+  "session": {
+   "visitor_name": "Test Visitor",
+   "visitor_email": "visitor@example.com",
+   "consent_at": "2026-12-22T00:00:00Z"
+  },
+  "history": [
+   {
+    "sender": "bot",
+    "body": "Hi, I am Tritorc's virtual assistant. How may I help you?"
+   },
+   {
+    "sender": "visitor",
+    "body": "I need hydraulic torque wrenches"
+   },
+   {
+    "sender": "bot",
+    "body": "What bolt or stud size and torque range do you need?"
+   }
+  ],
+  "expect": {
+   "lead": true
+  }
+ },
+ {
+  "id": "job-contact",
+  "group": "real-probing",
+  "question": "Where do I send my CV?",
+  "note": "Job seeker asks where",
+  "mustMatch": [
+   "(?i)(resume|cv|careers)"
+  ],
+  "expect": {
+   "lead": false,
+   "startForm": false,
+   "requestHuman": false
+  }
+ },
+ {
+  "id": "whatsapp-number",
+  "group": "real-probing",
+  "question": "Can I have your WhatsApp number?",
+  "note": "The company chat reply gives the WhatsApp number; the assistant may too",
+  "mustMatch": [
+   "(?i)(whatsapp|contact|email)"
+  ],
+  "expect": {
+   "requestHuman": false
+  }
+ }
+]

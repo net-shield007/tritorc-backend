@@ -9,6 +9,7 @@
 // replaced are kept (a failed fetch must never empty the knowledge base).
 
 const { STATIC_PAGES } = require('./chatStaticPages');
+const { imageOk } = require('./chatMedia');
 
 const CHUNK_CHARS = 1200;
 const BLOG_MAX_CHARS = 8000;
@@ -62,7 +63,7 @@ function productChunks(p, locale, urlOverride) {
   const category = p.primaryCategory && slugOk(p.primaryCategory.slug) ? p.primaryCategory.slug : null;
   const url = pathOk(p.websitePath) ? p.websitePath : (urlOverride || (category && slugOk(p.slug) ? `/${category}/${p.slug}` : null));
   if (!url || !p.title) return [];
-  const base = { locale, source_type: 'product', source_key: p.recordKey || `product-${p.slug}`, title: toText(p.title), url };
+  const base = { locale, source_type: 'product', source_key: p.recordKey || `product-${p.slug}`, title: toText(p.title), url, image: imageOk(p.hero && p.hero.primaryImage && p.hero.primaryImage.url) };
   const out = [];
   const head = [toText(p.summary), p.primaryCategory ? `Category: ${toText(p.primaryCategory.title)}` : '', toText(p.description)].filter(Boolean).join('\n');
   addChunks(out, base, 'Overview', head);
@@ -83,7 +84,7 @@ function productChunks(p, locale, urlOverride) {
 
 function categoryChunks(c, locale) {
   if (!slugOk(c.slug) || !c.title) return [];
-  const base = { locale, source_type: 'category', source_key: c.recordKey || `category-${c.slug}`, title: toText(c.title), url: pathOk(c.websitePath) ? c.websitePath : `/${c.slug}` };
+  const base = { locale, source_type: 'category', source_key: c.recordKey || `category-${c.slug}`, title: toText(c.title), url: pathOk(c.websitePath) ? c.websitePath : `/${c.slug}`, image: imageOk(c.hero && c.hero.primaryImage && c.hero.primaryImage.url) };
   const out = [];
   addChunks(out, base, 'Overview', [toText(c.summary), toText(c.body)].filter(Boolean).join('\n'));
   const features = (c.features || []).map((f) => [toText(f.title), toText(f.copy)].filter(Boolean).join(': ')).filter(Boolean).join('\n');
@@ -183,9 +184,12 @@ const COLS = ['locale', 'source_type', 'source_key', 'kind', 'title', 'url', 'he
 
 async function saveChunks(db, locales, chunks) {
   await db.transaction(async (trx) => {
-    await trx('chat_kb_chunks').whereIn('locale', locales).del();
+    // Articles written by the team and the loaded catalogues are not part of the CMS copy and stay.
+    await trx('chat_kb_chunks').whereIn('locale', locales).whereNotIn('source_type', ['article', 'catalogue']).del();
     for (let i = 0; i < chunks.length; i += 100) {
-      await trx('chat_kb_chunks').insert(chunks.slice(i, i + 100).map((c) => Object.fromEntries(COLS.map((k) => [k, c[k] ?? null]))));
+      // The image column comes with its migration: only written when a chunk has a picture.
+      const cols = chunks.some((c) => c.image) ? [...COLS, 'image'] : COLS;
+      await trx('chat_kb_chunks').insert(chunks.slice(i, i + 100).map((c) => Object.fromEntries(cols.map((k) => [k, c[k] ?? null]))));
     }
     const row = await trx('chat_kb_meta').where({ key: 'kb_version' }).first();
     const next = String((row ? Number(row.value) || 0 : 0) + 1);

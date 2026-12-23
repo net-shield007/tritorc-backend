@@ -3,7 +3,8 @@
 // sent in the Authorization header, never in the URL.
 //
 //   POST /auth/login, POST /auth/sso, POST /auth/password, GET /me, POST /presence
-//   GET  /queue                    waiting chats, my chats, call-back requests
+//   GET  /queue                    waiting chats, my chats, call-back requests, chats with the assistant
+//   GET  /history?q=               ended chats (newest first), searchable
 //   GET  /sessions/:id             one chat with its messages (private notes included), handoff and form status
 //   GET  /sessions/:id/messages    messages after an id
 //   POST /sessions/:id/accept | messages | notes | transfer | close
@@ -11,6 +12,8 @@
 //   GET  /canned, POST/PUT/DELETE  quick replies typed as /shortcut (changes: supervisors)
 //   GET/POST/PATCH /agents         the team (supervisors)
 //   GET/PUT /hours                 opening hours (change: supervisors)
+//   GET  /kb/overview, /kb/search?q=, /kb/articles, /kb/unanswered      what the assistant knows (read: everyone)
+//   POST/PUT/DELETE /kb/articles, POST /kb/unanswered/:id/dismiss       change it (supervisors)
 //   GET  /stream                   live hints for the portal: something changed, go and read it
 //
 // The stream carries no message text: it only says "queue changed" or "new message in chat N", and the portal
@@ -25,6 +28,8 @@ const chat = require('../utils/chat');
 const { createHandoff, checkHours } = require('../utils/chatHandoff');
 const { createRateLimiter } = require('../utils/rateLimit');
 const { isValidEmail } = require('../utils/mailer');
+const knowledge = require('../utils/chatKnowledge');
+const forms = require('../utils/chatForms');
 
 const PRESENCE = ['online', 'away', 'offline'];
 const ROLES = ['agent', 'supervisor'];
@@ -45,6 +50,7 @@ function buildRouter(deps = {}) {
   const now = deps.now || (() => new Date());
   const handoff = deps.handoff || createHandoff({ db, bus, sendMail: deps.sendMail || null, now, log });
   const loginLimit = deps.loginLimiter || createRateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
+  const kb = deps.kb || null; // the assistant's search index, reloaded at once after a change
   const heartbeatMs = deps.heartbeatMs || 15000;
   const streamMaxMs = deps.streamMaxMs || 90000;
   const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
@@ -142,6 +148,8 @@ function buildRouter(deps = {}) {
   const base = () => db('chat_handoffs as h').join('chat_sessions as s', 's.id', 'h.session_id').leftJoin('chat_agents as a', 'a.id', 'h.agent_id');
   const card = (r) => ({ ...r, waitingSeconds: Math.max(0, Math.round((now().getTime() - new Date(r.requested_at).getTime()) / 1000)) });
 
+  const BOT_CHAT_WINDOW_MS = 60 * 60 * 1000; // a chat with the assistant is listed for an hour after its last message
+
   router.get('/queue', wrap(async (req, res) => {
     const waiting = await base().where('h.status', 'waiting').orderBy('h.requested_at').limit(100).select(cardFields);
     const activeQuery = base().where('h.status', 'active').orderBy('h.accepted_at').limit(200).select(cardFields);
@@ -150,13 +158,54 @@ function buildRouter(deps = {}) {
     const callbacks = (await base().where('h.status', 'callback').orderBy('h.requested_at', 'desc').limit(100).select([...cardFields, 'h.callback']))
       .filter((r) => Object.keys(chat.asJson(r.callback, {})).length)
       .map((r) => ({ ...card(r), callback: chat.asJson(r.callback, {}) }));
+    // Chats the assistant is handling right now (nobody has asked for a person): the team can read them; stepping in
+    // is not possible until the visitor asks for a person, but the team sees who is on the site and what they ask.
+    const since = new Date(now().getTime() - BOT_CHAT_WINDOW_MS);
+    const botRows = await db('chat_sessions as s').where('s.mode', 'bot').where('s.last_message_at', '>=', since).orderBy('s.last_message_at', 'desc').limit(50)
+      .select('s.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.last_message_at', 's.created_at');
+    const bot = [];
+    for (const r of botRows) {
+      const last = await db('chat_messages').where({ session_id: r.sessionId, sender: 'visitor' }).orderBy('id', 'desc').first('body');
+      bot.push({ ...r, lastVisitorMessage: last ? String(last.body).slice(0, 140) : null });
+    }
     res.json({
       me: publicAgent(req.agent),
+      bot,
       waiting: waiting.map(card),
       active: active.map(card),
       callbacks,
       available: await handoff.availability(req.agent.team),
     });
+  }));
+
+  // ---- ended chats ------------------------------------------------------------------------------------------
+  // The newest ended chats, searchable by the visitor's name, e-mail or company. A supervisor sees all of them; an agent sees
+  // the ones nobody handled and the ones they handled themselves (like the live lists).
+  router.get('/history', wrap(async (req, res) => {
+    const term = chat.clean(req.query.q, 100).toLowerCase();
+    const rows = await db('chat_sessions as s').where('s.mode', 'closed').orderBy('s.closed_at', 'desc').limit(term ? 500 : 150)
+      .select('s.id as sessionId', 's.page_url', 's.product_slug', 's.visitor_name', 's.visitor_email', 's.visitor_phone', 's.visitor_company', 's.resolution', 's.lead_ref', 's.country', 's.summary', 's.created_at', 's.closed_at');
+    const ids = rows.map((r) => r.sessionId);
+    const handoffs = ids.length ? await db('chat_handoffs as h').leftJoin('chat_agents as a', 'a.id', 'h.agent_id').whereIn('h.session_id', ids).whereNotNull('h.agent_id').select('h.session_id', 'h.agent_id', 'a.name as agentName') : [];
+    const ends = ids.length ? await db('chat_messages').whereIn('session_id', ids).where({ sender: 'system' }).orderBy('id').select('session_id', 'meta') : [];
+    const endedBy = {};
+    for (const m of ends) {
+      const event = chat.asJson(m.meta, {}).event;
+      if (event === 'visitor_ended') endedBy[m.session_id] = 'visitor';
+      else if (event === 'closed' && !endedBy[m.session_id]) endedBy[m.session_id] = 'agent';
+    }
+    const handled = {};
+    for (const h of handoffs) (handled[h.session_id] = handled[h.session_id] || []).push(h);
+    const out = [];
+    for (const r of rows) {
+      const hs = handled[r.sessionId] || [];
+      if (req.agent.role !== 'supervisor' && hs.some((h) => h.agent_id !== req.agent.id)) continue;
+      if (term && !`${r.visitor_name || ''} ${r.visitor_email || ''} ${r.visitor_company || ''}`.toLowerCase().includes(term)) continue;
+      const last = await db('chat_messages').where({ session_id: r.sessionId, sender: 'visitor' }).orderBy('id', 'desc').first('body');
+      out.push({ ...r, endedBy: endedBy[r.sessionId] || null, handledBy: hs.length ? hs[hs.length - 1].agentName : null, lastVisitorMessage: last ? String(last.body).slice(0, 140) : null });
+      if (out.length >= 60) break;
+    }
+    res.json({ chats: out });
   }));
 
   // ---- one chat ---------------------------------------------------------------------------------------------
@@ -226,6 +275,34 @@ function buildRouter(deps = {}) {
     res.status(201).json({ id: row.id });
   }));
 
+  // A person on the team turns a chat into a lead: the sales team gets it in the same place as the website's forms.
+  // Works for any chat the agent can see (with the assistant, with a person, ended). Missing visitor details can be
+  // filled in here; the receipt to the visitor is only sent when they agreed to be contacted.
+  router.post('/sessions/:id/lead', wrap(async (req, res) => {
+    const session = await load(req, res);
+    if (!session) return;
+    const b = req.body || {};
+    const name = chat.clean(b.name, 120) || session.visitor_name;
+    const email = chat.clean(b.email, 200).toLowerCase() || session.visitor_email;
+    const phone = chat.clean(b.phone, 40) || session.visitor_phone || null;
+    const company = chat.clean(b.company, 120) || session.visitor_company || null;
+    const summary = chat.cleanText(b.summary, 1500);
+    const intent = forms.INTENTS.includes(b.intent) ? b.intent : 'quote_request';
+    if (!name) return res.status(400).json({ error: 'Add the visitor\'s name.' });
+    if (!email || !isValidEmail(email)) return res.status(400).json({ error: 'Add a valid email address for the visitor.' });
+    if (summary.length < 10) return res.status(400).json({ error: 'Describe what the visitor needs, in a sentence or two.' });
+    if (session.lead_ref) return res.status(409).json({ error: `A lead was already created from this chat (${session.lead_ref}).`, ref: session.lead_ref });
+    const hadConsent = !!session.consent_at;
+    await db('chat_sessions').where({ id: session.id }).update({ visitor_name: name, visitor_email: email, visitor_phone: phone, visitor_company: company });
+    const fresh = await db('chat_sessions').where({ id: session.id }).first();
+    const out = await forms.createLead({ db, session: { ...fresh, consent_at: fresh.consent_at || now() }, summary, intent, sendMail: deps.sendMail || null, log, by: req.agent.name, confirmVisitor: hadConsent });
+    if (out.existing) return res.status(409).json({ error: 'A lead was already created from this chat.' });
+    if (!out.ref) return res.status(500).json({ error: 'The lead could not be saved. Nothing was created; try again or add it from the leads page.' });
+    await chat.addMessage(db, session.id, { sender: 'system', body: `${req.agent.name} created lead ${out.ref} from this chat.`, meta: { internal: true, event: 'lead_created' } });
+    await audit(req, 'lead_created', session.id, { ref: out.ref, intent });
+    res.status(201).json({ ref: out.ref });
+  }));
+
   router.post('/sessions/:id/transfer', wrap(async (req, res) => {
     const session = await load(req, res);
     if (!session) return;
@@ -287,6 +364,98 @@ function buildRouter(deps = {}) {
     const id = idOf(req.params.id);
     const gone = id && await db('chat_canned_replies').where({ id }).del();
     if (!gone) return res.status(404).json({ error: 'Quick reply not found.' });
+    res.json({ ok: true });
+  }));
+
+  // ---- what the assistant knows -----------------------------------------------------------------------------
+  // Articles, question-and-answer pairs and guidance written by the team. A change is copied into the search table
+  // at once, and every instance reloads its index when it sees the new version.
+  const afterKbChange = async () => { await knowledge.syncArticles(db); if (kb) await kb.reload(); };
+  const articleOut = (a) => ({ id: a.id, kind: a.kind, title: a.title, question: a.question, body: a.body, category: a.category, url: a.url, locale: a.locale, active: a.active, updatedAt: a.updated_at });
+
+  router.get('/kb/overview', wrap(async (req, res) => {
+    const rows = await db('chat_kb_chunks').select('source_type').count('* as n').groupBy('source_type');
+    const sources = Object.fromEntries(rows.map((r) => [r.source_type, Number(r.n)]));
+    const team = await db('chat_kb_articles').select('kind').where({ active: true }).count('* as n').groupBy('kind');
+    const open = await db('chat_unanswered').where({ status: 'open' }).count('* as n').first();
+    const meta = await db('chat_kb_meta').where({ key: 'kb_version' }).first();
+    res.json({ website: Object.entries(sources).filter(([k]) => k !== 'article').reduce((n, [, v]) => n + v, 0), sources, team: Object.fromEntries(team.map((r) => [r.kind, Number(r.n)])), unanswered: Number(open.n), version: meta ? meta.value : '0' });
+  }));
+
+  // What the assistant would find for a question, so the team can check an answer before and after writing it.
+  router.get('/kb/search', wrap(async (req, res) => {
+    const q = chat.clean(req.query.q, 300);
+    if (!kb || q.length < 2) return res.json({ results: [], faq: null });
+    const locale = /^[a-z]{2}$/.test(String(req.query.locale || '')) ? req.query.locale : 'en';
+    res.json({ results: await kb.search(q, { locale, limit: 6, excerptChars: 400 }), faq: await kb.matchFaq(q, { locale }) });
+  }));
+
+  router.get('/kb/articles', wrap(async (req, res) => {
+    const q = db('chat_kb_articles').orderBy('updated_at', 'desc').orderBy('id', 'desc').limit(500);
+    if (knowledge.KINDS.includes(req.query.kind)) q.where({ kind: req.query.kind });
+    const term = chat.clean(req.query.q, 100).toLowerCase();
+    const rows = await q;
+    const list = term ? rows.filter((a) => `${a.title} ${a.question || ''} ${a.body} ${a.category || ''}`.toLowerCase().includes(term)) : rows;
+    res.json({ articles: list.map(articleOut) });
+  }));
+
+  router.post('/kb/articles', supervisorOnly, wrap(async (req, res) => {
+    const f = knowledge.articleFields(req.body || {});
+    if (f.error) return res.status(400).json({ error: f.error });
+    const [row] = await db('chat_kb_articles').insert({ ...f.values, created_by: req.agent.id, updated_by: req.agent.id }).returning('*');
+    // Written in answer to a question the assistant could not answer: that question is now handled.
+    const from = idOf(req.body && req.body.fromUnanswered);
+    if (from) {
+      const norm = (q) => String(q).toLowerCase().replace(/\s+/g, ' ').trim();
+      const asked = await db('chat_unanswered').where({ id: from }).first();
+      // Everyone who asked the same question is answered with it.
+      const same = asked ? (await db('chat_unanswered').where({ status: 'open' })).filter((r) => norm(r.question) === norm(asked.question)).map((r) => r.id) : [];
+      if (same.length) await db('chat_unanswered').whereIn('id', same).update({ status: 'answered', article_id: row.id });
+    }
+    await afterKbChange();
+    await audit(req, 'kb_article_created', null, { id: row.id, kind: row.kind });
+    res.status(201).json({ article: articleOut(row) });
+  }));
+
+  router.put('/kb/articles/:id', supervisorOnly, wrap(async (req, res) => {
+    const id = idOf(req.params.id);
+    const f = knowledge.articleFields(req.body || {});
+    if (f.error) return res.status(400).json({ error: f.error });
+    const [row] = id ? await db('chat_kb_articles').where({ id }).update({ ...f.values, updated_by: req.agent.id, updated_at: db.fn.now() }).returning('*') : [];
+    if (!row) return res.status(404).json({ error: 'Not found.' });
+    await afterKbChange();
+    await audit(req, 'kb_article_updated', null, { id: row.id, kind: row.kind });
+    res.json({ article: articleOut(row) });
+  }));
+
+  router.delete('/kb/articles/:id', supervisorOnly, wrap(async (req, res) => {
+    const id = idOf(req.params.id);
+    const gone = id && await db('chat_kb_articles').where({ id }).del();
+    if (!gone) return res.status(404).json({ error: 'Not found.' });
+    await db('chat_unanswered').where({ article_id: id }).update({ article_id: null });
+    await afterKbChange();
+    await audit(req, 'kb_article_deleted', null, { id });
+    res.json({ ok: true });
+  }));
+
+  // Questions the assistant could not answer, newest first, the same question counted once.
+  router.get('/kb/unanswered', wrap(async (req, res) => {
+    const status = ['open', 'answered', 'dismissed'].includes(req.query.status) ? req.query.status : 'open';
+    const rows = await db('chat_unanswered').where({ status }).orderBy('id', 'desc').limit(300);
+    const groups = new Map();
+    for (const r of rows) {
+      const key = String(r.question).toLowerCase().replace(/\s+/g, ' ').trim();
+      const g = groups.get(key);
+      if (g) { g.count += 1; g.ids.push(r.id); if (!g.suggestedAnswer && r.suggested_answer) { g.suggestedAnswer = r.suggested_answer; g.suggestionSource = r.suggestion_source; } if (!g.botAnswer && r.bot_answer) g.botAnswer = r.bot_answer; if (r.reason === 'agent_answer') g.reason = r.reason; }
+      else groups.set(key, { id: r.id, ids: [r.id], question: r.question, reason: r.reason, locale: r.locale, count: 1, lastAsked: r.created_at, articleId: r.article_id, botAnswer: r.bot_answer || null, suggestedAnswer: r.suggested_answer || null, suggestionSource: r.suggestion_source || null });
+    }
+    res.json({ questions: [...groups.values()].slice(0, 100) });
+  }));
+
+  router.post('/kb/unanswered/:id/dismiss', supervisorOnly, wrap(async (req, res) => {
+    const ids = [idOf(req.params.id), ...(Array.isArray(req.body && req.body.ids) ? req.body.ids.map(idOf) : [])].filter(Boolean).slice(0, 200);
+    if (!ids.length) return res.status(404).json({ error: 'Not found.' });
+    await db('chat_unanswered').whereIn('id', ids).update({ status: 'dismissed' });
     res.json({ ok: true });
   }));
 

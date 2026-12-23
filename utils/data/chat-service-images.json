@@ -1,0 +1,98 @@
+{
+ "/services/onsite-controlled-bolting-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/8b8fe7a3e38e.jpg",
+  "name": "On-site controlled bolting"
+ },
+ "/services/onsite-machining-services/circular-milling": {
+  "image": "https://www.tritorc.com/assets/products/77eadaf5203d.jpg",
+  "name": "Circular milling"
+ },
+ "/services/onsite-machining-services/cnc-milling-thread-cutting": {
+  "image": "https://www.tritorc.com/assets/services/d3a28cf3fced.jpg",
+  "name": "Cnc milling thread cutting"
+ },
+ "/services/onsite-machining-services/flange-facing": {
+  "image": "https://www.tritorc.com/assets/services/2624b1d17d61.jpg",
+  "name": "On-site flange facing"
+ },
+ "/services/onsite-machining-services/laser-tracking": {
+  "image": "https://www.tritorc.com/assets/products/9cb8936db1e7.jpg",
+  "name": "Laser tracking and alignment measurement"
+ },
+ "/services/onsite-machining-services/line-boring": {
+  "image": "https://www.tritorc.com/assets/products/5b303f29bd6d.jpg",
+  "name": "Line boring"
+ },
+ "/services/onsite-machining-services/magnetic-drilling-machine": {
+  "image": "https://www.tritorc.com/assets/services/83f5d4b8ed44.jpg",
+  "name": "Magnetic drilling machines"
+ },
+ "/services/onsite-machining-services/on-site-milling": {
+  "image": "https://www.tritorc.com/assets/products/74321d954587.jpg",
+  "name": "On-site milling"
+ },
+ "/services/onsite-machining-services/onsite-drilling-tapping": {
+  "image": "https://www.tritorc.com/assets/products/e1b400c63ef8.jpg",
+  "name": "On-site drilling and tapping"
+ },
+ "/services/onsite-machining-services/pipeline-coldcutting-and-bevelling": {
+  "image": "https://www.tritorc.com/assets/services/d8490ff1643e.jpg",
+  "name": "Pipeline cold cutting and bevelling"
+ },
+ "/services/onsite-machining-services/portable-water-jet-cutting": {
+  "image": "https://www.tritorc.com/assets/services/e2efcd1827a7.jpg",
+  "name": "Portable water jet cutting"
+ },
+ "/services/onsite-machining-services/shaft-turning": {
+  "image": "https://www.tritorc.com/assets/products/113a96a0df89.jpg",
+  "name": "Shaft turning"
+ },
+ "/services/onsite-machining-services/spark-erosion": {
+  "image": "https://www.tritorc.com/assets/products/7e6014ec3fa8.jpg",
+  "name": "Spark erosion (broken tap or stud removal)"
+ },
+ "/services/process-and-pipeline-services/dewatering-and-dry-air-flushing-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/56e131f34efe.jpg",
+  "name": "Dewatering and dry air flushing"
+ },
+ "/services/process-and-pipeline-services/hydro-jetting-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/f1ea9c23ff08.jpg",
+  "name": "Hydro jetting"
+ },
+ "/services/process-and-pipeline-services/hydro-testing-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/3d8be4808bde.jpg",
+  "name": "Hydro testing"
+ },
+ "/services/process-and-pipeline-services/lube-oil-flushing-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/268eaaf0be44.jpg",
+  "name": "Lube oil flushing"
+ },
+ "/services/process-and-pipeline-services/nitrogen-helium-leak-testing-services": {
+  "image": "https://www.tritorc.com/assets/service-pages/cd803f9a0a7f.jpg",
+  "name": "Nitrogen and helium leak testing"
+ },
+ "/services/retubing": {
+  "image": "https://www.tritorc.com/assets/service-pages/daaf1207221b.jpg",
+  "name": "Heat exchanger retubing"
+ },
+ "/services/specialized-engineering-services/emergency-pipeline-repair-clamp": {
+  "image": "https://www.tritorc.com/assets/service-pages/f528d5054b59.jpg",
+  "name": "Emergency pipeline repair clamps"
+ },
+ "/services/specialized-engineering-services/hot-tapping-and-line-stopping": {
+  "image": "https://www.tritorc.com/assets/service-pages/7e372bdbd8f8.jpg",
+  "name": "Hot tapping and line stopping"
+ },
+ "/services/specialized-engineering-services/online-leak-sealing": {
+  "image": "https://www.tritorc.com/assets/service-pages/92d98622f1b1.jpg",
+  "name": "Online leak sealing"
+ },
+ "/services/tool-calibration": {
+  "image": "https://www.tritorc.com/assets/service-pages/52f4a46cc4ef.jpg",
+  "name": "Tool calibration"
+ },
+ "/services/tool-dry-rental": {
+  "image": "https://www.tritorc.com/assets/service-pages/753dd231c4c5.jpg",
+  "name": "Tool dry rental"
+ }
+}

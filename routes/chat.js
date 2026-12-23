@@ -27,6 +27,7 @@ const { createGate } = require('../utils/gate');
 const { ipCountryCode } = require('../utils/ipCountry');
 const { isValidEmail } = require('../utils/mailer');
 const forms = require('../utils/chatForms');
+const learn = require('../utils/chatLearn');
 const { createHandoff } = require('../utils/chatHandoff');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
@@ -108,6 +109,7 @@ function buildRouter(deps = {}) {
     if (body.greet === true) {
       await chat.addMessage(db, session.id, { sender: 'bot', body: GREETING, meta: { event: 'greeting' } });
     }
+    await announce({ ch: 'agents', type: 'queue', sessionId: session.id });
     const token = chat.signToken('visitor', { sid: session.id }, '24h');
     res.status(201).json({ token, session: { id: session.id, mode: session.mode } });
   }));
@@ -141,6 +143,8 @@ function buildRouter(deps = {}) {
     const history = await recentHistory(db, sid, HISTORY_TURNS);
     const visitorMsg = await chat.addMessage(db, sid, { sender: 'visitor', body: text });
     await announce({ ch: channel(sid), type: 'message', id: visitorMsg.id });
+    // The team's inbox also lists chats the assistant is handling, so it hears about this one.
+    if (session.mode === 'bot') await announce({ ch: 'agents', type: 'queue', sessionId: sid });
 
     // Nobody came within the wait limit: back to the bot, with a call-back request instead of more waiting.
     if (session.mode === 'waiting' && await handoff.expireStale(session)) {
@@ -194,6 +198,7 @@ function buildRouter(deps = {}) {
       await streamer.end();
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
+      if (Array.isArray(result.cards) && result.cards.length) meta.cards = result.cards.slice(0, 3);
       replyRow = await chat.addMessage(db, sid, { sender: 'bot', body: chat.cleanText(result.text, 8000), meta });
       await chat.recordUsage(db, { messages: 1, input: result.usage?.input || 0, output: result.usage?.output || 0 }, now());
     } catch (err) {
@@ -227,10 +232,10 @@ function buildRouter(deps = {}) {
   async function sendLead(session, lead) {
     const out = await forms.createLead({ db, session, summary: lead.summary, intent: lead.intent, sendMail, log });
     if (out.ref) {
-      return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
+      return storeBot(session.id, [{ body: `Your enquiry has been sent to our sales team. Your reference is ${out.ref}${sendMail ? `, and a confirmation is on its way to ${session.visitor_email}` : ''}. We hope to welcome you to our Tritorc family soon. Is there anything else I can help you with?`, meta: { event: 'lead_created', ref: out.ref } }]);
     }
     if (out.error === 'save_failed' || out.error === 'no_details') {
-      return storeBot(session.id, [{ body: 'Sorry, I could not pass your enquiry on just now. Please use the contact form at /contact-us, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
+      return storeBot(session.id, [{ body: 'Sorry, something went wrong and your enquiry has not reached our sales team yet. Please email it to response@tritorc.com, or ask to talk to a person.', meta: { event: 'lead_failed' } }]);
     }
     return null; // already sent from this chat: the assistant has said so
   }
@@ -273,9 +278,10 @@ function buildRouter(deps = {}) {
     let reply = null;
     if (id === 'resolved_yes') {
       await db('chat_sessions').where({ id: sid }).update({ resolution: 'resolved', resolved_at: now() });
-      reply = await storeBot(sid, [{ body: 'Great, I am glad that is sorted. Is there anything else I can help you with?', meta: { event: 'resolved' } }]);
+      reply = await storeBot(sid, [{ body: 'Thank you for your time, we hope to have resolved your query to your satisfaction. Is there anything else I can help you with?', meta: { event: 'resolved' } }]);
     } else if (id === 'resolved_no') {
       await db('chat_sessions').where({ id: sid }).update({ resolution: 'unresolved', resolved_at: now() });
+      await learn.recordUnresolved(db, await db('chat_sessions').where({ id: sid }).first()).catch((err) => console.error('chat: could not queue an unresolved answer', err.message));
       reply = await storeBot(sid, [{ body: 'I am sorry I have not fully sorted that out. I can connect you with someone from our team, or you can tell me a bit more and I will try again.', meta: { choices: HANDOFF_CHOICES } }]);
     } else if (id === 'continue') {
       reply = await storeBot(sid, [{ body: 'Of course. What else can you tell me about it?', meta: { event: 'continue' } }]);
@@ -330,6 +336,8 @@ function buildRouter(deps = {}) {
       .update({ mode: 'closed', closed_at: now() }).returning('*');
     if (session) {
       await db('chat_handoffs').where({ session_id: sid }).whereIn('status', ['waiting', 'active']).update({ status: 'done', closed_at: now() });
+      // For the team only (the visitor never sees it): who ended the chat, so the transcript tells the whole story.
+      await chat.addMessage(db, sid, { sender: 'system', body: 'The visitor ended the chat.', meta: { internal: true, event: 'visitor_ended' } });
       await announce({ ch: channel(sid), type: 'mode', data: { mode: 'closed' } });
       await announce({ ch: 'agents', type: 'closed', sessionId: sid });
     }
@@ -350,6 +358,8 @@ function buildRouter(deps = {}) {
     const existing = await db('chat_feedback').where({ session_id: sid, message_id: messageId }).first();
     if (existing) await db('chat_feedback').where({ id: existing.id }).update(values);
     else await db('chat_feedback').insert({ session_id: sid, message_id: messageId, ...values });
+    // A not-helpful answer goes to the team's review list, so the next answer to that question can be better.
+    if (body.rating === -1) await learn.recordNotHelpful(db, await db('chat_sessions').where({ id: sid }).first(), message).catch((err) => console.error('chat: could not queue a not-helpful answer', err.message));
     res.json({ ok: true });
   }));
 
