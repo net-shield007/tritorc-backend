@@ -619,7 +619,7 @@ def seal_pump_records(reader, problems):
         od = cands[0][1]; notes = []
         if len(cands) > 1 and cands[1][0] <= 0.02: problems.append(f"p51 {seal} BWG {bwg}: tube size is ambiguous ({od} or {cands[1][1]})"); continue
         extra = acc.get(od, []); ex = (" Accessories printed for this tube size: " + ", ".join(dict.fromkeys(extra)) + ".") if extra else ""
-        add("TTK", f"{seal} {od}\" BWG {bwg}", 51, f"Tube seal {seal} for a {od}\" tube, BWG {bwg}", f"Tube seal {seal} for a {od}\" tube, tube gauge BWG {bwg}, tube inside diameter range {idmm} mm ({idin} in). Seal diameter {sd} mm ({sdi} in).{ex}", notes)
+        add("TTK", f"{seal} {od}\" BWG {bwg}", 51, f"Tube seal {seal} for a {od}\" ({od.replace('-', ' ')} inch) tube, BWG {bwg}", f"Tube seal part number {seal} for a {od}\" ({od.replace('-', ' ')} inch) tube, tube gauge BWG {bwg}, tube inside diameter range {idmm} mm ({idin} in). Seal diameter {sd} mm ({sdi} in).{ex}", notes)
     return recs
 
 def guide_records(reader, problems):

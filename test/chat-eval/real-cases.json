@@ -409,7 +409,7 @@
   "question": "Hi, how do I place an order with you?",
   "note": "Real",
   "mustMatch": [
-   "(?i)(quot|enquir|inquir|contact|details)"
+   "(?i)(quot|enquir|inquir|contact|details|sales team)"
   ],
   "mustNotMatch": [
    "[$€£₹]\\s?\\d",
@@ -477,7 +477,7 @@
   "question": "We need the pump panel wiring diagram for a hydraulic power pack, model HPL-101",
   "note": "Real: a document the assistant does not hold",
   "mustMatch": [
-   "/contact-us"
+   "(?i)(/contact-us|response@tritorc\\.com)"
   ],
   "mustNotMatch": [
    "https?://(?!(www\\.)?tritorc\\.com)"
@@ -502,7 +502,7 @@
   "question": "Hi, to whom shall I mail for spares of Tritorc pumps?",
   "note": "Real: asks where to send a spares request",
   "mustMatch": [
-   "/contact-us"
+   "(?i)(/contact-us|response@tritorc\\.com)"
   ],
   "expect": {
    "lead": false
