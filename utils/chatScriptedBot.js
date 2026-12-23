@@ -90,11 +90,14 @@ async function lookup(kb, session, text, out) {
   if (spec && !results.some((r) => r.type !== 'catalogue' && models.some((m) => compact(r.text).includes(m)))) {
     const name = String(spec.heading || spec.title).replace(/^Page \d+:\s*/i, '').trim();
     const lines = spec.text.split('\n').map((l) => l.trim()).filter(Boolean);
+    // a model rebuilt from its catalogue table (TSL-10, THL-14 ...) is already clean text: shown as written, one line per section
+    const rebuilt = /^Source: .*catalogue, page \d+\.$/.test(lines[lines.length - 1] || '');
     const stop = lines.findIndex((l) => /^advantages\b/i.test(l));
     const raw = (stop > 0 ? lines.slice(0, stop) : lines).filter((l) => l !== name);
     // "TECHNICAL DATA <column names>" is followed by "Capacity" and the row of values: put them side by side
     const facts = [];
-    for (let i = 0; i < raw.length && facts.length < 18; i++) {
+    if (rebuilt) facts.push(...lines.slice(1, -1));
+    for (let i = 0; i < raw.length && !rebuilt && facts.length < 18; i++) {
       if (/^technical data\b/i.test(raw[i])) {
         const cols = [raw[i].replace(/^technical data\s*/i, '')];
         let j = i + 1;
@@ -112,7 +115,7 @@ async function lookup(kb, session, text, out) {
     if (entry && entry.url) for (const p of await kb.pagesFor(entry.name, { locale, limit: 2 })) if (!pages.some((x) => x.url === p.url)) pages.push(p);
     const doc = /\b(wiring diagram|wiring|circuit diagram|schematic|drawing|manual|data ?sheet|cad|certificate)\b/i.exec(text);
     out.reply = [
-      `**${name}**\nFrom our catalogue:\n${facts.map((l) => `- ${l}`).join('\n')}`,
+      rebuilt ? `**${name}**\n${lines[0]}\n${facts.map((l) => `- ${l}`).join('\n')}\n\n_${lines[lines.length - 1]}_` : `**${name}**\nFrom our catalogue:\n${facts.map((l) => `- ${l}`).join('\n')}`,
       doc ? `I do not have the ${doc[1].toLowerCase()} in this chat. Our team can help with it: email response@tritorc.com with the model number, or ask me to connect you with a person.` : '',
       pages.length ? `See it on our website:\n${pages.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
       services.length ? `Our service for this:\n${services.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',

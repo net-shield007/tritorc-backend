@@ -6,15 +6,32 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const { catalogueChunks, saveCatalogues } = require('../utils/chatCatalogues');
+const { catalogueChunks, productChunks, saveCatalogues } = require('../utils/chatCatalogues');
+
+// Model tables rebuilt from the PDFs (scripts/catalogues/product_tables.py), by catalogue file name.
+const PRODUCTS = path.join(__dirname, 'data', 'catalogue-products.json');
 
 (async () => {
   const args = process.argv.slice(2);
   const dir = args.find((a) => !a.startsWith('--'));
   if (!dir || !fs.existsSync(dir)) { console.error('Give the folder with the converted .md files.'); process.exit(2); }
+  // The words of the website's own text, to mend the ligatures the PDF text drops (needs the database; skipped in a dry run).
+  let vocab = null;
+  if (!args.includes('--dry')) {
+    const k = require('knex')(require('../knexfile').development);
+    try {
+      vocab = new Set();
+      for (const r of await k('chat_kb_chunks').whereNot({ source_type: 'catalogue' }).select('body')) for (const w of String(r.body).toLowerCase().match(/[a-z]{3,}/g) || []) vocab.add(w);
+    } finally { await k.destroy(); }
+    console.log(`${vocab.size} words known from the website text`);
+  }
   const all = [];
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
-    const chunks = catalogueChunks(fs.readFileSync(path.join(dir, file), 'utf8'), file.replace(/\.md$/, ''));
+    const slug = file.replace(/\.md$/, '');
+    const products = fs.existsSync(PRODUCTS) ? JSON.parse(fs.readFileSync(PRODUCTS, 'utf8')) : null;
+    const mine = products && products.slug === slug ? products : null;
+    const chunks = catalogueChunks(fs.readFileSync(path.join(dir, file), 'utf8'), slug, { replacedPages: mine ? [...new Set(mine.models.map((m) => m.page))] : [], vocab });
+    if (mine) chunks.push(...productChunks(mine));
     console.log(`${String(chunks.length).padStart(5)} chunks  ${file}`);
     all.push(...chunks);
   }

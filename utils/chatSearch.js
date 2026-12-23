@@ -64,7 +64,12 @@ function buildIndex(rows) {
 // the question is about what to ask.
 function weight(row, queryTerms) {
   if (row.source_type === 'article') return row.heading === 'Questions to ask' && !queryTerms.includes('ask') ? 0.4 : 1.25;
-  if (row.source_type === 'catalogue') return 0.8;
+  if (row.source_type === 'catalogue') {
+    // a model chunk (one catalogue model, rebuilt from its table) whose model number is in the question is the answer to it
+    const m = /-model-(.+)$/.exec(row.source_key || '');
+    if (m) { const t = tokenize(m[1]); if (t.length && t.every((x) => queryTerms.includes(x))) return 3; }
+    return 0.8;
+  }
   if (row.source_type === 'product' || row.source_type === 'category') return 1.15;
   return 1;
 }
