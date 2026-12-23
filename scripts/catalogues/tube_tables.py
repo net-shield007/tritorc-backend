@@ -511,6 +511,63 @@ def brush_records(reader, problems):
             add("TCUTTERHEAD", model, 83, f"{model} cutter head for a {i} tube", f"{model} {label} cutter head for tube inside diameter {i} in ({mm} mm). Cutter wheels set {wh}; spare spindle/arms {sp}.", notes)
     return recs
 
+def tool_records(reader, problems):
+    recs = []
+    def add(series, model, page, heading, text, notes=()):
+        if notes: text += " Note: in the catalogue " + "; ".join(notes) + ". Confirm with the Tritorc team before quoting these figures."
+        recs.append({"series": series, "model": model, "page": page, "kind": "tube tool lookup", "heading": heading, "notes": list(notes), "variants": [], "text": text.replace("\u201d", '"')})
+    # page 45: TST grooving tools, one row per tube size
+    for y, pieces in rows(reader, 45):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        if len(t) == 5 and t[2][1].startswith("TST-") and t[3][1].startswith("TST-") and t[4][1].startswith("TST-"):
+            od = frac_od(t[0][1]); mm = t[1][1]; tool, sp1, sp2 = t[2][1], t[3][1], t[4][1]; notes = []
+            if abs(float(mm) - od_value(od) * 25.4) > 0.1: notes.append(f"{od} is printed as {mm} mm")
+            if od_from_code(tool.split("-")[1]) != od: notes.append(f"tool {tool} is named for a {od_from_code(tool.split('-')[1])} tube but sits in the {od} row")
+            for n_ in notes: problems.append(f"p45 {tool}: {n_}")
+            add("TST", tool, 45, f"TST grooving tool for a {od} tube", f"TST grooving tool for a {od} ({mm} mm) tube: {tool}. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use {sp1}; for 1/8\" x 1/4\" x 1/8\" use {sp2}.", notes)
+    # page 45: TW series, tube size range to tool, pilot nose, cutter, tool bit holder and spare bit
+    for y, pieces in rows(reader, 45):
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        if len(t) == 7 and re.match(r"^\dTW - \dMT$", t[2][1]):
+            rng, mm, tool, pn, cf, tbh, tb = [tx for x, tx in t]
+            add("TW", tool, 45, f"TW series tool {tool}", f"TW series tool {tool} for tube outside diameter {rng} ({mm} mm). Pilot nose {pn}; circular form cutter {cf}; tool bit holder {tbh}; spare tool bit {tb}.")
+    # page 48: TSB tube sheet hole brushes, one row per tube size
+    for y, pieces in rows(reader, 48):
+        t = sorted((x, tx.strip()) for x, tx in pieces if x > 330)
+        if len(t) == 3 and t[2][1].startswith("TSB -"):
+            od = frac_od(t[0][1]); notes = []
+            if abs(float(t[1][1]) - od_value(od) * 25.4) > 0.1: notes.append(f"{od} is printed as {t[1][1]} mm")
+            for n_ in notes: problems.append(f"p48 {t[2][1]}: {n_}")
+            add("TSB", t[2][1], 48, f"TSB tube sheet hole brush for a {od} tube", f"{t[2][1]} tube sheet hole brush for a {od} ({t[1][1]} mm) tube.", notes)
+    # page 70: flexible shafts. The tube ID range, core, casing and thread are printed once per group, on the row of one of its models
+    ws = rows(reader, 70); groups = {}; specrows = []; where = []
+    for y, pieces in ws:
+        t = sorted((x, tx.strip()) for x, tx in pieces)
+        m = next(((x, tx) for x, tx in t if re.match(r"^TFS-\d+-\d+$", tx)), None)
+        if not m:
+            if len(t) >= 7 and re.match(r"^[\d.]+-[\d.]+$", t[0][1]): specrows.append((y, [tx.replace("\u00bd", "1/2") for x, tx in t if x < 140] + [tx.replace("\u00bd", "1/2") for x, tx in t if x >= 300]))
+            continue
+        core = m[1].split("-")[1]; g = groups.setdefault(core, {"models": [], "spec": None})
+        feet = next((tx for x, tx in t if 215 <= x < 245), None); mt = next((tx for x, tx in t if 255 <= x < 290), None)
+        g["models"].append((m[1], feet, mt)); where.append((y, core))
+        if len(t) >= 9: g["spec"] = [tx.replace("\u00bd", "1/2") for x, tx in t if x < 140] + [tx.replace("\u00bd", "1/2") for x, tx in t if x >= 300]
+    for y, sp in specrows:
+        core = min(where, key=lambda w: abs(w[0] - y))[1]
+        if not groups[core]["spec"]: groups[core]["spec"] = sp
+    for core, g in groups.items():
+        if not g["spec"] or len(g["spec"]) < 7: problems.append(f"p70 TFS-{core}: group figures missing"); continue
+        idmm, idin, cmm, cin, smm, sin_, thread = g["spec"][:7]
+        gnotes = []
+        for lab, mmv, inv in (("shaft core", cmm, cin), ("casing", smm, sin_)):
+            if abs(od_value(inv.replace("-", " ")) * 25.4 - float(mmv)) > 0.6: gnotes.append(f"the {lab} outside diameter is {mmv} mm but {inv} in is printed")
+        for model, feet, mt in g["models"]:
+            notes = list(gnotes)
+            if abs(float(feet) * 0.3048 - float(mt)) > 0.35: notes.append(f"{feet} feet and {mt} m do not match")
+            if abs(float(model.split("-")[2]) / 10 - float(mt)) > 0.35: notes.append(f"the model number suggests {int(model.split('-')[2]) / 10:g} m but {mt} m is printed")
+            for n_ in notes: problems.append(f"p70 {model}: {n_}")
+            add("TFS", model, 70, f"{model} flexible shaft", f"{model} flexible shaft, length {feet} feet ({mt} m). The {core} group is for tube inside diameter {idmm} mm ({idin} in); shaft core outside diameter {cmm} mm ({cin} in), casing outside diameter {smm} mm ({sin_} in), tool end thread {thread}.", notes)
+    return recs
+
 if __name__ == "__main__":
     reader = PdfReader(sys.argv[1]); problems = []; models = []; carry = None; carry_boiler = None
     for page, how in PAGES.items():
@@ -538,6 +595,7 @@ if __name__ == "__main__":
     models += misc_records(reader, problems)
     models += more_records(reader, problems)
     models += brush_records(reader, problems)
+    models += tool_records(reader, problems)
     for p in problems: print("CHECK", p)
-    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"slug": SLUG, "title": TITLE, "models": models, "summaries": [], "cut_pages": [], "filter_pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 46, 47, 61, 62, 63, 64, 65, 66, 68, 69, 45, 48, 70, 82, 83]}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(models), "rows;", len(problems), "checks failed")

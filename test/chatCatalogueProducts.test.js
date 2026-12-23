@@ -99,7 +99,10 @@ test('a socket table that runs over several chunks keeps its column line in each
 test('the tube expander lookup tables are rebuilt row by row: tube size and gauge to expander, roll set and mandrel', () => {
   const tube = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data', 'catalogue-tube-tools.json'), 'utf8'));
   const by = (re) => tube.models.find((m) => re.test(m.model));
-  assert.equal(tube.models.length, 650);
+  assert.equal(tube.models.length, 698);
+  assert.match(by(/^TST-750$/).text, /3\/4" \(19\.05 mm\) tube: TST-750\. .*TST-751; .*TST-751-S/);
+  assert.match(by(/^TFS-500-110$/).text, /length 36 feet \(11\.0 m\).*tool end thread 1\/4 - 28 F/);
+  assert.match(by(/^TSB - 5\/8$/).text, /5\/8" \(15\.87 mm\) tube/);
   assert.match(by(/^TTH-16$/).text, /inside diameter 2 in \(50\.8 mm\): TTH-16 Turk head brush; TDS-16/);
   assert.match(by(/^THZ-11A$/).text, /1-7\/16 in \(36\.5 mm\)\. Cutter wheels set THZSRL-1; spare spindle\/arms THZA-2/);
   assert.match(by(/^TM - 200\/152$/).text, /20\.00 mm tube; TEMA hole size 0\.795 in \(20\.20 mm\)\. Flute length 5\.98 in \(152\.00 mm\); overall length 9\.92 in/);

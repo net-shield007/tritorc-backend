@@ -6552,6 +6552,502 @@
    "notes": [],
    "variants": [],
    "text": "THZ-16 THZ type cutter head for tube inside diameter 2 in (51.0 mm). Cutter wheels set THZSRL-2; spare spindle/arms THZA-3."
+  },
+  {
+   "series": "TST",
+   "model": "TST-375",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 3/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 3/8\" (9.52 mm) tube: TST-375. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-371; for 1/8\" x 1/4\" x 1/8\" use TST-371-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-875",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 1/2\" tube",
+   "notes": [
+    "tool TST-875 is named for a 7/8\" tube but sits in the 1/2\" row"
+   ],
+   "variants": [],
+   "text": "TST grooving tool for a 1/2\" (12.70 mm) tube: TST-875. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-501; for 1/8\" x 1/4\" x 1/8\" use TST-501-S. Note: in the catalogue tool TST-875 is named for a 7/8\" tube but sits in the 1/2\" row. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TST",
+   "model": "TST-500",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 5/8\" tube",
+   "notes": [
+    "tool TST-500 is named for a 1/2\" tube but sits in the 5/8\" row"
+   ],
+   "variants": [],
+   "text": "TST grooving tool for a 5/8\" (15.87 mm) tube: TST-500. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-621; for 1/8\" x 1/4\" x 1/8\" use TST-621-S. Note: in the catalogue tool TST-500 is named for a 1/2\" tube but sits in the 5/8\" row. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TST",
+   "model": "TST-750",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 3/4\" (19.05 mm) tube: TST-750. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-625",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 7/8\" tube",
+   "notes": [
+    "tool TST-625 is named for a 5/8\" tube but sits in the 7/8\" row"
+   ],
+   "variants": [],
+   "text": "TST grooving tool for a 7/8\" (22.22 mm) tube: TST-625. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S. Note: in the catalogue tool TST-625 is named for a 5/8\" tube but sits in the 7/8\" row. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TST",
+   "model": "TST-1000",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 1\" (25.40 mm) tube: TST-1000. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-1250",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 1-1/4\" (31.75 mm) tube: TST-1250. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-1500",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 1-1/2\" (38.10 mm) tube: TST-1500. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-2000",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 2\" (50.80 mm) tube: TST-2000. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TST",
+   "model": "TST-2500",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TST grooving tool for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TST grooving tool for a 2-1/2\" (63.50 mm) tube: TST-2500. For a groove spacing of 1/8\" x 3/8\" x 1/8\" use TST-751; for 1/8\" x 1/4\" x 1/8\" use TST-751-S."
+  },
+  {
+   "series": "TW",
+   "model": "1TW - 2MT",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TW series tool 1TW - 2MT",
+   "notes": [],
+   "variants": [],
+   "text": "TW series tool 1TW - 2MT for tube outside diameter 3/8\" - 1.1/4\" (9 - 32 mm). Pilot nose 1TW - PN; circular form cutter 1TW - CF; tool bit holder 1TW - TBH; spare tool bit 1TW - TB."
+  },
+  {
+   "series": "TW",
+   "model": "3TW - 3MT",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TW series tool 3TW - 3MT",
+   "notes": [],
+   "variants": [],
+   "text": "TW series tool 3TW - 3MT for tube outside diameter 5/8\" -  1.3/4\" (16 - 45 mm). Pilot nose 3TW - PN; circular form cutter 3TW - CF; tool bit holder 3TW - TBH; spare tool bit 3TW - TB."
+  },
+  {
+   "series": "TW",
+   "model": "4TW - 4MT",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TW series tool 4TW - 4MT",
+   "notes": [],
+   "variants": [],
+   "text": "TW series tool 4TW - 4MT for tube outside diameter 3/4\" - 1.7/8\" (19 - 48 mm). Pilot nose 4TW - PN; circular form cutter 4TW - CF; tool bit holder 4TW - TBH; spare tool bit 4TW - TB."
+  },
+  {
+   "series": "TW",
+   "model": "6TW - 5MT",
+   "page": 45,
+   "kind": "tube tool lookup",
+   "heading": "TW series tool 6TW - 5MT",
+   "notes": [],
+   "variants": [],
+   "text": "TW series tool 6TW - 5MT for tube outside diameter 1.1/2\" - 4\"2\" (38 - 102 mm). Pilot nose 6TW - PN; circular form cutter 6TW - CF; tool bit holder 6TW - TBH; spare tool bit 6TW - TB."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - ½",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - ½ tube sheet hole brush for a 1/2\" (12.70 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 5/8",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 5/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 5/8 tube sheet hole brush for a 5/8\" (15.87 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 3/4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 3/4 tube sheet hole brush for a 3/4\" (19.05 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 7/8",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 7/8\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 7/8 tube sheet hole brush for a 7/8\" (22.22 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 1",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 1\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 1 tube sheet hole brush for a 1\" (25.40 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 1.1/4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 1-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 1.1/4 tube sheet hole brush for a 1-1/4\" (31.75 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 1.1/2",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 1-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 1.1/2 tube sheet hole brush for a 1-1/2\" (38.10 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 1.3/4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 1-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 1.3/4 tube sheet hole brush for a 1-3/4\" (44.45 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 2",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 2 tube sheet hole brush for a 2\" (50.80 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 2.1/4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 2-1/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 2.1/4 tube sheet hole brush for a 2-1/4\" (57.15 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 2.1/2",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 2-1/2\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 2.1/2 tube sheet hole brush for a 2-1/2\" (63.50 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 2.3/4",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 2-3/4\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 2.3/4 tube sheet hole brush for a 2-3/4\" (69.85 mm) tube."
+  },
+  {
+   "series": "TSB",
+   "model": "TSB - 3",
+   "page": 48,
+   "kind": "tube tool lookup",
+   "heading": "TSB tube sheet hole brush for a 3\" tube",
+   "notes": [],
+   "variants": [],
+   "text": "TSB - 3 tube sheet hole brush for a 3\" (76.20 mm) tube."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-250-40",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-250-40 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-250-40 flexible shaft, length 13 feet (4.0 m). The 250 group is for tube inside diameter 6.4-9.5 mm (1/4-3/8 in); shaft core outside diameter 3.2 mm (1/8 in), casing outside diameter 6.4 mm (1/4 in), tool end thread 8 - 32 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-250-79",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-250-79 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-250-79 flexible shaft, length 26 feet (7.9 m). The 250 group is for tube inside diameter 6.4-9.5 mm (1/4-3/8 in); shaft core outside diameter 3.2 mm (1/8 in), casing outside diameter 6.4 mm (1/4 in), tool end thread 8 - 32 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-375-40",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-375-40 flexible shaft",
+   "notes": [
+    "the casing outside diameter is 9.5 mm but 3/4 in is printed"
+   ],
+   "variants": [],
+   "text": "TFS-375-40 flexible shaft, length 13 feet (4.0 m). The 375 group is for tube inside diameter 11.1-12.7 mm (7/16-1/2 in); shaft core outside diameter 6.4 mm (1/4 in), casing outside diameter 9.5 mm (3/4 in), tool end thread 1/4 - 28 F. Note: in the catalogue the casing outside diameter is 9.5 mm but 3/4 in is printed. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-375-55",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-375-55 flexible shaft",
+   "notes": [
+    "the casing outside diameter is 9.5 mm but 3/4 in is printed"
+   ],
+   "variants": [],
+   "text": "TFS-375-55 flexible shaft, length 18 feet (5.5 m). The 375 group is for tube inside diameter 11.1-12.7 mm (7/16-1/2 in); shaft core outside diameter 6.4 mm (1/4 in), casing outside diameter 9.5 mm (3/4 in), tool end thread 1/4 - 28 F. Note: in the catalogue the casing outside diameter is 9.5 mm but 3/4 in is printed. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-375-79",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-375-79 flexible shaft",
+   "notes": [
+    "the casing outside diameter is 9.5 mm but 3/4 in is printed"
+   ],
+   "variants": [],
+   "text": "TFS-375-79 flexible shaft, length 26 feet (7.9 m). The 375 group is for tube inside diameter 11.1-12.7 mm (7/16-1/2 in); shaft core outside diameter 6.4 mm (1/4 in), casing outside diameter 9.5 mm (3/4 in), tool end thread 1/4 - 28 F. Note: in the catalogue the casing outside diameter is 9.5 mm but 3/4 in is printed. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-375-110",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-375-110 flexible shaft",
+   "notes": [
+    "the casing outside diameter is 9.5 mm but 3/4 in is printed"
+   ],
+   "variants": [],
+   "text": "TFS-375-110 flexible shaft, length 36 feet (11.0 m). The 375 group is for tube inside diameter 11.1-12.7 mm (7/16-1/2 in); shaft core outside diameter 6.4 mm (1/4 in), casing outside diameter 9.5 mm (3/4 in), tool end thread 1/4 - 28 F. Note: in the catalogue the casing outside diameter is 9.5 mm but 3/4 in is printed. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-375-140",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-375-140 flexible shaft",
+   "notes": [
+    "the casing outside diameter is 9.5 mm but 3/4 in is printed"
+   ],
+   "variants": [],
+   "text": "TFS-375-140 flexible shaft, length 46 feet (14.0 m). The 375 group is for tube inside diameter 11.1-12.7 mm (7/16-1/2 in); shaft core outside diameter 6.4 mm (1/4 in), casing outside diameter 9.5 mm (3/4 in), tool end thread 1/4 - 28 F. Note: in the catalogue the casing outside diameter is 9.5 mm but 3/4 in is printed. Confirm with the Tritorc team before quoting these figures."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-40",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-40 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-40 flexible shaft, length 13 feet (4.0 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-55",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-55 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-55 flexible shaft, length 18 feet (5.5 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-79",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-79 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-79 flexible shaft, length 26 feet (7.9 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-110",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-110 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-110 flexible shaft, length 36 feet (11.0 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-140",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-140 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-140 flexible shaft, length 46 feet (14.0 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-184",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-184 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-184 flexible shaft, length 61 feet (18.4 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-500-232",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-500-232 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-500-232 flexible shaft, length 76 feet (23.2 m). The 500 group is for tube inside diameter 14.3-25.4 mm (9/16-1 in); shaft core outside diameter 7.9 mm (5/16 in), casing outside diameter 12.7 mm (1/2 in), tool end thread 1/4 - 28 F."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-40",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-40 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-40 flexible shaft, length 13 feet (4.0 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-55",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-55 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-55 flexible shaft, length 18 feet (5.5 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-79",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-79 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-79 flexible shaft, length 26 feet (7.9 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-110",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-110 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-110 flexible shaft, length 36 feet (11.0 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-140",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-140 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-140 flexible shaft, length 46 feet (14.0 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-186",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-186 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-186 flexible shaft, length 61 feet (18.6 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
+  },
+  {
+   "series": "TFS",
+   "model": "TFS-560-232",
+   "page": 70,
+   "kind": "tube tool lookup",
+   "heading": "TFS-560-232 flexible shaft",
+   "notes": [],
+   "variants": [],
+   "text": "TFS-560-232 flexible shaft, length 75 feet (23.2 m). The 560 group is for tube inside diameter 17.5-25.4 mm (11/16-1 in); shaft core outside diameter 9.5 mm (3/8 in), casing outside diameter 14.3 mm (9/16 in), tool end thread 1/4 - 28."
   }
  ],
  "summaries": [],
@@ -6586,6 +7082,9 @@
   66,
   68,
   69,
+  45,
+  48,
+  70,
   82,
   83
  ]
