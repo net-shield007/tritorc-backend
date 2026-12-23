@@ -46,3 +46,19 @@ test('loaded in the knowledge base, a visitor question finds the entry that says
     assert.match((await top('what is hot tapping and line stopping')).title, /hot tapping/i);
   } finally { await knex.destroy(); }
 });
+
+test('service pages: sample captions, fictional case studies, placeholder figures and button labels never reach the knowledge base', () => {
+  const { cleanServiceText, build } = require('../scripts/data/chat-products-services');
+  const raw = ['Tool dry rental', 'Rent calibrated tools and run them with your own team.', 'Get a rental quote Send your tool list',
+    'Dry rental case studies', 'View all case studies \u2192', 'Sample image: replace with a job photo', 'Fertiliser plant, India', '6 tensioner kits',
+    'View all TRITORC case studies', 'Sample case studies: fictional layout content. Replace with approved projects before launch.',
+    'How dry rental works', 'You rent the equipment and run it with your own crew.', 'Pressure 100 bar \u2021',
+    'Placeholder ranges marked \u2021 are typical industry values pending TRITORC Operations and QA verification.'].join('\n');
+  const out = cleanServiceText(raw);
+  assert.match(out, /Rent calibrated tools/);
+  assert.match(out, /How dry rental works/);
+  assert.match(out, /run it with your own crew/);
+  assert.doesNotMatch(out, /Fertiliser|tensioner kits|Sample|fictional|Placeholder|\u2021|Get a rental quote|View all/);
+  for (const e of build()) assert.doesNotMatch(e.body, /sample image|fictional|placeholder ranges|replace with approved/i, e.title);
+});
+

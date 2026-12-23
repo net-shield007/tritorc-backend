@@ -35,22 +35,37 @@ async function lookup(kb, session, text, out) {
   const locale = session.locale || 'en';
   const faq = await kb.matchFaq(text, { locale });
   if (faq) {
-    out.reply = faq.url ? `${faq.answer}\n\nMore on [${faq.title}](${faq.url}).` : faq.answer;
+    // an FAQ's title is the question itself, which reads oddly as a link: name the page instead
+    const label = /\?\s*$/.test(faq.title) ? 'our website' : faq.title;
+    out.reply = faq.url ? `${faq.answer}\n\nMore on [${label}](${faq.url}).` : faq.answer;
     out.sources = faq.url ? [{ title: faq.title, url: faq.url }] : [];
     if (faq.url && faq.image) out.cards = [{ title: faq.title, url: faq.url, image: faq.image }];
     out.askResolved = true;
     return true;
   }
-  const results = await kb.search(text, { locale, limit: 6, excerptChars: 450 });
+  const results = await kb.search(text, { locale, limit: 6, excerptChars: 900 });
   if (!results.length) return false;
   // Prefer a page of the website to a catalogue page; those are laid out for print and read badly as chat text.
-  const best = results.find((r) => r.type !== 'catalogue') || results[0];
-  const sentences = best.text.replace(/\s*\n\s*/g, ' ').split(/(?<=[.!?])\s+/);
-  const summary = best.type === 'product' || best.type === 'category' ? sentences.slice(0, 2).join(' ') : best.text;
-  const related = results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category')).slice(0, 2);
+  let best = results.find((r) => r.type !== 'catalogue') || results[0];
+  // when the best hit is a chunk of a service page and a stored answer from the same page also matched, the stored answer reads better
+  if (best.type !== 'product' && best.type !== 'category' && best.url) {
+    const stored = results.find((r) => r !== best && r.url === best.url && /\?\s*$/.test(r.title || ''));
+    if (stored) best = stored;
+  }
+  // a stored question-and-answer starts with its own question: leave the question out of the reply
+  let flat = best.text.replace(/\s*\n\s*/g, ' ');
+  if (/\?\s*$/.test(best.title || '') && flat.startsWith(best.title)) flat = flat.slice(best.title.length).trim();
+  const sentences = flat.split(/(?<=[.!?])\s+/);
+  const isProduct = best.type === 'product' || best.type === 'category';
+  // a question-and-answer list or a long page is cut to its first few sentences; it is never pasted whole
+  const stored = /\?\s*$/.test(best.title || '');
+  // a stored answer is short and complete (it may end with the questions to ask), so it is kept whole
+  const summary = stored ? best.text.replace(best.title, '').replace(/[ \t]*\n[ \t]*\n/g, '\n\n').trim().slice(0, 900) : (isProduct ? sentences.slice(0, 2) : sentences.slice(0, 3)).join(' ').slice(0, 480).replace(/\s+\S*$/, (m) => (sentences.join(' ').length > 480 ? '…' : m));
+  // products are only suggested next to a product; a service question gets its own page, not things to buy
+  const related = isProduct ? results.filter((r) => r !== best && r.url && (r.type === 'product' || r.type === 'category')).slice(0, 2) : [];
   out.reply = [
-    best.type === 'product' || best.type === 'category' ? `**${best.title}**\n${summary}` : summary,
-    best.url ? `More on [${best.title}](${best.url}).` : '',
+    isProduct ? `**${best.title}**\n${summary}` : summary,
+    best.url ? `More on [${/\?\s*$/.test(best.title || '') ? 'our website' : best.title.replace(/^Service: /, '')}](${best.url}).` : '',
     related.length ? `You may also like:\n${related.map((r) => `- [${r.title}](${r.url})`).join('\n')}` : '',
   ].filter(Boolean).join('\n\n');
   out.sources = best.url ? [{ title: best.title, url: best.url }] : [];

@@ -64,6 +64,31 @@ const PRODUCTS = [
   ['/tube-tools', 'Tube tools', ['Which job: cleaning, expanding, installing or removing tubes', 'Tube outer diameter', 'Tube thickness (BWG or mm)', 'Tube sheet thickness', 'Tube material', 'Number of tubes'], DOC + ', Tube Tools'],
 ];
 
+// The website's service pages still carry layout leftovers: sample-photo captions, "fictional" case studies, placeholder figures
+// marked with a double dagger, and button labels. None of it may reach a visitor, so it is removed before the text is loaded.
+const JUNK = /sample image|replace with|placeholder|fictional|pending tritorc|\u2021|lorem ipsum|before launch|photo, client permission|^tritorc project photo$/i;
+const BUTTON = /^(get a|get your|request|plan a|send your|send us|share|book|download|view all|view details|view case|learn more|read more|contact us|talk to|speak to)\b.{0,50}$/i;
+function cleanServiceText(text) {
+  const lines = String(text || '').split('\n').map((l) => l.trim());
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    // a case-studies block: drop it up to its closing line (the "fictional" note, or "View all ... case studies")
+    if (/case studies$/i.test(line) && !BUTTON.test(line)) {
+      let end = lines.findIndex((l, j) => j > i && /^sample case studies/i.test(l));
+      if (end < 0 || end - i > 60) end = lines.findIndex((l, j) => j > i && /^view all tritorc case studies/i.test(l));
+      i = end > i && end - i <= 60 ? end : i + 1;
+      continue;
+    }
+    if (JUNK.test(line) || BUTTON.test(line) || /^Tritorc \|/.test(line) || /^(Contact Us|Request a Quote)$/i.test(line)) continue;
+    // a row of button labels glued together ("Get a rental quote Send your tool list")
+    if (/^(get a|request|plan a|send your|share)\b/i.test(line) && line.split(/\s+/).length <= 9) continue;
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 const cut = (s, n) => { if (s.length <= n) return s; const t = s.slice(0, n); return t.slice(0, t.lastIndexOf('\n') > n * 0.6 ? t.lastIndexOf('\n') : n); };
 const ask = (name, qs) => `What the Tritorc team needs to know to quote for ${name}:\n${qs.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n${TAIL}`;
 
@@ -73,7 +98,7 @@ function build(dataDir = __dirname) {
   try { pages = JSON.parse(fs.readFileSync(path.join(dataDir, 'chat-services.json'), 'utf8')); } catch { /* run fetchServiceText.js first */ }
   const text = Object.fromEntries(pages.map((p) => [p.path, p.text]));
   for (const [p, name, qs, source] of SERVICES) {
-    const body = (text[p] || '').split('\n').filter((l) => !/^Tritorc \|/.test(l) && !/^(Contact Us|Request a Quote)$/i.test(l)).join('\n');
+    const body = cleanServiceText(text[p]);
     if (body.length > 200) entries.push({ kind: 'article', title: `Service: ${name}`, category: 'Services', url: p, body: cut(`${name}, a Tritorc service.\n${body}`, 7900), source: `${PAGE} ${p}` });
     entries.push({ kind: 'article', title: `What to ask for: ${name}`, category: 'Questions to ask', url: p, body: ask(name, qs), source });
   }
@@ -81,4 +106,4 @@ function build(dataDir = __dirname) {
   return entries;
 }
 
-module.exports = { build, SERVICES, PRODUCTS };
+module.exports = { build, cleanServiceText, SERVICES, PRODUCTS };
