@@ -32,4 +32,9 @@ const stem = (w) => w.replace(/(ing|es|s)$/, '');
 const titleWords = (s) => new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !GENERIC.has(w)).map(stem));
 const sharesWord = (a, b) => { const A = titleWords(a); for (const w of titleWords(b)) if (A.has(w)) return true; return false; };
 
-module.exports = { imageOk, serviceImage, cardTitle, isDeadLink, sharesWord };
+// The pages a visitor can reach by clicking through the main website (written by scripts/tools/crawlSite.js). A team article may
+// link only to one of them; an empty or missing list means "no information", so every page is allowed.
+const reachable = new Set((() => { try { return require('./data/chat-reachable-pages.json'); } catch { return []; } })());
+const isReachable = (url) => reachable.size === 0 || reachable.has(String(url || '').split(/[?#]/)[0].replace(/\/+$/, '') || '/');
+
+module.exports = { imageOk, serviceImage, cardTitle, isDeadLink, isReachable, sharesWord };

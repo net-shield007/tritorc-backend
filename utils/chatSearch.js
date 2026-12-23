@@ -9,7 +9,7 @@
 //   await kb.reload()
 
 const { guidanceText } = require('./chatKnowledge');
-const { serviceImage, isDeadLink, sharesWord } = require('./chatMedia');
+const { serviceImage, isDeadLink, isReachable, sharesWord } = require('./chatMedia');
 
 const STOPWORDS = new Set((
   'a an and are as at be but by can could do does for from had has have how i if in into is it its me my of on or our ' +
@@ -110,6 +110,8 @@ function createKnowledgeBase({ db, refreshMs = 60000, now = () => Date.now(), lo
     // a CMS record whose page is not on the live site, or is a different page (a wrong slug in the CMS), is left out altogether:
     // its text is a stub or belongs to something else, and a link to it would be a 404 or the wrong page
     rows = rows.filter((r) => r.source_type === 'article' || r.source_type === 'catalogue' || !r.url || !isDeadLink(r.url));
+    // a team article keeps its text but links only to a page a visitor can reach from the main website's menus and pages
+    for (const r of rows) if (r.source_type === 'article' && r.url && !isReachable(r.url)) { r.url = ''; r.image = null; }
     const byLocale = new Map();
     for (const r of rows) {
       if (!byLocale.has(r.locale)) byLocale.set(r.locale, []);

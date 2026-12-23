@@ -82,7 +82,7 @@ test('a model number found only in a catalogue is answered from it, with the pag
       { locale: 'en', source_type: 'blog', source_key: 'b1', kind: 'page', title: 'A Guide to Hydraulic Torqueing and Tensioning Powerpack', url: '/blog/powerpack', heading: 'Article', body: 'A hydraulic powerpack powers hydraulic torque wrenches, while a hydraulic tensioner pump drives bolt tensioners. Wiring diagram of a pump panel is covered by the electrician.' },
       { locale: 'en', source_type: 'product', source_key: 'p1', kind: 'page', title: 'Pneumatic Driven Torqueing Pumps', url: '/torque-wrenches/pneumatic-pump', heading: 'Overview', body: 'Pneumatic driven torqueing pump for hydraulic torque wrenches and electric power pack duty.', image: IMG },
       { locale: 'en', source_type: 'product', source_key: 'p2', kind: 'page', title: 'Continuous Hydraulic Tube Pulling System', url: '/tube-removal-tools/pulling', heading: 'Overview', body: 'Hydraulic tube pulling system for heat exchanger tubes.', image: IMG },
-      { locale: 'en', source_type: 'article', source_key: 'article-9', kind: 'page', title: 'Service: Tool repair', url: '/services/tool-repair', heading: 'Services', body: 'Tool repair, a Tritorc service. Repair of hydraulic torque wrenches, bolt tensioners and hydraulic power packs, electric power pack faults diagnosed and tested.' },
+      { locale: 'en', source_type: 'article', source_key: 'article-9', kind: 'page', title: 'Service: Tool repair', url: '/services/tool-calibration', heading: 'Services', body: 'Tool repair, a Tritorc service. Repair of hydraulic torque wrenches, bolt tensioners and hydraulic power packs, electric power pack faults diagnosed and tested.' },
     ];
     await saveChunks(knex, ['en'], rows);
     const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
@@ -94,8 +94,8 @@ test('a model number found only in a catalogue is answered from it, with the pag
     assert.doesNotMatch(out.text, /Advantages|A Guide to Hydraulic/);
     assert.match(out.text, /\[Pneumatic Driven Torqueing Pumps\]\(\/torque-wrenches\/pneumatic-pump\)/);
     assert.doesNotMatch(out.text, /Tube Pulling/, 'a product that shares nothing with the model is not suggested');
-    assert.match(out.text, /\[Tool repair\]\(\/services\/tool-repair\)/);
-    assert.deepEqual(out.cards.map((c) => c.url), ['/torque-wrenches/pneumatic-pump']);
+    assert.match(out.text, /\[Tool repair\]\(\/services\/tool-calibration\)/);
+    assert.deepEqual(out.cards.map((c) => c.url), ['/torque-wrenches/pneumatic-pump', '/services/tool-calibration']);
   } finally { await knex.destroy(); }
 });
 
@@ -111,5 +111,23 @@ test('pages the live site does not have, or has under another name, are left out
     ]);
     const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
     assert.deepEqual((await kb.search('electric torque pump')).map((r) => r.url), ['/torque-wrenches/twe']);
+  } finally { await knex.destroy(); }
+});
+
+test('a team article links only to a page reachable from the main website', async () => {
+  const reach = require('../utils/data/chat-reachable-pages.json');
+  assert.ok(reach.includes('/') && reach.includes('/contact-us') && reach.length > 100);
+  assert.ok(!reach.includes('/services/tool-repair'), 'a page nothing on the site links to');
+  const knex = newDb().adapters.createKnex();
+  await migration.up(knex); await kbMigration.up(knex); await imageMigration.up(knex);
+  try {
+    await saveChunks(knex, ['en'], [
+      { locale: 'en', source_type: 'article', source_key: 'article-1', kind: 'page', title: 'Service: Tool repair', url: '/services/tool-repair', heading: 'Services', body: 'Tool repair of hydraulic torque wrenches and power packs.' },
+      { locale: 'en', source_type: 'article', source_key: 'article-2', kind: 'page', title: 'Service: Tool calibration', url: '/services/tool-calibration', heading: 'Services', body: 'Tool calibration of hydraulic torque wrenches and power packs.' },
+    ]);
+    const kb = createKnowledgeBase({ db: knex, log: { error() {} } });
+    const found = Object.fromEntries((await kb.search('tool hydraulic torque wrenches power packs', { limit: 5 })).map((r) => [r.title, r.url]));
+    assert.equal(found['Service: Tool repair'], '', 'the text stays, the link goes');
+    assert.equal(found['Service: Tool calibration'], '/services/tool-calibration');
   } finally { await knex.destroy(); }
 });
