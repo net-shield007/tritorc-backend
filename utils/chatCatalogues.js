@@ -7,6 +7,8 @@ const { split } = require('./chatIndexer');
 
 const MAX_CHUNK = 1200;
 const MIN_PAGE_CHARS = 60;
+const TABLE_HEAD = /^(Part No\.?|Model( No\.?)?)\b.*(mm|kg|Weight|Size|Drive|\||A\/F|L\b)/i;
+const TABLE_ROW = /^[A-Z]{1,5}[ -]?\d[\w\/.-]*\s*(\||\s)\s*[\d\/"'.]/;
 
 // { title, source, body } from a converted file ("---" front matter, then the pages).
 function parseFile(markdown) {
@@ -109,8 +111,16 @@ function catalogueChunks(markdown, slug, { replacedPages = [], filterPages = [],
     const headings = [...text.matchAll(/^### (.+)$/gm)].map((h) => h[1].trim());
     const plain = text.replace(/^### /gm, '');
     const parts = split(plain, MAX_CHUNK);
+    // A table that runs over several chunks keeps its column line ("Part No. A/F D d L t Weight ...") in front of every one of them,
+    // so a row found on its own still says what its figures are.
+    let columns = '';
     parts.forEach((part, i) => {
-      const lead = headings[0] && !part.startsWith(headings[0]) ? `${headings[0]}\n` : '';
+      const own = part.split('\n').filter((l) => TABLE_HEAD.test(l.trim()));
+      const lead0 = headings[0] && !part.startsWith(headings[0]) ? `${headings[0]}\n` : '';
+      const firstHead = part.split('\n').findIndex((l) => TABLE_HEAD.test(l.trim()));
+      const carry = columns && (firstHead < 0 || part.split('\n').slice(0, firstHead).some((l) => TABLE_ROW.test(l.trim()))) ? `${columns}\n` : '';
+      if (own.length) columns = own[own.length - 1].trim();
+      const lead = lead0 + carry;
       out.push({
         locale: 'en', source_type: 'catalogue', source_key: `catalogue-${slug}-p${section.page}${parts.length > 1 ? `-${i + 1}` : ''}`,
         kind: 'page', title, url: '', heading: `Page ${section.page}${headings[0] ? `: ${headings[0]}` : ''}`,

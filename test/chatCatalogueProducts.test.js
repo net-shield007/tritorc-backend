@@ -87,3 +87,11 @@ test('a question naming a catalogue model finds that model\'s chunk first, ahead
     assert.equal(other[0].type, 'product', 'no model named: the product page still leads');
   } finally { await knex.destroy(); }
 });
+
+test('a socket table that runs over several chunks keeps its column line in each one', () => {
+  const rows = (n) => Array.from({ length: n }, (_, i) => `TM1${i + 10} | ${i + 10} | 15.1 | 13 | 25 5 | 0.02`).join('\n');
+  const md = `---\ntitle: "Sockets"\n---\n## Page 8\n\n### Magnetic Sockets\n\nPart No. A/F D d L t Weight mm mm mm mm mm kg\n\n${rows(40)}\n`;
+  const chunks = require('../utils/chatCatalogues').catalogueChunks(md, 'sockets');
+  assert.ok(chunks.length > 1);
+  for (const c of chunks) assert.match(c.body, /Part No\. A\/F D d L t Weight mm mm mm mm mm kg/, c.source_key);
+});
