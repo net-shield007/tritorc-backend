@@ -32,6 +32,8 @@ const { createHandoff } = require('../utils/chatHandoff');
 const { placeholderBot, CAPPED_REPLY, SESSION_CAPPED_REPLY } = require('../utils/chatBot');
 
 const GREETING = "Hi, I am Tritorc's virtual assistant. How may I help you?";
+// Where a visitor can start with one tap.
+const STARTERS = ['Which torque wrench do I need?', 'Find tube tools for my tube size', 'What on-site services do you offer?', 'I need a quotation'];
 const RESOLVED_CHOICES = { kind: 'resolved', options: [{ id: 'resolved_yes', label: 'Yes, resolved' }, { id: 'resolved_no', label: 'No, not yet' }] };
 const HANDOFF_CHOICES = { kind: 'handoff', options: [{ id: 'human', label: 'Connect me with a person' }, { id: 'continue', label: 'Tell the assistant more' }] };
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
@@ -109,7 +111,7 @@ function buildRouter(deps = {}) {
     const [session] = await db('chat_sessions').insert(row).returning('*');
     // The assistant introduces itself: a real message in the chat, so the agent who later reads it sees the whole story.
     if (body.greet === true) {
-      await chat.addMessage(db, session.id, { sender: 'bot', body: GREETING, meta: { event: 'greeting' } });
+      await chat.addMessage(db, session.id, { sender: 'bot', body: GREETING, meta: { event: 'greeting', suggestions: STARTERS } });
     }
     await announce({ ch: 'agents', type: 'queue', sessionId: session.id });
     const token = chat.signToken('visitor', { sid: session.id }, '24h');
@@ -202,6 +204,7 @@ function buildRouter(deps = {}) {
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
       if (Array.isArray(result.cards) && result.cards.length) meta.cards = result.cards.slice(0, 3);
       if (result.lookups) meta.lookups = result.lookups;
+      if (Array.isArray(result.suggestions) && result.suggestions.length) meta.suggestions = result.suggestions.slice(0, 3);
       replyRow = await chat.addMessage(db, sid, { sender: 'bot', body: chat.cleanText(result.text, 8000), meta });
       await chat.recordUsage(db, { messages: 1, input: result.usage?.input || 0, output: result.usage?.output || 0 }, now());
     } catch (err) {
