@@ -472,3 +472,24 @@ test('ended chats can be filtered by lead, outcome, country, agent, date and the
     assert.deepEqual(await ids("product=%25'; drop table chat_sessions; --"), [], 'odd input is harmless');
   } finally { await t.close(); }
 });
+
+test('the bot remembers the chat, never sees private notes, and its lookups are not sent to anyone', async () => {
+  const seen = [];
+  const t = await setup({ bot: async (args) => { seen.push(args); args.onToken('ok'); return { text: 'ok', lookups: `looked up ${seen.length}` }; } });
+  try {
+    const boss = await t.addAgent('Asha', { role: 'supervisor' });
+    const v = await t.visitor({ ...DETAILS });
+    await v.as('POST', '/message', { text: 'first question about M36' });
+    await boss.as('POST', `/sessions/${v.id}/notes`, { text: 'PRIVATE: no discount' });
+    await v.as('POST', '/message', { text: 'and the price?' });
+    assert.ok(!JSON.stringify(seen[1].history).includes('PRIVATE'), 'a private note never reaches the model');
+    assert.deepEqual(seen[1].lookups, ['looked up 1']);
+    for (let i = 0; i < 16; i += 1) await v.as('POST', '/message', { text: `more ${i}` });
+    const last = seen[seen.length - 1];
+    assert.equal(last.history.length, 30);
+    assert.ok(last.earlier.includes('first question about M36'), 'questions older than the window are still listed');
+    assert.ok(last.lookups.length <= 6);
+    assert.ok(!JSON.stringify((await v.messages()).messages).includes('looked up'));
+    assert.ok(!JSON.stringify((await boss.as('GET', `/sessions/${v.id}`)).body.messages).includes('looked up'));
+  } finally { await t.close(); }
+});

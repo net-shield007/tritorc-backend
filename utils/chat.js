@@ -116,7 +116,8 @@ async function messagesAfter(db, sessionId, afterId = 0, limit = 200, { internal
     .orderBy('m.id')
     .limit(limit)
     .select('m.*', 'a.name as agent_name');
-  return rows.filter((r) => internal || !asJson(r.meta, {}).internal).map(publicMessage);
+  // `lookups` is the assistant's own memory of what it searched: it is not part of the message anyone is shown.
+  return rows.filter((r) => internal || !asJson(r.meta, {}).internal).map(publicMessage).map(({ meta: { lookups, ...meta }, ...m }) => ({ ...m, meta }));
 }
 
 async function addMessage(db, sessionId, { sender, body, agentId = null, meta = {} }) {

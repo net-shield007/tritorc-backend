@@ -35,7 +35,9 @@ const GREETING = "Hi, I am Tritorc's virtual assistant. How may I help you?";
 const RESOLVED_CHOICES = { kind: 'resolved', options: [{ id: 'resolved_yes', label: 'Yes, resolved' }, { id: 'resolved_no', label: 'No, not yet' }] };
 const HANDOFF_CHOICES = { kind: 'handoff', options: [{ id: 'human', label: 'Connect me with a person' }, { id: 'continue', label: 'Tell the assistant more' }] };
 const FALLBACK_REPLY = 'Sorry, something went wrong on our side. Please try again, or ask to talk to a person.';
-const HISTORY_TURNS = 12;
+const HISTORY_TURNS = 30;
+const MEMORY_MESSAGE_CHARS = 2000;
+const MEMORY_LOOKUP_CHARS = 6000;
 
 function buildRouter(deps = {}) {
   const router = express.Router();
@@ -140,7 +142,7 @@ function buildRouter(deps = {}) {
     const [{ count }] = await db('chat_messages').where({ session_id: sid, sender: 'visitor' }).count('* as count');
     if (Number(count) >= limits.sessionMessages) return res.status(429).json({ error: SESSION_CAPPED_REPLY, code: 'session_cap' });
 
-    const history = await recentHistory(db, sid, HISTORY_TURNS);
+    const memory = await recentHistory(db, sid, HISTORY_TURNS);
     const visitorMsg = await chat.addMessage(db, sid, { sender: 'visitor', body: text });
     await announce({ ch: channel(sid), type: 'message', id: visitorMsg.id });
     // The team's inbox also lists chats the assistant is handling, so it hears about this one.
@@ -190,7 +192,7 @@ function buildRouter(deps = {}) {
     let leadToSend = null;
     let askResolved = false;
     try {
-      const result = await bot({ session, text, history, onToken: streamer.push });
+      const result = await bot({ session, text, ...memory, onToken: streamer.push });
       if (result.startForm && !reprompt) formToStart = result.startForm;
       if (result.requestHuman) humanReason = result.requestHuman;
       if (result.lead && !result.requestHuman) leadToSend = result.lead;
@@ -199,6 +201,7 @@ function buildRouter(deps = {}) {
       const meta = { streamId };
       if (Array.isArray(result.sources) && result.sources.length) meta.sources = result.sources;
       if (Array.isArray(result.cards) && result.cards.length) meta.cards = result.cards.slice(0, 3);
+      if (result.lookups) meta.lookups = result.lookups;
       replyRow = await chat.addMessage(db, sid, { sender: 'bot', body: chat.cleanText(result.text, 8000), meta });
       await chat.recordUsage(db, { messages: 1, input: result.usage?.input || 0, output: result.usage?.output || 0 }, now());
     } catch (err) {
@@ -453,11 +456,26 @@ function makeStreamer(bus, ch, streamId, log) {
   };
 }
 
-// The last few turns, oldest first, for the bot's context.
+// What the bot remembers of this chat: the last turns word for word, the visitor's earlier questions from before
+// those, and what the assistant looked up for its recent answers. An agent's private notes are never part of it.
 async function recentHistory(db, sid, turns) {
-  const rows = await db('chat_messages').where({ session_id: sid }).whereIn('sender', ['visitor', 'bot', 'agent'])
-    .orderBy('id', 'desc').limit(turns).select('sender', 'body');
-  return rows.reverse().map((r) => ({ sender: r.sender, body: r.body }));
+  const all = (await db('chat_messages').where({ session_id: sid }).whereIn('sender', ['visitor', 'bot', 'agent'])
+    .orderBy('id', 'desc').limit(200).select('sender', 'body', 'meta'))
+    .map((r) => ({ sender: r.sender, body: String(r.body || ''), meta: chat.asJson(r.meta, {}) }))
+    .filter((r) => !r.meta.internal)
+    .reverse();
+  const history = all.slice(-turns).map((r) => ({ sender: r.sender, body: r.body.slice(0, MEMORY_MESSAGE_CHARS) }));
+  const earlier = all.slice(0, -turns).filter((r) => r.sender === 'visitor').slice(-20).map((r) => r.body.slice(0, 160));
+  const lookups = [];
+  let size = 0;
+  for (let i = all.length - 1; i >= 0 && lookups.length < 6; i -= 1) {
+    const found = all[i].meta.lookups;
+    if (!found) continue;
+    if (size + found.length > MEMORY_LOOKUP_CHARS) break;
+    size += found.length;
+    lookups.unshift(found);
+  }
+  return { history, earlier, lookups };
 }
 
 // Cloudflare Turnstile. Off (everyone passes) unless TURNSTILE_SECRET is set. The visitor's IP is not sent.
