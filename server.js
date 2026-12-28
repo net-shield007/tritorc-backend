@@ -24,6 +24,8 @@ app.use('/api/lead', logger, require('./routes/lead')());
 app.use('/api/viewer-key', logger, require('./routes/viewerKey')());
 // Website questionnaires (answers plus attached drawings): own 25 MB limit, also before the global parser.
 app.use('/api/questionnaire', logger, require('./routes/questionnaire')());
+// Packaging page: quote requests and its catalogue (stickers are pictures, so it has its own body limits).
+app.use('/api/packaging', logger, require('./routes/packaging')());
 // Calculator settings: the live settings and pictures the website reads, and the staff editing endpoints.
 const calculatorRouters = require('./routes/calculatorSettings')();
 app.use('/api/config', logger, calculatorRouters.config);
