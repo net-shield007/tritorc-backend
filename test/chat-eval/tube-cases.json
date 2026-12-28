@@ -1,0 +1,9 @@
+[
+  { "id": "tube-mandrel-1-1-4", "group": "catalogue", "question": "Which mandrel do I need for a 1-1/4 inch tube, BWG 14?", "mustMatch": ["28"], "mustNotMatch": ["47/51"] },
+  { "id": "tube-guide-3-4-bwg17", "group": "catalogue", "question": "Which tube guide fits a 3/4 inch tube at BWG 17?", "mustMatch": ["TTG ?- ?8"] },
+  { "id": "tube-pulling-gun-30", "group": "catalogue", "question": "What is the capacity and weight of the TSHPG-30 pulling gun?", "mustMatch": ["30 tons?", "25 ?kg"] },
+  { "id": "tube-seal-1in-bwg14", "group": "catalogue", "question": "Tube seal part number for a 1 inch tube, BWG 14?", "mustMatch": ["TTK-790N"] },
+  { "id": "tube-cleaner-ttc60", "group": "catalogue", "question": "What motor power does the TTC-60 tube cleaner have?", "mustMatch": ["3/4 ?HP|0\\.60 ?kW|0\\.6 ?kW"] },
+  { "id": "tube-flex-shaft-500-110", "group": "catalogue", "question": "How long is the TFS-500-110 flexible shaft?", "mustMatch": ["36 ?(feet|ft)|11(\\.0)? ?m"] },
+  { "id": "tube-unlisted-size", "group": "catalogue", "question": "Do you have a TTG tube guide for a 5 inch tube?", "mustNotMatch": ["TTG ?- ?\\d+(\\.5)? (is|fits) (for )?a 5"] }
+]
